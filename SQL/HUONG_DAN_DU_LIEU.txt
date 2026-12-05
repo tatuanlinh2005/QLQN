@@ -1,0 +1,61 @@
+﻿DỮ LIỆU GIẢ LẬP – QuanLyQuanTrang24_MayDo
+
+Chạy 01, 02, 03 của bộ SQL Server mới nhất trước; 04 và 05 dùng kiểm tra cấu trúc/ràng buộc trước khi nạp. Chạy 06 rồi 07. Script 06 không xóa, không ghi đè, không tắt trigger; chỉ dùng CSDL mới có sẵn 5 vai trò và KC00/KC_MD. Nếu lỗi thì rollback toàn bộ dữ liệu nạp. Không chạy script 05 kiểm thử cũ sau khi đã nạp dữ liệu.
+
+Ngày tương đối theo ngày chạy. Tất cả tên, cơ cấu, số đo, định mức, kho và chứng từ là giả lập học tập. Mật khẩu chung Demo@12345, bcrypt; xác minh bằng thư viện tương thích.
+
+QUÂN SỐ
+C01: 35
+C02: 36
+C03: 38
+K01: 32
+V01: 34
+Tổng: 175 (HV, D01 là đơn vị cha, không có quân nhân trực thuộc trực tiếp trong mẫu).
+
+KỊCH BẢN
+DCP001: Cấp phát lịch sử đợt cũ | Đã đóng | Đã xuất kho
+DCP002: Cấp phát lịch sử gần đây | Đã đóng | Đã xuất kho
+DCP003: Cấp phát hè đang tổng hợp | Đang mở | Chưa có PX
+DCP004: Cấp quần áo đông chờ duyệt | Đã lập phiếu | Chờ duyệt
+DCP005: Cấp mũ đã duyệt chờ xuất | Đã lập phiếu | Đã duyệt
+DCP006: Kế hoạch cấp dép chờ duyệt | Chờ duyệt | Chưa có PX
+DCP007: May đo đang thực hiện | Đang may | Chưa có PX
+DCP008: May đo đã cấp phát | Đã đóng | Đã xuất kho
+DCP009: May đo đã duyệt, chờ nhập | Đã lập phiếu | Đã duyệt
+DCP010: Phiếu xuất dép bị từ chối | Đã lập phiếu | Từ chối
+DCP011: Kế hoạch bị từ chối | Từ chối | Chưa có PX
+DCP012: Đợt không phát sinh nhu cầu | Đã đóng | Chưa có PX
+DCP013: May đo đã nhập, chờ xuất | Đã lập phiếu | Đã duyệt
+DCP014: Đợt hết hạn, còn đơn vị chưa gửi | Đã lập phiếu | Chờ duyệt
+DCP015: Đợt có báo cáo trả lại | Đang mở | Chưa có PX
+Các đợt may đo đã có phiếu nhập (DCP008, DCP009, DCP013) có NgayBaoMayXong; DCP007 đang may nên chưa có.
+PN008 từ chối; PN009 chờ duyệt (phiếu độc lập). Có thể dùng PN008/PX010/DCP011 để kiểm thử trình lại trên cùng mã khi đã xây SP; không lưu lịch sử phê duyệt.
+
+SỐ ĐẾM BAN ĐẦU
+DonVi: 7
+QuanNhan: 175
+VaiTro: 5
+NguoiDung: 9
+DM_DoiTuong: 3
+DM_QuanTrang: 6
+DM_KichCo: 14
+QuanTrang_KichCo: 23
+ThongSoQuanNhan: 1050
+TieuChuanCapPhat: 19
+NhaCungCap: 2
+KhoHang: 2
+PhieuNhapKho: 9
+ChiTietPhieuNhap: 51
+TonKho: 46
+DotCapPhat: 15
+DotCapPhat_QuanTrang: 19
+DotCapPhat_DonVi: 33
+BaoCaoCapPhatDonVi: 30
+ChiTietBaoCaoCapPhat: 860
+PhieuXuatKho: 9
+ChiTietPhieuXuat: 11
+ChiTietPhieuXuat_QuanNhan: 382
+CapPhatCaNhan: 227
+Tổng: 3007
+
+Kiểm tra 07: SoLoi=0 dự kiến ngay sau nạp. Các kiểm tra không thay thế Stored Procedure hay kiểm thử thực thi SQL Server. Dữ liệu được mô phỏng/đối chiếu tĩnh, chưa chạy trên SQL Server.
