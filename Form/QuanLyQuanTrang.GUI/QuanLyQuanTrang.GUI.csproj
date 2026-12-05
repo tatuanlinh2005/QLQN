@@ -1,0 +1,98 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup><Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration><Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform><ProjectGuid>{A1000004-0000-4000-8000-000000000004}</ProjectGuid><OutputType>WinExe</OutputType><RootNamespace>QuanLyQuanTrang.GUI</RootNamespace><AssemblyName>QuanLyQuanTrang.GUI</AssemblyName><TargetFrameworkVersion>v4.8</TargetFrameworkVersion><LangVersion>7.3</LangVersion><FileAlignment>512</FileAlignment><AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects><ApplicationManifest>app.manifest</ApplicationManifest></PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' "><OutputPath>bin\Debug\</OutputPath><DebugSymbols>true</DebugSymbols><DebugType>full</DebugType><DefineConstants>DEBUG;TRACE</DefineConstants></PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' "><OutputPath>bin\Release\</OutputPath><Optimize>true</Optimize><DebugType>pdbonly</DebugType></PropertyGroup>
+  <ItemGroup><Reference Include="System"/><Reference Include="System.Core"/><Reference Include="System.Drawing"/><Reference Include="System.Windows.Forms"/><Reference Include="System.Data"/><Reference Include="System.Configuration"/><Reference Include="System.Windows.Forms.DataVisualization"/></ItemGroup>
+  <ItemGroup>
+    <Compile Include="Forms\Chung\frmChiTietBaoCao.Designer.cs"><DependentUpon>frmChiTietBaoCao.cs</DependentUpon></Compile>
+    <Compile Include="Forms\Chung\frmChiTietBaoCao.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\Chung\frmLyDo.Designer.cs"><DependentUpon>frmLyDo.cs</DependentUpon></Compile>
+    <Compile Include="Forms\Chung\frmLyDo.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\TV1\frmBaoCaoCuaDonVi.Designer.cs"><DependentUpon>frmBaoCaoCuaDonVi.cs</DependentUpon></Compile>
+    <Compile Include="Forms\TV1\frmBaoCaoCuaDonVi.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\TV1\frmLapBaoCao.Designer.cs"><DependentUpon>frmLapBaoCao.cs</DependentUpon></Compile>
+    <Compile Include="Forms\TV1\frmLapBaoCao.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\TV1\frmQuanNhan.Designer.cs"><DependentUpon>frmQuanNhan.cs</DependentUpon></Compile>
+    <Compile Include="Forms\TV1\frmQuanNhan.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\TV1\frmSoDoMayDo.Designer.cs"><DependentUpon>frmSoDoMayDo.cs</DependentUpon></Compile>
+    <Compile Include="Forms\TV1\frmSoDoMayDo.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\TV1\frmThongSoKichCo.Designer.cs"><DependentUpon>frmThongSoKichCo.cs</DependentUpon></Compile>
+    <Compile Include="Forms\TV1\frmThongSoKichCo.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\TV2\frmDotCapPhat.Designer.cs"><DependentUpon>frmDotCapPhat.cs</DependentUpon></Compile>
+    <Compile Include="Forms\TV2\frmDotCapPhat.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\TV2\frmLapPhieuNhap.Designer.cs"><DependentUpon>frmLapPhieuNhap.cs</DependentUpon></Compile>
+    <Compile Include="Forms\TV2\frmLapPhieuNhap.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\TV2\frmLapPhieuXuat.Designer.cs"><DependentUpon>frmLapPhieuXuat.cs</DependentUpon></Compile>
+    <Compile Include="Forms\TV2\frmLapPhieuXuat.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\TV2\frmLichSuCapPhat.Designer.cs"><DependentUpon>frmLichSuCapPhat.cs</DependentUpon></Compile>
+    <Compile Include="Forms\TV2\frmLichSuCapPhat.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\TV2\frmQuyenHuong.Designer.cs"><DependentUpon>frmQuyenHuong.cs</DependentUpon></Compile>
+    <Compile Include="Forms\TV2\frmQuyenHuong.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\TV2\frmTongHopNhuCau.Designer.cs"><DependentUpon>frmTongHopNhuCau.cs</DependentUpon></Compile>
+    <Compile Include="Forms\TV2\frmTongHopNhuCau.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\TV3\frmDanhMuc.Designer.cs"><DependentUpon>frmDanhMuc.cs</DependentUpon></Compile>
+    <Compile Include="Forms\TV3\frmDanhMuc.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\TV3\frmDuyet.Designer.cs"><DependentUpon>frmDuyet.cs</DependentUpon></Compile>
+    <Compile Include="Forms\TV3\frmDuyet.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\TV3\frmMain.Designer.cs"><DependentUpon>frmMain.cs</DependentUpon></Compile>
+    <Compile Include="Forms\TV3\frmMain.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\TV3\frmQuanTrang.Designer.cs"><DependentUpon>frmQuanTrang.cs</DependentUpon></Compile>
+    <Compile Include="Forms\TV3\frmQuanTrang.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\TV3\frmThongKeCapPhat.Designer.cs"><DependentUpon>frmThongKeCapPhat.cs</DependentUpon></Compile>
+    <Compile Include="Forms\TV3\frmThongKeCapPhat.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\TV3\frmTieuChuan.Designer.cs"><DependentUpon>frmTieuChuan.cs</DependentUpon></Compile>
+    <Compile Include="Forms\TV3\frmTieuChuan.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\TV3\frmTonKho.Designer.cs"><DependentUpon>frmTonKho.cs</DependentUpon></Compile>
+    <Compile Include="Forms\TV3\frmTonKho.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\TV4\frmDangNhap.Designer.cs"><DependentUpon>frmDangNhap.cs</DependentUpon></Compile>
+    <Compile Include="Forms\TV4\frmDangNhap.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\TV4\frmDongDot.Designer.cs"><DependentUpon>frmDongDot.cs</DependentUpon></Compile>
+    <Compile Include="Forms\TV4\frmDongDot.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\TV4\frmNhapKho.Designer.cs"><DependentUpon>frmNhapKho.cs</DependentUpon></Compile>
+    <Compile Include="Forms\TV4\frmNhapKho.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\TV4\frmXuatKho.Designer.cs"><DependentUpon>frmXuatKho.cs</DependentUpon></Compile>
+    <Compile Include="Forms\TV4\frmXuatKho.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="TienIch.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Properties\ThongBao.resx"><LogicalName>QuanLyQuanTrang.GUI.Properties.ThongBao.resources</LogicalName></EmbeddedResource>
+    <EmbeddedResource Include="Forms\Chung\frmChiTietBaoCao.resx"><DependentUpon>frmChiTietBaoCao.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="Forms\Chung\frmLyDo.resx"><DependentUpon>frmLyDo.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="Forms\TV1\frmBaoCaoCuaDonVi.resx"><DependentUpon>frmBaoCaoCuaDonVi.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="Forms\TV1\frmLapBaoCao.resx"><DependentUpon>frmLapBaoCao.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="Forms\TV1\frmQuanNhan.resx"><DependentUpon>frmQuanNhan.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="Forms\TV1\frmSoDoMayDo.resx"><DependentUpon>frmSoDoMayDo.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="Forms\TV1\frmThongSoKichCo.resx"><DependentUpon>frmThongSoKichCo.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="Forms\TV2\frmDotCapPhat.resx"><DependentUpon>frmDotCapPhat.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="Forms\TV2\frmLapPhieuNhap.resx"><DependentUpon>frmLapPhieuNhap.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="Forms\TV2\frmLapPhieuXuat.resx"><DependentUpon>frmLapPhieuXuat.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="Forms\TV2\frmLichSuCapPhat.resx"><DependentUpon>frmLichSuCapPhat.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="Forms\TV2\frmQuyenHuong.resx"><DependentUpon>frmQuyenHuong.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="Forms\TV2\frmTongHopNhuCau.resx"><DependentUpon>frmTongHopNhuCau.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="Forms\TV3\frmDanhMuc.resx"><DependentUpon>frmDanhMuc.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="Forms\TV3\frmDuyet.resx"><DependentUpon>frmDuyet.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="Forms\TV3\frmMain.resx"><DependentUpon>frmMain.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="Forms\TV3\frmQuanTrang.resx"><DependentUpon>frmQuanTrang.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="Forms\TV3\frmThongKeCapPhat.resx"><DependentUpon>frmThongKeCapPhat.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="Forms\TV3\frmTieuChuan.resx"><DependentUpon>frmTieuChuan.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="Forms\TV3\frmTonKho.resx"><DependentUpon>frmTonKho.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="Forms\TV4\frmDangNhap.resx"><DependentUpon>frmDangNhap.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="Forms\TV4\frmDongDot.resx"><DependentUpon>frmDongDot.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="Forms\TV4\frmNhapKho.resx"><DependentUpon>frmNhapKho.cs</DependentUpon></EmbeddedResource>
+    <EmbeddedResource Include="Forms\TV4\frmXuatKho.resx"><DependentUpon>frmXuatKho.cs</DependentUpon></EmbeddedResource>
+    <None Include="App.config" />
+    <None Include="app.manifest" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\QuanLyQuanTrang.DTO\QuanLyQuanTrang.DTO.csproj"><Project>{A1000001-0000-4000-8000-000000000001}</Project><Name>QuanLyQuanTrang.DTO</Name></ProjectReference>
+    <ProjectReference Include="..\QuanLyQuanTrang.BLL\QuanLyQuanTrang.BLL.csproj"><Project>{A1000003-0000-4000-8000-000000000003}</Project><Name>QuanLyQuanTrang.BLL</Name></ProjectReference>
+  </ItemGroup>
+  <!-- Chỉ cần khi chạy chế độ Sql (kiểm tra mật khẩu BCrypt): bỏ chú thích dòng dưới rồi Restore NuGet.
+  <ItemGroup><PackageReference Include="BCrypt.Net-Next" Version="4.0.3" /></ItemGroup>
+  -->
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
