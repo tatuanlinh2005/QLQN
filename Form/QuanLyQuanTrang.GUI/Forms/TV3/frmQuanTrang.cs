@@ -1,99 +1,249 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
-using QuanLyQuanTrang.DTO;
 using QuanLyQuanTrang.BLL;
-using static QuanLyQuanTrang.DTO.Hang;
 using static QuanLyQuanTrang.GUI.TienIch;
 
 namespace QuanLyQuanTrang.GUI
 {
-    // Mục đích: Quản trị danh mục quân trang và các cỡ. Người lập: TV3.
     public partial class frmQuanTrang : Form
     {
-        #region Declaration
         private readonly TV3BLL Db = new TV3BLL();
-        private bool busy;
-        private bool them = true;
-        #endregion
-        #region Constructor
-        // Created by TV3 - 05/12/2026: Khởi tạo Form.
+        private int mode; // 0 = xem, 1 = them, 2 = sua
+
+        private sealed class MucCo
+        {
+            public string Ma;
+            public string HienThi;
+
+            public override string ToString()
+            {
+                return HienThi;
+            }
+        }
+
         public frmQuanTrang()
         {
             InitializeComponent();
-            if (LicenseManager.UsageMode != LicenseUsageMode.Designtime)
+            if (LicenseManager.UsageMode == LicenseUsageMode.Designtime)
+                return;
+
+            try
             {
-                try {
-                    GanPhanTrang(dgvQuanTrang, pnlTrangQuanTrang, btnDauQuanTrang, btnTruocQuanTrang, btnSauQuanTrang, btnCuoiQuanTrang, cboSoDongQuanTrang, lblTrangQuanTrang);
-                    foreach (var c in Db.Co) clbCo.Items.Add(new LuaChon { Ma = c.Key, Ten = c.Key + " – " + c.Value });
-                    TaiBang(null);
-                } catch (Exception ex) { Loi(ex); }
+                GanPhanTrang(dgvQuanTrang, pnlTrangQuanTrang, btnDau, btnTruoc, btnSau, btnCuoi, cboTrang, lblTrang, HienChiTiet);
+                NapDanhSachCo();
+                Nap();
+                CheDo(0);
+            }
+            catch (Exception ex)
+            {
+                Loi(ex);
             }
         }
-        #endregion
-        #region Method/Function
-        // Created by TV3 - 05/12/2026: Nạp lưới quân trang.
-        private void TaiBang(string ma)
+
+        private void NapDanhSachCo()
         {
-            busy = true;
-            Bang(dgvQuanTrang, Db.QuanTrang.Where(q => Tim(q.Ma + " " + q.Ten, txtTimKiem.Text)).OrderBy(q => q.Ma)
-                .Select(q => new object[] { q.Ma, q.Ten, q.Dvt, String.Join(", ", q.Co.Select(c => Db.Co.ContainsKey(c) ? Db.Co[c] : c)) }), ma);
-            busy = false; HienThi(Db.QuanTrang.FirstOrDefault(q => q.Ma == O(dgvQuanTrang)));
+            clbCo.Items.Clear();
+            foreach (var kv in Db.Co)
+            {
+                var hienThi = string.Equals(kv.Key, kv.Value, StringComparison.OrdinalIgnoreCase)
+                    ? kv.Key
+                    : kv.Key + " — " + kv.Value;
+                clbCo.Items.Add(new MucCo { Ma = kv.Key, HienThi = hienThi }, false);
+            }
         }
-        // Created by TV3 - 05/12/2026: Đưa quân trang đang chọn lên vùng nhập.
-        private void HienThi(QuanTrang q)
+
+        private void Nap(string chon = null)
         {
-            if (q == null) { Moi(); return; }
-            them = false; txtMa.ReadOnly = true; txtMa.Text = q.Ma; txtTen.Text = q.Ten; txtDvt.Text = q.Dvt;
-            for (int i = 0; i < clbCo.Items.Count; i++) clbCo.SetItemChecked(i, q.Co.Contains(((LuaChon)clbCo.Items[i]).Ma));
+            var q = txtTimKiem.Text.Trim();
+            var rows = Db.QuanTrang
+                .Where(x => string.IsNullOrEmpty(q)
+                    || Tim(x.Ma, q)
+                    || Tim(x.Ten, q)
+                    || Tim(x.ChungLoai, q)
+                    || Tim(x.Dvt, q))
+                .Select(x => new object[]
+                {
+                    x.Ma,
+                    x.Ten,
+                    x.ChungLoai ?? "",
+                    x.Dvt,
+                    string.Join(", ", x.Co ?? new string[0])
+                })
+                .ToList();
+
+            Bang(dgvQuanTrang, rows, chon);
+            HienChiTiet();
+            lblTrangThai.Text = string.Format("Tổng: {0} mặt hàng quân trang", rows.Count);
         }
-        // Created by TV3 - 05/12/2026: Xóa trắng vùng nhập.
-        private void Moi()
+
+        private void HienChiTiet()
         {
-            them = true; txtMa.ReadOnly = false; txtMa.Clear(); txtTen.Clear(); txtDvt.Clear();
-            for (int i = 0; i < clbCo.Items.Count; i++) clbCo.SetItemChecked(i, false);
+            if (mode == 1)
+                return;
+
+            var ma = O(dgvQuanTrang, 0);
+            var qt = Db.QuanTrang.FirstOrDefault(x => x.Ma == ma);
+            if (qt == null)
+            {
+                txtMa.Clear();
+                txtTen.Clear();
+                txtChungLoai.Clear();
+                txtDvt.Clear();
+                BoChonTatCaCo();
+                return;
+            }
+
+            txtMa.Text = qt.Ma;
+            txtTen.Text = qt.Ten;
+            txtChungLoai.Text = qt.ChungLoai ?? "";
+            txtDvt.Text = qt.Dvt;
+            for (var i = 0; i < clbCo.Items.Count; i++)
+            {
+                var muc = (MucCo)clbCo.Items[i];
+                clbCo.SetItemChecked(i, qt.Co != null && qt.Co.Contains(muc.Ma));
+            }
+        }
+
+        private void BoChonTatCaCo()
+        {
+            for (var i = 0; i < clbCo.Items.Count; i++)
+                clbCo.SetItemChecked(i, false);
+        }
+
+        private void CheDo(int m)
+        {
+            mode = m;
+            var dangNhapLieu = mode != 0;
+
+            txtMa.ReadOnly = mode != 1;
+            txtTen.ReadOnly = !dangNhapLieu;
+            txtChungLoai.ReadOnly = !dangNhapLieu;
+            txtDvt.ReadOnly = !dangNhapLieu;
+            clbCo.Enabled = dangNhapLieu;
+
+            pnlDanhSach.Enabled = !dangNhapLieu;
+            btnThem.Enabled = !dangNhapLieu;
+            btnSua.Enabled = !dangNhapLieu && dgvQuanTrang.CurrentRow != null;
+            btnXoa.Enabled = !dangNhapLieu && dgvQuanTrang.CurrentRow != null;
+            btnLuu.Enabled = dangNhapLieu;
+            btnHuy.Enabled = dangNhapLieu;
+        }
+
+        private void txtTimKiem_TextChanged(object sender, EventArgs e)
+        {
+            if (mode == 0)
+            {
+                Nap();
+                CheDo(0);
+            }
+        }
+
+        private void btnTaiLai_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                var ma = O(dgvQuanTrang, 0);
+                if (Db.DungSql) Db.LamMoi();
+                NapDanhSachCo();
+                Nap(ma);
+                CheDo(0);
+            }
+            catch (Exception ex)
+            {
+                Loi(ex);
+            }
+        }
+
+        private void dgvQuanTrang_SelectionChanged(object sender, EventArgs e)
+        {
+            if (DangVeTrang(dgvQuanTrang) || mode != 0)
+                return;
+
+            HienChiTiet();
+            CheDo(0);
+        }
+
+        private void btnThem_Click(object sender, EventArgs e)
+        {
+            txtMa.Clear();
+            txtTen.Clear();
+            txtChungLoai.Clear();
+            txtDvt.Clear();
+            BoChonTatCaCo();
+            CheDo(1);
             txtMa.Focus();
         }
-        #endregion
-        #region Event
-        // Created by TV3 - 05/12/2026: Xử lý sự kiện LocEventHandler.
-        private void LocEventHandler(object sender, EventArgs e)
+
+        private void btnSua_Click(object sender, EventArgs e)
         {
-            try { if (busy) return; TaiBang(null); }
-            catch (Exception ex) { Loi(ex); }
+            if (string.IsNullOrEmpty(O(dgvQuanTrang, 0)))
+                return;
+
+            CheDo(2);
+            txtTen.Focus();
         }
-        // Created by TV3 - 05/12/2026: Xử lý sự kiện DgvQuanTrangSelectionChangedEventHandler.
-        private void DgvQuanTrangSelectionChangedEventHandler(object sender, EventArgs e)
+
+        private void btnLuu_Click(object sender, EventArgs e)
         {
-            try { if (busy || DangVeTrang(dgvQuanTrang)) return; HienThi(Db.QuanTrang.FirstOrDefault(q => q.Ma == O(dgvQuanTrang))); }
-            catch (Exception ex) { Loi(ex); }
+            try
+            {
+                var dsCo = new List<string>();
+                for (var i = 0; i < clbCo.Items.Count; i++)
+                {
+                    if (clbCo.GetItemChecked(i))
+                        dsCo.Add(((MucCo)clbCo.Items[i]).Ma);
+                }
+
+                var ma = txtMa.Text.Trim().ToUpperInvariant();
+                Db.LuuQuanTrang(
+                    ma,
+                    txtTen.Text.Trim(),
+                    txtChungLoai.Text.Trim(),
+                    txtDvt.Text.Trim(),
+                    dsCo.ToArray(),
+                    mode == 1);
+
+                CheDo(0);
+                Nap(ma);
+                CheDo(0);
+                Bao("Đã lưu thông tin quân trang.");
+            }
+            catch (Exception ex)
+            {
+                Loi(ex);
+            }
         }
-        // Created by TV3 - 05/12/2026: Xử lý sự kiện BtnMoiClickEventHandler.
-        private void BtnMoiClickEventHandler(object sender, EventArgs e)
+
+        private void btnHuy_Click(object sender, EventArgs e)
         {
-            try { Moi(); }
-            catch (Exception ex) { Loi(ex); }
+            CheDo(0);
+            HienChiTiet();
+            CheDo(0);
         }
-        // Created by TV3 - 05/12/2026: Xử lý sự kiện BtnLuuClickEventHandler.
-        private void BtnLuuClickEventHandler(object sender, EventArgs e)
+
+        private void btnXoa_Click(object sender, EventArgs e)
         {
-            try { string ma = txtMa.Text.Trim().ToUpperInvariant();
-            var co = clbCo.CheckedItems.Cast<LuaChon>().Select(c => c.Ma).ToArray();
-            Db.LuuQuanTrang(ma, txtTen.Text, txtDvt.Text, co, them);
-            busy = true; txtTimKiem.Clear(); busy = false; TaiBang(ma); lblTrangThai.Text = "Đã lưu quân trang " + ma + "."; }
-            catch (Exception ex) { Loi(ex); }
+            try
+            {
+                var ma = O(dgvQuanTrang, 0);
+                if (string.IsNullOrEmpty(ma))
+                    return;
+
+                if (!XacNhan("Bạn có chắc muốn xóa quân trang [" + ma + "]?"))
+                    return;
+
+                Db.XoaQuanTrang(ma);
+                Nap();
+                CheDo(0);
+                Bao("Đã xóa quân trang [" + ma + "].");
+            }
+            catch (Exception ex)
+            {
+                Loi(ex);
+            }
         }
-        // Created by TV3 - 05/12/2026: Xử lý sự kiện BtnXoaClickEventHandler.
-        private void BtnXoaClickEventHandler(object sender, EventArgs e)
-        {
-            try { string ma = txtMa.Text.Trim(); if (ma == "") throw new InvalidOperationException("Chưa chọn quân trang.");
-            if (!XacNhan("Xóa quân trang " + ma + ".")) return;
-            Db.XoaQuanTrang(ma); TaiBang(null); lblTrangThai.Text = "Đã xóa quân trang " + ma + "."; }
-            catch (Exception ex) { Loi(ex); }
-        }
-        #endregion
     }
 }

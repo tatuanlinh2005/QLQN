@@ -1,1099 +1,1318 @@
-﻿using System;
-using System.ComponentModel;
-using System.Drawing;
+﻿using System.Drawing;
 using System.Windows.Forms;
+
 namespace QuanLyQuanTrang.GUI
 {
     partial class frmDanhMuc
     {
-        private IContainer components = null;
+        private System.ComponentModel.IContainer components = null;
+
         private Label lblTieuDe;
-        private Label lblMoTa;
+        private Label lblDuongDan;
         private TabControl tabDanhMuc;
-        private TabPage tabDonVi;
+
+        // Tab 1: Don vi
+        private TabPage tpDonVi;
+        private Panel pnlDsDonVi;
+        private Label lblTimDonVi;
+        private TextBox txtTimDonVi;
+        private Button btnTaiLaiDonVi;
         private DataGridView dgvDonVi;
-        private DataGridViewTextBoxColumn colDonVi1;
-        private DataGridViewTextBoxColumn colDonVi2;
+        private DataGridViewTextBoxColumn colDvMa;
+        private DataGridViewTextBoxColumn colDvTen;
+        private DataGridViewTextBoxColumn colDvCap;
+        private DataGridViewTextBoxColumn colDvCha;
         private Panel pnlTrangDonVi;
-        private Button btnDauDonVi;
-        private Button btnTruocDonVi;
-        private Button btnSauDonVi;
-        private Button btnCuoiDonVi;
-        private Label lblDongDonVi;
-        private ComboBox cboSoDongDonVi;
-        private Label lblTrangDonVi;
+        private Button btnDvDau;
+        private Button btnDvTruoc;
+        private ComboBox cboDvTrang;
+        private Button btnDvSau;
+        private Button btnDvCuoi;
+        private Label lblDvTrang;
+        private Panel pnlThongTinDonVi;
+        private Label lblTtDonVi;
         private Label lblMaDonVi;
         private TextBox txtMaDonVi;
         private Label lblTenDonVi;
         private TextBox txtTenDonVi;
-        private Button btnMoiDonVi;
-        private Button btnLuuDonVi;
-        private Button btnXoaDonVi;
-        private TabPage tabKho;
+        private Label lblCapDonVi;
+        private ComboBox cboCapDonVi;
+        private Label lblDonViCha;
+        private ComboBox cboDonViCha;
+        private Label lblGhiChuDonVi;
+
+        // Tab 2: Kho hang
+        private TabPage tpKho;
+        private Panel pnlDsKho;
+        private Label lblTimKho;
+        private TextBox txtTimKho;
+        private Button btnTaiLaiKho;
         private DataGridView dgvKho;
-        private DataGridViewTextBoxColumn colKho1;
-        private DataGridViewTextBoxColumn colKho2;
+        private DataGridViewTextBoxColumn colKhoMa;
+        private DataGridViewTextBoxColumn colKhoTen;
+        private DataGridViewTextBoxColumn colKhoViTri;
         private Panel pnlTrangKho;
-        private Button btnDauKho;
-        private Button btnTruocKho;
-        private Button btnSauKho;
-        private Button btnCuoiKho;
-        private Label lblDongKho;
-        private ComboBox cboSoDongKho;
-        private Label lblTrangKho;
+        private Button btnKhoDau;
+        private Button btnKhoTruoc;
+        private ComboBox cboKhoTrang;
+        private Button btnKhoSau;
+        private Button btnKhoCuoi;
+        private Label lblKhoTrang;
+        private Panel pnlThongTinKho;
+        private Label lblTtKho;
         private Label lblMaKho;
         private TextBox txtMaKho;
         private Label lblTenKho;
         private TextBox txtTenKho;
-        private Button btnMoiKho;
-        private Button btnLuuKho;
-        private Button btnXoaKho;
-        private TabPage tabNcc;
+        private Label lblViTriKho;
+        private TextBox txtViTriKho;
+
+        // Tab 3: Nha cung cap
+        private TabPage tpNcc;
+        private Panel pnlDsNcc;
+        private Label lblTimNcc;
+        private TextBox txtTimNcc;
+        private Button btnTaiLaiNcc;
         private DataGridView dgvNcc;
-        private DataGridViewTextBoxColumn colNcc1;
-        private DataGridViewTextBoxColumn colNcc2;
+        private DataGridViewTextBoxColumn colNccMa;
+        private DataGridViewTextBoxColumn colNccTen;
+        private DataGridViewTextBoxColumn colNccSdt;
+        private DataGridViewTextBoxColumn colNccDiaChi;
         private Panel pnlTrangNcc;
-        private Button btnDauNcc;
-        private Button btnTruocNcc;
-        private Button btnSauNcc;
-        private Button btnCuoiNcc;
-        private Label lblDongNcc;
-        private ComboBox cboSoDongNcc;
-        private Label lblTrangNcc;
+        private Button btnNccDau;
+        private Button btnNccTruoc;
+        private ComboBox cboNccTrang;
+        private Button btnNccSau;
+        private Button btnNccCuoi;
+        private Label lblNccTrang;
+        private Panel pnlThongTinNcc;
+        private Label lblTtNcc;
         private Label lblMaNcc;
         private TextBox txtMaNcc;
         private Label lblTenNcc;
         private TextBox txtTenNcc;
-        private Button btnMoiNcc;
-        private Button btnLuuNcc;
-        private Button btnXoaNcc;
-        private TabPage tabDoiTuong;
+        private Label lblSdtNcc;
+        private TextBox txtSdtNcc;
+        private Label lblDiaChiNcc;
+        private TextBox txtDiaChiNcc;
+
+        // Tab 4: Doi tuong
+        private TabPage tpDoiTuong;
+        private Panel pnlDsDoiTuong;
+        private Label lblTimDoiTuong;
+        private TextBox txtTimDoiTuong;
+        private Button btnTaiLaiDoiTuong;
         private DataGridView dgvDoiTuong;
-        private DataGridViewTextBoxColumn colDoiTuong1;
-        private DataGridViewTextBoxColumn colDoiTuong2;
+        private DataGridViewTextBoxColumn colDtMa;
+        private DataGridViewTextBoxColumn colDtTen;
         private Panel pnlTrangDoiTuong;
-        private Button btnDauDoiTuong;
-        private Button btnTruocDoiTuong;
-        private Button btnSauDoiTuong;
-        private Button btnCuoiDoiTuong;
-        private Label lblDongDoiTuong;
-        private ComboBox cboSoDongDoiTuong;
-        private Label lblTrangDoiTuong;
+        private Button btnDtDau;
+        private Button btnDtTruoc;
+        private ComboBox cboDtTrang;
+        private Button btnDtSau;
+        private Button btnDtCuoi;
+        private Label lblDtTrang;
+        private Panel pnlThongTinDoiTuong;
+        private Label lblTtDoiTuong;
         private Label lblMaDoiTuong;
         private TextBox txtMaDoiTuong;
         private Label lblTenDoiTuong;
         private TextBox txtTenDoiTuong;
-        private Button btnMoiDoiTuong;
-        private Button btnLuuDoiTuong;
-        private Button btnXoaDoiTuong;
+
+        // Bottom controls
+        private Button btnThem;
+        private Button btnSua;
+        private Button btnLuu;
+        private Button btnHuy;
+        private Button btnXoa;
         private Label lblTrangThai;
-        // Created by TV3 - 05/12/2026: Giải phóng tài nguyên giao diện.
+
         protected override void Dispose(bool disposing)
         {
-            if (disposing && components != null) components.Dispose();
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
             base.Dispose(disposing);
         }
-        #region Windows Form Designer generated code
-        // Created by TV3 - 05/12/2026: Khởi tạo các điều khiển.
+
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
-            this.lblTieuDe = new System.Windows.Forms.Label();
-            this.lblMoTa = new System.Windows.Forms.Label();
-            this.tabDanhMuc = new System.Windows.Forms.TabControl();
-            this.tabDonVi = new System.Windows.Forms.TabPage();
-            this.dgvDonVi = new System.Windows.Forms.DataGridView();
-            this.colDonVi1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colDonVi2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.pnlTrangDonVi = new System.Windows.Forms.Panel();
-            this.btnDauDonVi = new System.Windows.Forms.Button();
-            this.btnTruocDonVi = new System.Windows.Forms.Button();
-            this.btnSauDonVi = new System.Windows.Forms.Button();
-            this.btnCuoiDonVi = new System.Windows.Forms.Button();
-            this.lblDongDonVi = new System.Windows.Forms.Label();
-            this.cboSoDongDonVi = new System.Windows.Forms.ComboBox();
-            this.lblTrangDonVi = new System.Windows.Forms.Label();
-            this.lblMaDonVi = new System.Windows.Forms.Label();
-            this.txtMaDonVi = new System.Windows.Forms.TextBox();
-            this.lblTenDonVi = new System.Windows.Forms.Label();
-            this.txtTenDonVi = new System.Windows.Forms.TextBox();
-            this.btnMoiDonVi = new System.Windows.Forms.Button();
-            this.btnLuuDonVi = new System.Windows.Forms.Button();
-            this.btnXoaDonVi = new System.Windows.Forms.Button();
-            this.tabKho = new System.Windows.Forms.TabPage();
-            this.dgvKho = new System.Windows.Forms.DataGridView();
-            this.colKho1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colKho2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.pnlTrangKho = new System.Windows.Forms.Panel();
-            this.btnDauKho = new System.Windows.Forms.Button();
-            this.btnTruocKho = new System.Windows.Forms.Button();
-            this.btnSauKho = new System.Windows.Forms.Button();
-            this.btnCuoiKho = new System.Windows.Forms.Button();
-            this.lblDongKho = new System.Windows.Forms.Label();
-            this.cboSoDongKho = new System.Windows.Forms.ComboBox();
-            this.lblTrangKho = new System.Windows.Forms.Label();
-            this.lblMaKho = new System.Windows.Forms.Label();
-            this.txtMaKho = new System.Windows.Forms.TextBox();
-            this.lblTenKho = new System.Windows.Forms.Label();
-            this.txtTenKho = new System.Windows.Forms.TextBox();
-            this.btnMoiKho = new System.Windows.Forms.Button();
-            this.btnLuuKho = new System.Windows.Forms.Button();
-            this.btnXoaKho = new System.Windows.Forms.Button();
-            this.tabNcc = new System.Windows.Forms.TabPage();
-            this.dgvNcc = new System.Windows.Forms.DataGridView();
-            this.colNcc1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colNcc2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.pnlTrangNcc = new System.Windows.Forms.Panel();
-            this.btnDauNcc = new System.Windows.Forms.Button();
-            this.btnTruocNcc = new System.Windows.Forms.Button();
-            this.btnSauNcc = new System.Windows.Forms.Button();
-            this.btnCuoiNcc = new System.Windows.Forms.Button();
-            this.lblDongNcc = new System.Windows.Forms.Label();
-            this.cboSoDongNcc = new System.Windows.Forms.ComboBox();
-            this.lblTrangNcc = new System.Windows.Forms.Label();
-            this.lblMaNcc = new System.Windows.Forms.Label();
-            this.txtMaNcc = new System.Windows.Forms.TextBox();
-            this.lblTenNcc = new System.Windows.Forms.Label();
-            this.txtTenNcc = new System.Windows.Forms.TextBox();
-            this.btnMoiNcc = new System.Windows.Forms.Button();
-            this.btnLuuNcc = new System.Windows.Forms.Button();
-            this.btnXoaNcc = new System.Windows.Forms.Button();
-            this.tabDoiTuong = new System.Windows.Forms.TabPage();
-            this.dgvDoiTuong = new System.Windows.Forms.DataGridView();
-            this.colDoiTuong1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colDoiTuong2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.pnlTrangDoiTuong = new System.Windows.Forms.Panel();
-            this.btnDauDoiTuong = new System.Windows.Forms.Button();
-            this.btnTruocDoiTuong = new System.Windows.Forms.Button();
-            this.btnSauDoiTuong = new System.Windows.Forms.Button();
-            this.btnCuoiDoiTuong = new System.Windows.Forms.Button();
-            this.lblDongDoiTuong = new System.Windows.Forms.Label();
-            this.cboSoDongDoiTuong = new System.Windows.Forms.ComboBox();
-            this.lblTrangDoiTuong = new System.Windows.Forms.Label();
-            this.lblMaDoiTuong = new System.Windows.Forms.Label();
-            this.txtMaDoiTuong = new System.Windows.Forms.TextBox();
-            this.lblTenDoiTuong = new System.Windows.Forms.Label();
-            this.txtTenDoiTuong = new System.Windows.Forms.TextBox();
-            this.btnMoiDoiTuong = new System.Windows.Forms.Button();
-            this.btnLuuDoiTuong = new System.Windows.Forms.Button();
-            this.btnXoaDoiTuong = new System.Windows.Forms.Button();
-            this.lblTrangThai = new System.Windows.Forms.Label();
-            this.SuspendLayout();
+            this.lblTieuDe = new Label();
+            this.lblDuongDan = new Label();
+            this.tabDanhMuc = new TabControl();
+
+            // Tab 1: Don vi
+            this.tpDonVi = new TabPage();
+            this.pnlDsDonVi = new Panel();
+            this.lblTimDonVi = new Label();
+            this.txtTimDonVi = new TextBox();
+            this.btnTaiLaiDonVi = new Button();
+            this.dgvDonVi = new DataGridView();
+            this.colDvMa = new DataGridViewTextBoxColumn();
+            this.colDvTen = new DataGridViewTextBoxColumn();
+            this.colDvCap = new DataGridViewTextBoxColumn();
+            this.colDvCha = new DataGridViewTextBoxColumn();
+            this.pnlTrangDonVi = new Panel();
+            this.btnDvDau = new Button();
+            this.btnDvTruoc = new Button();
+            this.cboDvTrang = new ComboBox();
+            this.btnDvSau = new Button();
+            this.btnDvCuoi = new Button();
+            this.lblDvTrang = new Label();
+            this.pnlThongTinDonVi = new Panel();
+            this.lblTtDonVi = new Label();
+            this.lblMaDonVi = new Label();
+            this.txtMaDonVi = new TextBox();
+            this.lblTenDonVi = new Label();
+            this.txtTenDonVi = new TextBox();
+            this.lblCapDonVi = new Label();
+            this.cboCapDonVi = new ComboBox();
+            this.lblDonViCha = new Label();
+            this.cboDonViCha = new ComboBox();
+            this.lblGhiChuDonVi = new Label();
+
+            // Tab 2: Kho
+            this.tpKho = new TabPage();
+            this.pnlDsKho = new Panel();
+            this.lblTimKho = new Label();
+            this.txtTimKho = new TextBox();
+            this.btnTaiLaiKho = new Button();
+            this.dgvKho = new DataGridView();
+            this.colKhoMa = new DataGridViewTextBoxColumn();
+            this.colKhoTen = new DataGridViewTextBoxColumn();
+            this.colKhoViTri = new DataGridViewTextBoxColumn();
+            this.pnlTrangKho = new Panel();
+            this.btnKhoDau = new Button();
+            this.btnKhoTruoc = new Button();
+            this.cboKhoTrang = new ComboBox();
+            this.btnKhoSau = new Button();
+            this.btnKhoCuoi = new Button();
+            this.lblKhoTrang = new Label();
+            this.pnlThongTinKho = new Panel();
+            this.lblTtKho = new Label();
+            this.lblMaKho = new Label();
+            this.txtMaKho = new TextBox();
+            this.lblTenKho = new Label();
+            this.txtTenKho = new TextBox();
+            this.lblViTriKho = new Label();
+            this.txtViTriKho = new TextBox();
+
+            // Tab 3: NCC
+            this.tpNcc = new TabPage();
+            this.pnlDsNcc = new Panel();
+            this.lblTimNcc = new Label();
+            this.txtTimNcc = new TextBox();
+            this.btnTaiLaiNcc = new Button();
+            this.dgvNcc = new DataGridView();
+            this.colNccMa = new DataGridViewTextBoxColumn();
+            this.colNccTen = new DataGridViewTextBoxColumn();
+            this.colNccSdt = new DataGridViewTextBoxColumn();
+            this.colNccDiaChi = new DataGridViewTextBoxColumn();
+            this.pnlTrangNcc = new Panel();
+            this.btnNccDau = new Button();
+            this.btnNccTruoc = new Button();
+            this.cboNccTrang = new ComboBox();
+            this.btnNccSau = new Button();
+            this.btnNccCuoi = new Button();
+            this.lblNccTrang = new Label();
+            this.pnlThongTinNcc = new Panel();
+            this.lblTtNcc = new Label();
+            this.lblMaNcc = new Label();
+            this.txtMaNcc = new TextBox();
+            this.lblTenNcc = new Label();
+            this.txtTenNcc = new TextBox();
+            this.lblSdtNcc = new Label();
+            this.txtSdtNcc = new TextBox();
+            this.lblDiaChiNcc = new Label();
+            this.txtDiaChiNcc = new TextBox();
+
+            // Tab 4: Doi tuong
+            this.tpDoiTuong = new TabPage();
+            this.pnlDsDoiTuong = new Panel();
+            this.lblTimDoiTuong = new Label();
+            this.txtTimDoiTuong = new TextBox();
+            this.btnTaiLaiDoiTuong = new Button();
+            this.dgvDoiTuong = new DataGridView();
+            this.colDtMa = new DataGridViewTextBoxColumn();
+            this.colDtTen = new DataGridViewTextBoxColumn();
+            this.pnlTrangDoiTuong = new Panel();
+            this.btnDtDau = new Button();
+            this.btnDtTruoc = new Button();
+            this.cboDtTrang = new ComboBox();
+            this.btnDtSau = new Button();
+            this.btnDtCuoi = new Button();
+            this.lblDtTrang = new Label();
+            this.pnlThongTinDoiTuong = new Panel();
+            this.lblTtDoiTuong = new Label();
+            this.lblMaDoiTuong = new Label();
+            this.txtMaDoiTuong = new TextBox();
+            this.lblTenDoiTuong = new Label();
+            this.txtTenDoiTuong = new TextBox();
+
+            // Bottom
+            this.btnThem = new Button();
+            this.btnSua = new Button();
+            this.btnLuu = new Button();
+            this.btnHuy = new Button();
+            this.btnXoa = new Button();
+            this.lblTrangThai = new Label();
+
             this.tabDanhMuc.SuspendLayout();
-            this.tabDonVi.SuspendLayout();
+            this.tpDonVi.SuspendLayout();
+            this.pnlDsDonVi.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDonVi)).BeginInit();
             this.pnlTrangDonVi.SuspendLayout();
-            this.tabKho.SuspendLayout();
+            this.pnlThongTinDonVi.SuspendLayout();
+            this.tpKho.SuspendLayout();
+            this.pnlDsKho.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvKho)).BeginInit();
             this.pnlTrangKho.SuspendLayout();
-            this.tabNcc.SuspendLayout();
+            this.pnlThongTinKho.SuspendLayout();
+            this.tpNcc.SuspendLayout();
+            this.pnlDsNcc.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvNcc)).BeginInit();
             this.pnlTrangNcc.SuspendLayout();
-            this.tabDoiTuong.SuspendLayout();
+            this.pnlThongTinNcc.SuspendLayout();
+            this.tpDoiTuong.SuspendLayout();
+            this.pnlDsDoiTuong.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDoiTuong)).BeginInit();
             this.pnlTrangDoiTuong.SuspendLayout();
+            this.pnlThongTinDoiTuong.SuspendLayout();
+            this.SuspendLayout();
+
             // lblTieuDe
-            this.lblTieuDe.Location = new System.Drawing.Point(20, 9);
-            this.lblTieuDe.Size = new System.Drawing.Size(1080, 34);
+            this.lblTieuDe.AutoSize = true;
+            this.lblTieuDe.Font = new Font("Segoe UI", 19F, FontStyle.Bold);
+            this.lblTieuDe.ForeColor = Color.FromArgb(28, 36, 30);
+            this.lblTieuDe.Location = new Point(20, 14);
             this.lblTieuDe.Name = "lblTieuDe";
-            this.lblTieuDe.TabIndex = 0;
-            this.lblTieuDe.Text = "Danh mục";
-            this.lblTieuDe.AutoSize = false;
-            this.lblTieuDe.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.lblTieuDe.ForeColor = System.Drawing.Color.FromArgb(34, 47, 40);
-            this.lblTieuDe.Font = new System.Drawing.Font("Segoe UI", 19F, System.Drawing.FontStyle.Bold);
-            // lblMoTa
-            this.lblMoTa.Location = new System.Drawing.Point(20, 44);
-            this.lblMoTa.Size = new System.Drawing.Size(1080, 25);
-            this.lblMoTa.Name = "lblMoTa";
-            this.lblMoTa.TabIndex = 1;
-            this.lblMoTa.Text = "Trang chủ  ›  Danh mục  |  Quản trị: đơn vị, kho, nhà cung cấp, đối tượng";
-            this.lblMoTa.AutoSize = false;
-            this.lblMoTa.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.lblMoTa.ForeColor = System.Drawing.Color.FromArgb(103, 115, 104);
-            this.lblMoTa.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
+            this.lblTieuDe.Size = new Size(268, 36);
+            this.lblTieuDe.Text = "Danh mục hệ thống";
+
+            // lblDuongDan
+            this.lblDuongDan.AutoSize = true;
+            this.lblDuongDan.Font = new Font("Segoe UI", 9.5F);
+            this.lblDuongDan.ForeColor = Color.FromArgb(95, 108, 99);
+            this.lblDuongDan.Location = new Point(22, 50);
+            this.lblDuongDan.Name = "lblDuongDan";
+            this.lblDuongDan.Size = new Size(210, 17);
+            this.lblDuongDan.Text = "Trang chủ  ›  Danh mục hệ thống";
+
             // tabDanhMuc
-            this.tabDanhMuc.Location = new System.Drawing.Point(20, 78);
-            this.tabDanhMuc.Size = new System.Drawing.Size(1080, 540);
+            this.tabDanhMuc.Controls.Add(this.tpDonVi);
+            this.tabDanhMuc.Controls.Add(this.tpKho);
+            this.tabDanhMuc.Controls.Add(this.tpNcc);
+            this.tabDanhMuc.Controls.Add(this.tpDoiTuong);
+            this.tabDanhMuc.Location = new Point(20, 78);
             this.tabDanhMuc.Name = "tabDanhMuc";
-            this.tabDanhMuc.TabIndex = 2;
-            // tabDonVi
-            this.tabDonVi.Name = "tabDonVi";
-            this.tabDonVi.TabIndex = 0;
-            this.tabDonVi.Text = "Đơn vị";
-            this.tabDonVi.BackColor = System.Drawing.Color.White;
-            this.tabDonVi.Padding = new System.Windows.Forms.Padding(3);
-            // dgvDonVi
-            this.dgvDonVi.Location = new System.Drawing.Point(10, 10);
-            this.dgvDonVi.Size = new System.Drawing.Size(560, 450);
-            this.dgvDonVi.Name = "dgvDonVi";
-            this.dgvDonVi.TabIndex = 0;
-            this.dgvDonVi.ReadOnly = true;
+            this.tabDanhMuc.SelectedIndex = 0;
+            this.tabDanhMuc.Size = new Size(1080, 608);
+            this.tabDanhMuc.TabIndex = 0;
+            this.tabDanhMuc.Selecting += new TabControlCancelEventHandler(this.tabDanhMuc_Selecting);
+            this.tabDanhMuc.SelectedIndexChanged += new System.EventHandler(this.tabDanhMuc_SelectedIndexChanged);
+
+            // =====================================================================
+            // TAB 1: DON VI
+            // =====================================================================
+            this.tpDonVi.BackColor = Color.FromArgb(240, 241, 235);
+            this.tpDonVi.Controls.Add(this.pnlDsDonVi);
+            this.tpDonVi.Controls.Add(this.pnlThongTinDonVi);
+            this.tpDonVi.Name = "tpDonVi";
+            this.tpDonVi.Padding = new Padding(8);
+            this.tpDonVi.Size = new Size(1072, 578);
+            this.tpDonVi.Text = "Đơn vị";
+
+            this.pnlDsDonVi.BackColor = Color.White;
+            this.pnlDsDonVi.BorderStyle = BorderStyle.FixedSingle;
+            this.pnlDsDonVi.Controls.Add(this.lblTimDonVi);
+            this.pnlDsDonVi.Controls.Add(this.txtTimDonVi);
+            this.pnlDsDonVi.Controls.Add(this.btnTaiLaiDonVi);
+            this.pnlDsDonVi.Controls.Add(this.dgvDonVi);
+            this.pnlDsDonVi.Controls.Add(this.pnlTrangDonVi);
+            this.pnlDsDonVi.Location = new Point(8, 8);
+            this.pnlDsDonVi.Name = "pnlDsDonVi";
+            this.pnlDsDonVi.Size = new Size(654, 560);
+            this.pnlDsDonVi.TabIndex = 0;
+
+            this.lblTimDonVi.AutoSize = true;
+            this.lblTimDonVi.Location = new Point(12, 15);
+            this.lblTimDonVi.Name = "lblTimDonVi";
+            this.lblTimDonVi.Size = new Size(70, 19);
+            this.lblTimDonVi.Text = "Tìm kiếm:";
+
+            this.txtTimDonVi.Location = new Point(90, 11);
+            this.txtTimDonVi.Name = "txtTimDonVi";
+            this.txtTimDonVi.Size = new Size(310, 25);
+            this.txtTimDonVi.TabIndex = 0;
+            this.txtTimDonVi.TextChanged += new System.EventHandler(this.TimKiem_TextChanged);
+
+            this.btnTaiLaiDonVi.BackColor = Color.White;
+            this.btnTaiLaiDonVi.FlatAppearance.BorderColor = Color.FromArgb(196, 204, 196);
+            this.btnTaiLaiDonVi.FlatStyle = FlatStyle.Flat;
+            this.btnTaiLaiDonVi.ForeColor = Color.FromArgb(35, 45, 38);
+            this.btnTaiLaiDonVi.Location = new Point(412, 10);
+            this.btnTaiLaiDonVi.Name = "btnTaiLaiDonVi";
+            this.btnTaiLaiDonVi.Size = new Size(96, 28);
+            this.btnTaiLaiDonVi.TabIndex = 1;
+            this.btnTaiLaiDonVi.Text = "Tải lại";
+            this.btnTaiLaiDonVi.UseVisualStyleBackColor = false;
+            this.btnTaiLaiDonVi.Click += new System.EventHandler(this.btnTaiLai_Click);
+
             this.dgvDonVi.AllowUserToAddRows = false;
             this.dgvDonVi.AllowUserToDeleteRows = false;
             this.dgvDonVi.AllowUserToResizeRows = false;
-            this.dgvDonVi.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dgvDonVi.BackgroundColor = System.Drawing.Color.FromArgb(255, 255, 255);
-            this.dgvDonVi.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.dgvDonVi.RowHeadersVisible = false;
-            this.dgvDonVi.MultiSelect = false;
-            this.dgvDonVi.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvDonVi.EnableHeadersVisualStyles = false;
+            this.dgvDonVi.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(247, 249, 246);
+            this.dgvDonVi.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvDonVi.BackgroundColor = Color.White;
+            this.dgvDonVi.BorderStyle = BorderStyle.None;
+            this.dgvDonVi.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            this.dgvDonVi.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(225, 232, 228);
+            this.dgvDonVi.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            this.dgvDonVi.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(35, 56, 47);
+            this.dgvDonVi.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.True;
             this.dgvDonVi.ColumnHeadersHeight = 36;
-            this.dgvDonVi.ColumnHeadersDefaultCellStyle.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvDonVi.ColumnHeadersDefaultCellStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            this.dgvDonVi.Columns.AddRange(new DataGridViewColumn[] { this.colDvMa, this.colDvTen, this.colDvCap, this.colDvCha });
+            this.dgvDonVi.DefaultCellStyle.SelectionBackColor = Color.FromArgb(211, 228, 216);
+            this.dgvDonVi.DefaultCellStyle.SelectionForeColor = Color.FromArgb(34, 47, 40);
+            this.dgvDonVi.EnableHeadersVisualStyles = false;
+            this.dgvDonVi.GridColor = Color.FromArgb(229, 233, 226);
+            this.dgvDonVi.Location = new Point(12, 46);
+            this.dgvDonVi.MultiSelect = false;
+            this.dgvDonVi.Name = "dgvDonVi";
+            this.dgvDonVi.ReadOnly = true;
+            this.dgvDonVi.RowHeadersVisible = false;
             this.dgvDonVi.RowTemplate.Height = 30;
-            this.dgvDonVi.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(225, 232, 228);
-            this.dgvDonVi.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(35, 56, 47);
-            this.dgvDonVi.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(211, 228, 216);
-            this.dgvDonVi.DefaultCellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(34, 47, 40);
-            this.dgvDonVi.AlternatingRowsDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(247, 249, 246);
-            this.dgvDonVi.GridColor = System.Drawing.Color.FromArgb(229, 233, 226);
-            this.colDonVi1.Name = "colDonVi1";
-            this.colDonVi1.HeaderText = "Mã";
-            this.colDonVi1.FillWeight = 80F;
-            this.colDonVi1.MinimumWidth = 44;
-            this.colDonVi1.ReadOnly = true;
-            this.colDonVi2.Name = "colDonVi2";
-            this.colDonVi2.HeaderText = "Tên đơn vị";
-            this.colDonVi2.FillWeight = 300F;
-            this.colDonVi2.MinimumWidth = 44;
-            this.colDonVi2.ReadOnly = true;
-            this.dgvDonVi.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] { this.colDonVi1, this.colDonVi2 });
-            // pnlTrangDonVi
-            this.pnlTrangDonVi.Location = new System.Drawing.Point(10, 464);
-            this.pnlTrangDonVi.Size = new System.Drawing.Size(560, 26);
+            this.dgvDonVi.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            this.dgvDonVi.Size = new Size(628, 464);
+            this.dgvDonVi.TabIndex = 2;
+            this.dgvDonVi.SelectionChanged += new System.EventHandler(this.dgvDonVi_SelectionChanged);
+            this.dgvDonVi.CurrentCellChanged += new System.EventHandler(this.dgvDonVi_SelectionChanged);
+
+            this.colDvMa.FillWeight = 18F;
+            this.colDvMa.HeaderText = "Mã ĐV";
+            this.colDvMa.Name = "colDvMa";
+            this.colDvMa.ReadOnly = true;
+            this.colDvTen.FillWeight = 34F;
+            this.colDvTen.HeaderText = "Tên đơn vị";
+            this.colDvTen.Name = "colDvTen";
+            this.colDvTen.ReadOnly = true;
+            this.colDvCap.FillWeight = 24F;
+            this.colDvCap.HeaderText = "Cấp đơn vị";
+            this.colDvCap.Name = "colDvCap";
+            this.colDvCap.ReadOnly = true;
+            this.colDvCha.FillWeight = 24F;
+            this.colDvCha.HeaderText = "Đơn vị cha";
+            this.colDvCha.Name = "colDvCha";
+            this.colDvCha.ReadOnly = true;
+
+            this.pnlTrangDonVi.Controls.Add(this.btnDvDau);
+            this.pnlTrangDonVi.Controls.Add(this.btnDvTruoc);
+            this.pnlTrangDonVi.Controls.Add(this.btnDvSau);
+            this.pnlTrangDonVi.Controls.Add(this.btnDvCuoi);
+            this.pnlTrangDonVi.Controls.Add(this.cboDvTrang);
+            this.pnlTrangDonVi.Controls.Add(this.lblDvTrang);
+            this.pnlTrangDonVi.Font = new Font("Segoe UI", 9F);
+            this.pnlTrangDonVi.Location = new Point(12, 520);
             this.pnlTrangDonVi.Name = "pnlTrangDonVi";
-            this.pnlTrangDonVi.TabIndex = 1;
-            this.pnlTrangDonVi.BackColor = System.Drawing.Color.FromArgb(240, 241, 235);
-            this.pnlTrangDonVi.Font = new System.Drawing.Font("Segoe UI", 9F);
-            // btnDauDonVi
-            this.btnDauDonVi.Location = new System.Drawing.Point(0, 1);
-            this.btnDauDonVi.Size = new System.Drawing.Size(30, 24);
-            this.btnDauDonVi.Name = "btnDauDonVi";
-            this.btnDauDonVi.TabIndex = 0;
-            this.btnDauDonVi.Text = "|<";
-            this.btnDauDonVi.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnDauDonVi.ForeColor = System.Drawing.Color.FromArgb(44, 88, 65);
-            this.btnDauDonVi.BackColor = System.Drawing.Color.White;
-            this.btnDauDonVi.UseVisualStyleBackColor = false;
-            this.btnDauDonVi.Enabled = false;
-            this.btnDauDonVi.AccessibleName = "Trang đầu";
-            // btnTruocDonVi
-            this.btnTruocDonVi.Location = new System.Drawing.Point(33, 1);
-            this.btnTruocDonVi.Size = new System.Drawing.Size(30, 24);
-            this.btnTruocDonVi.Name = "btnTruocDonVi";
-            this.btnTruocDonVi.TabIndex = 1;
-            this.btnTruocDonVi.Text = "<";
-            this.btnTruocDonVi.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnTruocDonVi.ForeColor = System.Drawing.Color.FromArgb(44, 88, 65);
-            this.btnTruocDonVi.BackColor = System.Drawing.Color.White;
-            this.btnTruocDonVi.UseVisualStyleBackColor = false;
-            this.btnTruocDonVi.Enabled = false;
-            this.btnTruocDonVi.AccessibleName = "Trang trước";
-            // btnSauDonVi
-            this.btnSauDonVi.Location = new System.Drawing.Point(66, 1);
-            this.btnSauDonVi.Size = new System.Drawing.Size(30, 24);
-            this.btnSauDonVi.Name = "btnSauDonVi";
-            this.btnSauDonVi.TabIndex = 2;
-            this.btnSauDonVi.Text = ">";
-            this.btnSauDonVi.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSauDonVi.ForeColor = System.Drawing.Color.FromArgb(44, 88, 65);
-            this.btnSauDonVi.BackColor = System.Drawing.Color.White;
-            this.btnSauDonVi.UseVisualStyleBackColor = false;
-            this.btnSauDonVi.Enabled = false;
-            this.btnSauDonVi.AccessibleName = "Trang sau";
-            // btnCuoiDonVi
-            this.btnCuoiDonVi.Location = new System.Drawing.Point(99, 1);
-            this.btnCuoiDonVi.Size = new System.Drawing.Size(30, 24);
-            this.btnCuoiDonVi.Name = "btnCuoiDonVi";
-            this.btnCuoiDonVi.TabIndex = 3;
-            this.btnCuoiDonVi.Text = ">|";
-            this.btnCuoiDonVi.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnCuoiDonVi.ForeColor = System.Drawing.Color.FromArgb(44, 88, 65);
-            this.btnCuoiDonVi.BackColor = System.Drawing.Color.White;
-            this.btnCuoiDonVi.UseVisualStyleBackColor = false;
-            this.btnCuoiDonVi.Enabled = false;
-            this.btnCuoiDonVi.AccessibleName = "Trang cuối";
-            // lblDongDonVi
-            this.lblDongDonVi.Location = new System.Drawing.Point(137, 3);
-            this.lblDongDonVi.Size = new System.Drawing.Size(35, 22);
-            this.lblDongDonVi.Name = "lblDongDonVi";
-            this.lblDongDonVi.TabIndex = 4;
-            this.lblDongDonVi.Text = "Dòng";
-            // cboSoDongDonVi
-            this.cboSoDongDonVi.Location = new System.Drawing.Point(174, 1);
-            this.cboSoDongDonVi.Size = new System.Drawing.Size(57, 24);
-            this.cboSoDongDonVi.Name = "cboSoDongDonVi";
-            this.cboSoDongDonVi.TabIndex = 5;
-            this.cboSoDongDonVi.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboSoDongDonVi.Items.AddRange(new object[] { "5", "10", "20", "50", "100" });
-            this.cboSoDongDonVi.AccessibleName = "Số dòng mỗi trang";
-            // lblTrangDonVi
-            this.lblTrangDonVi.Location = new System.Drawing.Point(237, 3);
-            this.lblTrangDonVi.Size = new System.Drawing.Size(323, 22);
-            this.lblTrangDonVi.Name = "lblTrangDonVi";
-            this.lblTrangDonVi.TabIndex = 6;
-            this.lblTrangDonVi.Text = "0/0 | 0 dòng";
-            this.lblTrangDonVi.ForeColor = System.Drawing.Color.FromArgb(35, 56, 47);
-            this.pnlTrangDonVi.Controls.Add(this.btnDauDonVi);
-            this.pnlTrangDonVi.Controls.Add(this.btnTruocDonVi);
-            this.pnlTrangDonVi.Controls.Add(this.btnSauDonVi);
-            this.pnlTrangDonVi.Controls.Add(this.btnCuoiDonVi);
-            this.pnlTrangDonVi.Controls.Add(this.lblDongDonVi);
-            this.pnlTrangDonVi.Controls.Add(this.cboSoDongDonVi);
-            this.pnlTrangDonVi.Controls.Add(this.lblTrangDonVi);
-            // lblMaDonVi
-            this.lblMaDonVi.Location = new System.Drawing.Point(600, 14);
-            this.lblMaDonVi.Size = new System.Drawing.Size(200, 22);
+            this.pnlTrangDonVi.Size = new Size(628, 26);
+            this.pnlTrangDonVi.TabIndex = 3;
+
+            this.btnDvDau.BackColor = Color.White;
+            this.btnDvDau.FlatAppearance.BorderColor = Color.FromArgb(229, 233, 226);
+            this.btnDvDau.FlatStyle = FlatStyle.Flat;
+            this.btnDvDau.Location = new Point(0, 1);
+            this.btnDvDau.Name = "btnDvDau";
+            this.btnDvDau.Size = new Size(30, 24);
+            this.btnDvDau.Text = "«";
+            this.btnDvDau.UseVisualStyleBackColor = false;
+
+            this.btnDvTruoc.BackColor = Color.White;
+            this.btnDvTruoc.FlatAppearance.BorderColor = Color.FromArgb(229, 233, 226);
+            this.btnDvTruoc.FlatStyle = FlatStyle.Flat;
+            this.btnDvTruoc.Location = new Point(34, 1);
+            this.btnDvTruoc.Name = "btnDvTruoc";
+            this.btnDvTruoc.Size = new Size(30, 24);
+            this.btnDvTruoc.Text = "‹";
+            this.btnDvTruoc.UseVisualStyleBackColor = false;
+
+            this.btnDvSau.BackColor = Color.White;
+            this.btnDvSau.FlatAppearance.BorderColor = Color.FromArgb(229, 233, 226);
+            this.btnDvSau.FlatStyle = FlatStyle.Flat;
+            this.btnDvSau.Location = new Point(68, 1);
+            this.btnDvSau.Name = "btnDvSau";
+            this.btnDvSau.Size = new Size(30, 24);
+            this.btnDvSau.Text = "›";
+            this.btnDvSau.UseVisualStyleBackColor = false;
+
+            this.btnDvCuoi.BackColor = Color.White;
+            this.btnDvCuoi.FlatAppearance.BorderColor = Color.FromArgb(229, 233, 226);
+            this.btnDvCuoi.FlatStyle = FlatStyle.Flat;
+            this.btnDvCuoi.Location = new Point(102, 1);
+            this.btnDvCuoi.Name = "btnDvCuoi";
+            this.btnDvCuoi.Size = new Size(30, 24);
+            this.btnDvCuoi.Text = "»";
+            this.btnDvCuoi.UseVisualStyleBackColor = false;
+
+            this.cboDvTrang.DropDownStyle = ComboBoxStyle.DropDownList;
+            this.cboDvTrang.Location = new Point(174, 1);
+            this.cboDvTrang.Name = "cboDvTrang";
+            this.cboDvTrang.Size = new Size(57, 24);
+            this.cboDvTrang.Visible = false;
+
+            this.lblDvTrang.AutoSize = false;
+            this.lblDvTrang.ForeColor = Color.FromArgb(103, 115, 104);
+            this.lblDvTrang.Location = new Point(140, 0);
+            this.lblDvTrang.Name = "lblDvTrang";
+            this.lblDvTrang.Size = new Size(480, 26);
+            this.lblDvTrang.Text = "0/0 | 0 dòng";
+            this.lblDvTrang.TextAlign = ContentAlignment.MiddleLeft;
+
+            this.pnlThongTinDonVi.BackColor = Color.White;
+            this.pnlThongTinDonVi.BorderStyle = BorderStyle.FixedSingle;
+            this.pnlThongTinDonVi.Controls.Add(this.lblTtDonVi);
+            this.pnlThongTinDonVi.Controls.Add(this.lblMaDonVi);
+            this.pnlThongTinDonVi.Controls.Add(this.txtMaDonVi);
+            this.pnlThongTinDonVi.Controls.Add(this.lblTenDonVi);
+            this.pnlThongTinDonVi.Controls.Add(this.txtTenDonVi);
+            this.pnlThongTinDonVi.Controls.Add(this.lblCapDonVi);
+            this.pnlThongTinDonVi.Controls.Add(this.cboCapDonVi);
+            this.pnlThongTinDonVi.Controls.Add(this.lblDonViCha);
+            this.pnlThongTinDonVi.Controls.Add(this.cboDonViCha);
+            this.pnlThongTinDonVi.Controls.Add(this.lblGhiChuDonVi);
+            this.pnlThongTinDonVi.Location = new Point(674, 8);
+            this.pnlThongTinDonVi.Name = "pnlThongTinDonVi";
+            this.pnlThongTinDonVi.Size = new Size(390, 560);
+            this.pnlThongTinDonVi.TabIndex = 1;
+
+            this.lblTtDonVi.AutoSize = true;
+            this.lblTtDonVi.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            this.lblTtDonVi.ForeColor = Color.FromArgb(44, 88, 65);
+            this.lblTtDonVi.Location = new Point(16, 14);
+            this.lblTtDonVi.Name = "lblTtDonVi";
+            this.lblTtDonVi.Size = new Size(134, 20);
+            this.lblTtDonVi.Text = "Thông tin đơn vị";
+
+            this.lblMaDonVi.AutoSize = true;
+            this.lblMaDonVi.Location = new Point(16, 54);
             this.lblMaDonVi.Name = "lblMaDonVi";
-            this.lblMaDonVi.TabIndex = 2;
-            this.lblMaDonVi.Text = "&Mã (*)";
-            this.lblMaDonVi.AutoSize = false;
-            this.lblMaDonVi.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.lblMaDonVi.ForeColor = System.Drawing.Color.FromArgb(103, 115, 104);
-            this.lblMaDonVi.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
-            // txtMaDonVi
-            this.txtMaDonVi.Location = new System.Drawing.Point(600, 38);
-            this.txtMaDonVi.Size = new System.Drawing.Size(200, 27);
-            this.txtMaDonVi.Name = "txtMaDonVi";
-            this.txtMaDonVi.TabIndex = 3;
+            this.lblMaDonVi.Size = new Size(92, 19);
+            this.lblMaDonVi.Text = "Mã đơn vị (*):";
+
+            this.txtMaDonVi.Location = new Point(16, 78);
             this.txtMaDonVi.MaxLength = 10;
-            // lblTenDonVi
-            this.lblTenDonVi.Location = new System.Drawing.Point(600, 80);
-            this.lblTenDonVi.Size = new System.Drawing.Size(400, 22);
+            this.txtMaDonVi.Name = "txtMaDonVi";
+            this.txtMaDonVi.Size = new Size(354, 25);
+            this.txtMaDonVi.TabIndex = 0;
+
+            this.lblTenDonVi.AutoSize = true;
+            this.lblTenDonVi.Location = new Point(16, 118);
             this.lblTenDonVi.Name = "lblTenDonVi";
-            this.lblTenDonVi.TabIndex = 4;
-            this.lblTenDonVi.Text = "&Tên (*)";
-            this.lblTenDonVi.AutoSize = false;
-            this.lblTenDonVi.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.lblTenDonVi.ForeColor = System.Drawing.Color.FromArgb(103, 115, 104);
-            this.lblTenDonVi.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
-            // txtTenDonVi
-            this.txtTenDonVi.Location = new System.Drawing.Point(600, 104);
-            this.txtTenDonVi.Size = new System.Drawing.Size(420, 27);
-            this.txtTenDonVi.Name = "txtTenDonVi";
-            this.txtTenDonVi.TabIndex = 5;
+            this.lblTenDonVi.Size = new Size(96, 19);
+            this.lblTenDonVi.Text = "Tên đơn vị (*):";
+
+            this.txtTenDonVi.Location = new Point(16, 142);
             this.txtTenDonVi.MaxLength = 150;
-            // btnMoiDonVi
-            this.btnMoiDonVi.Location = new System.Drawing.Point(600, 156);
-            this.btnMoiDonVi.Size = new System.Drawing.Size(120, 34);
-            this.btnMoiDonVi.Name = "btnMoiDonVi";
-            this.btnMoiDonVi.TabIndex = 6;
-            this.btnMoiDonVi.Text = "Thêm mới";
-            this.btnMoiDonVi.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnMoiDonVi.BackColor = System.Drawing.Color.White;
-            this.btnMoiDonVi.ForeColor = System.Drawing.Color.FromArgb(44, 88, 65);
-            this.btnMoiDonVi.UseVisualStyleBackColor = false;
-            this.btnMoiDonVi.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnMoiDonVi.FlatAppearance.BorderSize = 1;
-            this.btnMoiDonVi.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(44, 88, 65);
-            // btnLuuDonVi
-            this.btnLuuDonVi.Location = new System.Drawing.Point(732, 156);
-            this.btnLuuDonVi.Size = new System.Drawing.Size(120, 34);
-            this.btnLuuDonVi.Name = "btnLuuDonVi";
-            this.btnLuuDonVi.TabIndex = 7;
-            this.btnLuuDonVi.Text = "Lưu";
-            this.btnLuuDonVi.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnLuuDonVi.BackColor = System.Drawing.Color.FromArgb(44, 88, 65);
-            this.btnLuuDonVi.ForeColor = System.Drawing.Color.White;
-            this.btnLuuDonVi.UseVisualStyleBackColor = false;
-            this.btnLuuDonVi.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnLuuDonVi.FlatAppearance.BorderSize = 0;
-            // btnXoaDonVi
-            this.btnXoaDonVi.Location = new System.Drawing.Point(864, 156);
-            this.btnXoaDonVi.Size = new System.Drawing.Size(120, 34);
-            this.btnXoaDonVi.Name = "btnXoaDonVi";
-            this.btnXoaDonVi.TabIndex = 8;
-            this.btnXoaDonVi.Text = "Xóa";
-            this.btnXoaDonVi.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnXoaDonVi.BackColor = System.Drawing.Color.White;
-            this.btnXoaDonVi.ForeColor = System.Drawing.Color.FromArgb(44, 88, 65);
-            this.btnXoaDonVi.UseVisualStyleBackColor = false;
-            this.btnXoaDonVi.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnXoaDonVi.FlatAppearance.BorderSize = 1;
-            this.btnXoaDonVi.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(44, 88, 65);
-            this.tabDonVi.Controls.Add(this.dgvDonVi);
-            this.tabDonVi.Controls.Add(this.pnlTrangDonVi);
-            this.tabDonVi.Controls.Add(this.lblMaDonVi);
-            this.tabDonVi.Controls.Add(this.txtMaDonVi);
-            this.tabDonVi.Controls.Add(this.lblTenDonVi);
-            this.tabDonVi.Controls.Add(this.txtTenDonVi);
-            this.tabDonVi.Controls.Add(this.btnMoiDonVi);
-            this.tabDonVi.Controls.Add(this.btnLuuDonVi);
-            this.tabDonVi.Controls.Add(this.btnXoaDonVi);
-            // tabKho
-            this.tabKho.Name = "tabKho";
-            this.tabKho.TabIndex = 1;
-            this.tabKho.Text = "Kho";
-            this.tabKho.BackColor = System.Drawing.Color.White;
-            this.tabKho.Padding = new System.Windows.Forms.Padding(3);
-            // dgvKho
-            this.dgvKho.Location = new System.Drawing.Point(10, 10);
-            this.dgvKho.Size = new System.Drawing.Size(560, 450);
-            this.dgvKho.Name = "dgvKho";
-            this.dgvKho.TabIndex = 0;
-            this.dgvKho.ReadOnly = true;
+            this.txtTenDonVi.Name = "txtTenDonVi";
+            this.txtTenDonVi.Size = new Size(354, 25);
+            this.txtTenDonVi.TabIndex = 1;
+
+            this.lblCapDonVi.AutoSize = true;
+            this.lblCapDonVi.Location = new Point(16, 182);
+            this.lblCapDonVi.Name = "lblCapDonVi";
+            this.lblCapDonVi.Size = new Size(96, 19);
+            this.lblCapDonVi.Text = "Cấp đơn vị (*):";
+
+            this.cboCapDonVi.DropDownStyle = ComboBoxStyle.DropDown;
+            this.cboCapDonVi.FormattingEnabled = true;
+            this.cboCapDonVi.Items.AddRange(new object[] {
+                "Học viện",
+                "Tiểu đoàn",
+                "Khoa",
+                "Viện",
+                "Đại đội",
+                "Đơn vị"
+            });
+            this.cboCapDonVi.Location = new Point(16, 206);
+            this.cboCapDonVi.Name = "cboCapDonVi";
+            this.cboCapDonVi.Size = new Size(354, 26);
+            this.cboCapDonVi.TabIndex = 2;
+
+            this.lblDonViCha.AutoSize = true;
+            this.lblDonViCha.Location = new Point(16, 248);
+            this.lblDonViCha.Name = "lblDonViCha";
+            this.lblDonViCha.Size = new Size(82, 19);
+            this.lblDonViCha.Text = "Đơn vị cha:";
+
+            this.cboDonViCha.DropDownStyle = ComboBoxStyle.DropDownList;
+            this.cboDonViCha.FormattingEnabled = true;
+            this.cboDonViCha.Location = new Point(16, 272);
+            this.cboDonViCha.Name = "cboDonViCha";
+            this.cboDonViCha.Size = new Size(354, 26);
+            this.cboDonViCha.TabIndex = 3;
+
+            this.lblGhiChuDonVi.BackColor = Color.FromArgb(247, 248, 244);
+            this.lblGhiChuDonVi.BorderStyle = BorderStyle.FixedSingle;
+            this.lblGhiChuDonVi.Font = new Font("Segoe UI", 9F);
+            this.lblGhiChuDonVi.ForeColor = Color.FromArgb(95, 108, 99);
+            this.lblGhiChuDonVi.Location = new Point(16, 322);
+            this.lblGhiChuDonVi.Name = "lblGhiChuDonVi";
+            this.lblGhiChuDonVi.Padding = new Padding(10, 8, 10, 8);
+            this.lblGhiChuDonVi.Size = new Size(354, 88);
+            this.lblGhiChuDonVi.Text = "Lưu ý cây đơn vị:\r\n• Không được chọn đơn vị làm cha của chính nó hoặc tạo vòng lặp phân cấp.\r\n• Các trường có dấu (*) là bắt buộc nhập.";
+
+            // =====================================================================
+            // TAB 2: KHO HANG
+            // =====================================================================
+            this.tpKho.BackColor = Color.FromArgb(240, 241, 235);
+            this.tpKho.Controls.Add(this.pnlDsKho);
+            this.tpKho.Controls.Add(this.pnlThongTinKho);
+            this.tpKho.Name = "tpKho";
+            this.tpKho.Padding = new Padding(8);
+            this.tpKho.Size = new Size(1072, 578);
+            this.tpKho.Text = "Kho hàng";
+
+            this.pnlDsKho.BackColor = Color.White;
+            this.pnlDsKho.BorderStyle = BorderStyle.FixedSingle;
+            this.pnlDsKho.Controls.Add(this.lblTimKho);
+            this.pnlDsKho.Controls.Add(this.txtTimKho);
+            this.pnlDsKho.Controls.Add(this.btnTaiLaiKho);
+            this.pnlDsKho.Controls.Add(this.dgvKho);
+            this.pnlDsKho.Controls.Add(this.pnlTrangKho);
+            this.pnlDsKho.Location = new Point(8, 8);
+            this.pnlDsKho.Name = "pnlDsKho";
+            this.pnlDsKho.Size = new Size(654, 560);
+            this.pnlDsKho.TabIndex = 0;
+
+            this.lblTimKho.AutoSize = true;
+            this.lblTimKho.Location = new Point(12, 15);
+            this.lblTimKho.Name = "lblTimKho";
+            this.lblTimKho.Size = new Size(70, 19);
+            this.lblTimKho.Text = "Tìm kiếm:";
+
+            this.txtTimKho.Location = new Point(90, 11);
+            this.txtTimKho.Name = "txtTimKho";
+            this.txtTimKho.Size = new Size(310, 25);
+            this.txtTimKho.TabIndex = 0;
+            this.txtTimKho.TextChanged += new System.EventHandler(this.TimKiem_TextChanged);
+
+            this.btnTaiLaiKho.BackColor = Color.White;
+            this.btnTaiLaiKho.FlatAppearance.BorderColor = Color.FromArgb(196, 204, 196);
+            this.btnTaiLaiKho.FlatStyle = FlatStyle.Flat;
+            this.btnTaiLaiKho.ForeColor = Color.FromArgb(35, 45, 38);
+            this.btnTaiLaiKho.Location = new Point(412, 10);
+            this.btnTaiLaiKho.Name = "btnTaiLaiKho";
+            this.btnTaiLaiKho.Size = new Size(96, 28);
+            this.btnTaiLaiKho.TabIndex = 1;
+            this.btnTaiLaiKho.Text = "Tải lại";
+            this.btnTaiLaiKho.UseVisualStyleBackColor = false;
+            this.btnTaiLaiKho.Click += new System.EventHandler(this.btnTaiLai_Click);
+
             this.dgvKho.AllowUserToAddRows = false;
             this.dgvKho.AllowUserToDeleteRows = false;
             this.dgvKho.AllowUserToResizeRows = false;
-            this.dgvKho.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dgvKho.BackgroundColor = System.Drawing.Color.FromArgb(255, 255, 255);
-            this.dgvKho.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.dgvKho.RowHeadersVisible = false;
-            this.dgvKho.MultiSelect = false;
-            this.dgvKho.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvKho.EnableHeadersVisualStyles = false;
+            this.dgvKho.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(247, 249, 246);
+            this.dgvKho.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvKho.BackgroundColor = Color.White;
+            this.dgvKho.BorderStyle = BorderStyle.None;
+            this.dgvKho.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            this.dgvKho.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(225, 232, 228);
+            this.dgvKho.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            this.dgvKho.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(35, 56, 47);
+            this.dgvKho.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.True;
             this.dgvKho.ColumnHeadersHeight = 36;
-            this.dgvKho.ColumnHeadersDefaultCellStyle.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvKho.ColumnHeadersDefaultCellStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            this.dgvKho.Columns.AddRange(new DataGridViewColumn[] { this.colKhoMa, this.colKhoTen, this.colKhoViTri });
+            this.dgvKho.DefaultCellStyle.SelectionBackColor = Color.FromArgb(211, 228, 216);
+            this.dgvKho.DefaultCellStyle.SelectionForeColor = Color.FromArgb(34, 47, 40);
+            this.dgvKho.EnableHeadersVisualStyles = false;
+            this.dgvKho.GridColor = Color.FromArgb(229, 233, 226);
+            this.dgvKho.Location = new Point(12, 46);
+            this.dgvKho.MultiSelect = false;
+            this.dgvKho.Name = "dgvKho";
+            this.dgvKho.ReadOnly = true;
+            this.dgvKho.RowHeadersVisible = false;
             this.dgvKho.RowTemplate.Height = 30;
-            this.dgvKho.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(225, 232, 228);
-            this.dgvKho.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(35, 56, 47);
-            this.dgvKho.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(211, 228, 216);
-            this.dgvKho.DefaultCellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(34, 47, 40);
-            this.dgvKho.AlternatingRowsDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(247, 249, 246);
-            this.dgvKho.GridColor = System.Drawing.Color.FromArgb(229, 233, 226);
-            this.colKho1.Name = "colKho1";
-            this.colKho1.HeaderText = "Mã";
-            this.colKho1.FillWeight = 80F;
-            this.colKho1.MinimumWidth = 44;
-            this.colKho1.ReadOnly = true;
-            this.colKho2.Name = "colKho2";
-            this.colKho2.HeaderText = "Tên kho";
-            this.colKho2.FillWeight = 300F;
-            this.colKho2.MinimumWidth = 44;
-            this.colKho2.ReadOnly = true;
-            this.dgvKho.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] { this.colKho1, this.colKho2 });
-            // pnlTrangKho
-            this.pnlTrangKho.Location = new System.Drawing.Point(10, 464);
-            this.pnlTrangKho.Size = new System.Drawing.Size(560, 26);
+            this.dgvKho.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            this.dgvKho.Size = new Size(628, 464);
+            this.dgvKho.TabIndex = 2;
+            this.dgvKho.SelectionChanged += new System.EventHandler(this.dgvKho_SelectionChanged);
+            this.dgvKho.CurrentCellChanged += new System.EventHandler(this.dgvKho_SelectionChanged);
+
+            this.colKhoMa.FillWeight = 20F;
+            this.colKhoMa.HeaderText = "Mã kho";
+            this.colKhoMa.Name = "colKhoMa";
+            this.colKhoMa.ReadOnly = true;
+            this.colKhoTen.FillWeight = 42F;
+            this.colKhoTen.HeaderText = "Tên kho";
+            this.colKhoTen.Name = "colKhoTen";
+            this.colKhoTen.ReadOnly = true;
+            this.colKhoViTri.FillWeight = 38F;
+            this.colKhoViTri.HeaderText = "Vị trí";
+            this.colKhoViTri.Name = "colKhoViTri";
+            this.colKhoViTri.ReadOnly = true;
+
+            this.pnlTrangKho.Controls.Add(this.btnKhoDau);
+            this.pnlTrangKho.Controls.Add(this.btnKhoTruoc);
+            this.pnlTrangKho.Controls.Add(this.btnKhoSau);
+            this.pnlTrangKho.Controls.Add(this.btnKhoCuoi);
+            this.pnlTrangKho.Controls.Add(this.cboKhoTrang);
+            this.pnlTrangKho.Controls.Add(this.lblKhoTrang);
+            this.pnlTrangKho.Font = new Font("Segoe UI", 9F);
+            this.pnlTrangKho.Location = new Point(12, 520);
             this.pnlTrangKho.Name = "pnlTrangKho";
-            this.pnlTrangKho.TabIndex = 1;
-            this.pnlTrangKho.BackColor = System.Drawing.Color.FromArgb(240, 241, 235);
-            this.pnlTrangKho.Font = new System.Drawing.Font("Segoe UI", 9F);
-            // btnDauKho
-            this.btnDauKho.Location = new System.Drawing.Point(0, 1);
-            this.btnDauKho.Size = new System.Drawing.Size(30, 24);
-            this.btnDauKho.Name = "btnDauKho";
-            this.btnDauKho.TabIndex = 0;
-            this.btnDauKho.Text = "|<";
-            this.btnDauKho.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnDauKho.ForeColor = System.Drawing.Color.FromArgb(44, 88, 65);
-            this.btnDauKho.BackColor = System.Drawing.Color.White;
-            this.btnDauKho.UseVisualStyleBackColor = false;
-            this.btnDauKho.Enabled = false;
-            this.btnDauKho.AccessibleName = "Trang đầu";
-            // btnTruocKho
-            this.btnTruocKho.Location = new System.Drawing.Point(33, 1);
-            this.btnTruocKho.Size = new System.Drawing.Size(30, 24);
-            this.btnTruocKho.Name = "btnTruocKho";
-            this.btnTruocKho.TabIndex = 1;
-            this.btnTruocKho.Text = "<";
-            this.btnTruocKho.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnTruocKho.ForeColor = System.Drawing.Color.FromArgb(44, 88, 65);
-            this.btnTruocKho.BackColor = System.Drawing.Color.White;
-            this.btnTruocKho.UseVisualStyleBackColor = false;
-            this.btnTruocKho.Enabled = false;
-            this.btnTruocKho.AccessibleName = "Trang trước";
-            // btnSauKho
-            this.btnSauKho.Location = new System.Drawing.Point(66, 1);
-            this.btnSauKho.Size = new System.Drawing.Size(30, 24);
-            this.btnSauKho.Name = "btnSauKho";
-            this.btnSauKho.TabIndex = 2;
-            this.btnSauKho.Text = ">";
-            this.btnSauKho.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSauKho.ForeColor = System.Drawing.Color.FromArgb(44, 88, 65);
-            this.btnSauKho.BackColor = System.Drawing.Color.White;
-            this.btnSauKho.UseVisualStyleBackColor = false;
-            this.btnSauKho.Enabled = false;
-            this.btnSauKho.AccessibleName = "Trang sau";
-            // btnCuoiKho
-            this.btnCuoiKho.Location = new System.Drawing.Point(99, 1);
-            this.btnCuoiKho.Size = new System.Drawing.Size(30, 24);
-            this.btnCuoiKho.Name = "btnCuoiKho";
-            this.btnCuoiKho.TabIndex = 3;
-            this.btnCuoiKho.Text = ">|";
-            this.btnCuoiKho.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnCuoiKho.ForeColor = System.Drawing.Color.FromArgb(44, 88, 65);
-            this.btnCuoiKho.BackColor = System.Drawing.Color.White;
-            this.btnCuoiKho.UseVisualStyleBackColor = false;
-            this.btnCuoiKho.Enabled = false;
-            this.btnCuoiKho.AccessibleName = "Trang cuối";
-            // lblDongKho
-            this.lblDongKho.Location = new System.Drawing.Point(137, 3);
-            this.lblDongKho.Size = new System.Drawing.Size(35, 22);
-            this.lblDongKho.Name = "lblDongKho";
-            this.lblDongKho.TabIndex = 4;
-            this.lblDongKho.Text = "Dòng";
-            // cboSoDongKho
-            this.cboSoDongKho.Location = new System.Drawing.Point(174, 1);
-            this.cboSoDongKho.Size = new System.Drawing.Size(57, 24);
-            this.cboSoDongKho.Name = "cboSoDongKho";
-            this.cboSoDongKho.TabIndex = 5;
-            this.cboSoDongKho.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboSoDongKho.Items.AddRange(new object[] { "5", "10", "20", "50", "100" });
-            this.cboSoDongKho.AccessibleName = "Số dòng mỗi trang";
-            // lblTrangKho
-            this.lblTrangKho.Location = new System.Drawing.Point(237, 3);
-            this.lblTrangKho.Size = new System.Drawing.Size(323, 22);
-            this.lblTrangKho.Name = "lblTrangKho";
-            this.lblTrangKho.TabIndex = 6;
-            this.lblTrangKho.Text = "0/0 | 0 dòng";
-            this.lblTrangKho.ForeColor = System.Drawing.Color.FromArgb(35, 56, 47);
-            this.pnlTrangKho.Controls.Add(this.btnDauKho);
-            this.pnlTrangKho.Controls.Add(this.btnTruocKho);
-            this.pnlTrangKho.Controls.Add(this.btnSauKho);
-            this.pnlTrangKho.Controls.Add(this.btnCuoiKho);
-            this.pnlTrangKho.Controls.Add(this.lblDongKho);
-            this.pnlTrangKho.Controls.Add(this.cboSoDongKho);
-            this.pnlTrangKho.Controls.Add(this.lblTrangKho);
-            // lblMaKho
-            this.lblMaKho.Location = new System.Drawing.Point(600, 14);
-            this.lblMaKho.Size = new System.Drawing.Size(200, 22);
+            this.pnlTrangKho.Size = new Size(628, 26);
+            this.pnlTrangKho.TabIndex = 3;
+
+            this.btnKhoDau.BackColor = Color.White;
+            this.btnKhoDau.FlatAppearance.BorderColor = Color.FromArgb(229, 233, 226);
+            this.btnKhoDau.FlatStyle = FlatStyle.Flat;
+            this.btnKhoDau.Location = new Point(0, 1);
+            this.btnKhoDau.Name = "btnKhoDau";
+            this.btnKhoDau.Size = new Size(30, 24);
+            this.btnKhoDau.Text = "«";
+            this.btnKhoDau.UseVisualStyleBackColor = false;
+
+            this.btnKhoTruoc.BackColor = Color.White;
+            this.btnKhoTruoc.FlatAppearance.BorderColor = Color.FromArgb(229, 233, 226);
+            this.btnKhoTruoc.FlatStyle = FlatStyle.Flat;
+            this.btnKhoTruoc.Location = new Point(34, 1);
+            this.btnKhoTruoc.Name = "btnKhoTruoc";
+            this.btnKhoTruoc.Size = new Size(30, 24);
+            this.btnKhoTruoc.Text = "‹";
+            this.btnKhoTruoc.UseVisualStyleBackColor = false;
+
+            this.btnKhoSau.BackColor = Color.White;
+            this.btnKhoSau.FlatAppearance.BorderColor = Color.FromArgb(229, 233, 226);
+            this.btnKhoSau.FlatStyle = FlatStyle.Flat;
+            this.btnKhoSau.Location = new Point(68, 1);
+            this.btnKhoSau.Name = "btnKhoSau";
+            this.btnKhoSau.Size = new Size(30, 24);
+            this.btnKhoSau.Text = "›";
+            this.btnKhoSau.UseVisualStyleBackColor = false;
+
+            this.btnKhoCuoi.BackColor = Color.White;
+            this.btnKhoCuoi.FlatAppearance.BorderColor = Color.FromArgb(229, 233, 226);
+            this.btnKhoCuoi.FlatStyle = FlatStyle.Flat;
+            this.btnKhoCuoi.Location = new Point(102, 1);
+            this.btnKhoCuoi.Name = "btnKhoCuoi";
+            this.btnKhoCuoi.Size = new Size(30, 24);
+            this.btnKhoCuoi.Text = "»";
+            this.btnKhoCuoi.UseVisualStyleBackColor = false;
+
+            this.cboKhoTrang.DropDownStyle = ComboBoxStyle.DropDownList;
+            this.cboKhoTrang.Location = new Point(174, 1);
+            this.cboKhoTrang.Name = "cboKhoTrang";
+            this.cboKhoTrang.Size = new Size(57, 24);
+            this.cboKhoTrang.Visible = false;
+
+            this.lblKhoTrang.AutoSize = false;
+            this.lblKhoTrang.ForeColor = Color.FromArgb(103, 115, 104);
+            this.lblKhoTrang.Location = new Point(140, 0);
+            this.lblKhoTrang.Name = "lblKhoTrang";
+            this.lblKhoTrang.Size = new Size(480, 26);
+            this.lblKhoTrang.Text = "0/0 | 0 dòng";
+            this.lblKhoTrang.TextAlign = ContentAlignment.MiddleLeft;
+
+            this.pnlThongTinKho.BackColor = Color.White;
+            this.pnlThongTinKho.BorderStyle = BorderStyle.FixedSingle;
+            this.pnlThongTinKho.Controls.Add(this.lblTtKho);
+            this.pnlThongTinKho.Controls.Add(this.lblMaKho);
+            this.pnlThongTinKho.Controls.Add(this.txtMaKho);
+            this.pnlThongTinKho.Controls.Add(this.lblTenKho);
+            this.pnlThongTinKho.Controls.Add(this.txtTenKho);
+            this.pnlThongTinKho.Controls.Add(this.lblViTriKho);
+            this.pnlThongTinKho.Controls.Add(this.txtViTriKho);
+            this.pnlThongTinKho.Location = new Point(674, 8);
+            this.pnlThongTinKho.Name = "pnlThongTinKho";
+            this.pnlThongTinKho.Size = new Size(390, 560);
+            this.pnlThongTinKho.TabIndex = 1;
+
+            this.lblTtKho.AutoSize = true;
+            this.lblTtKho.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            this.lblTtKho.ForeColor = Color.FromArgb(44, 88, 65);
+            this.lblTtKho.Location = new Point(16, 14);
+            this.lblTtKho.Name = "lblTtKho";
+            this.lblTtKho.Size = new Size(150, 20);
+            this.lblTtKho.Text = "Thông tin kho hàng";
+
+            this.lblMaKho.AutoSize = true;
+            this.lblMaKho.Location = new Point(16, 54);
             this.lblMaKho.Name = "lblMaKho";
-            this.lblMaKho.TabIndex = 2;
-            this.lblMaKho.Text = "&Mã (*)";
-            this.lblMaKho.AutoSize = false;
-            this.lblMaKho.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.lblMaKho.ForeColor = System.Drawing.Color.FromArgb(103, 115, 104);
-            this.lblMaKho.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
-            // txtMaKho
-            this.txtMaKho.Location = new System.Drawing.Point(600, 38);
-            this.txtMaKho.Size = new System.Drawing.Size(200, 27);
-            this.txtMaKho.Name = "txtMaKho";
-            this.txtMaKho.TabIndex = 3;
+            this.lblMaKho.Size = new Size(76, 19);
+            this.lblMaKho.Text = "Mã kho (*):";
+
+            this.txtMaKho.Location = new Point(16, 78);
             this.txtMaKho.MaxLength = 10;
-            // lblTenKho
-            this.lblTenKho.Location = new System.Drawing.Point(600, 80);
-            this.lblTenKho.Size = new System.Drawing.Size(400, 22);
+            this.txtMaKho.Name = "txtMaKho";
+            this.txtMaKho.Size = new Size(354, 25);
+            this.txtMaKho.TabIndex = 0;
+
+            this.lblTenKho.AutoSize = true;
+            this.lblTenKho.Location = new Point(16, 118);
             this.lblTenKho.Name = "lblTenKho";
-            this.lblTenKho.TabIndex = 4;
-            this.lblTenKho.Text = "&Tên (*)";
-            this.lblTenKho.AutoSize = false;
-            this.lblTenKho.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.lblTenKho.ForeColor = System.Drawing.Color.FromArgb(103, 115, 104);
-            this.lblTenKho.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
-            // txtTenKho
-            this.txtTenKho.Location = new System.Drawing.Point(600, 104);
-            this.txtTenKho.Size = new System.Drawing.Size(420, 27);
+            this.lblTenKho.Size = new Size(80, 19);
+            this.lblTenKho.Text = "Tên kho (*):";
+
+            this.txtTenKho.Location = new Point(16, 142);
+            this.txtTenKho.MaxLength = 100;
             this.txtTenKho.Name = "txtTenKho";
-            this.txtTenKho.TabIndex = 5;
-            this.txtTenKho.MaxLength = 150;
-            // btnMoiKho
-            this.btnMoiKho.Location = new System.Drawing.Point(600, 156);
-            this.btnMoiKho.Size = new System.Drawing.Size(120, 34);
-            this.btnMoiKho.Name = "btnMoiKho";
-            this.btnMoiKho.TabIndex = 6;
-            this.btnMoiKho.Text = "Thêm mới";
-            this.btnMoiKho.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnMoiKho.BackColor = System.Drawing.Color.White;
-            this.btnMoiKho.ForeColor = System.Drawing.Color.FromArgb(44, 88, 65);
-            this.btnMoiKho.UseVisualStyleBackColor = false;
-            this.btnMoiKho.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnMoiKho.FlatAppearance.BorderSize = 1;
-            this.btnMoiKho.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(44, 88, 65);
-            // btnLuuKho
-            this.btnLuuKho.Location = new System.Drawing.Point(732, 156);
-            this.btnLuuKho.Size = new System.Drawing.Size(120, 34);
-            this.btnLuuKho.Name = "btnLuuKho";
-            this.btnLuuKho.TabIndex = 7;
-            this.btnLuuKho.Text = "Lưu";
-            this.btnLuuKho.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnLuuKho.BackColor = System.Drawing.Color.FromArgb(44, 88, 65);
-            this.btnLuuKho.ForeColor = System.Drawing.Color.White;
-            this.btnLuuKho.UseVisualStyleBackColor = false;
-            this.btnLuuKho.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnLuuKho.FlatAppearance.BorderSize = 0;
-            // btnXoaKho
-            this.btnXoaKho.Location = new System.Drawing.Point(864, 156);
-            this.btnXoaKho.Size = new System.Drawing.Size(120, 34);
-            this.btnXoaKho.Name = "btnXoaKho";
-            this.btnXoaKho.TabIndex = 8;
-            this.btnXoaKho.Text = "Xóa";
-            this.btnXoaKho.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnXoaKho.BackColor = System.Drawing.Color.White;
-            this.btnXoaKho.ForeColor = System.Drawing.Color.FromArgb(44, 88, 65);
-            this.btnXoaKho.UseVisualStyleBackColor = false;
-            this.btnXoaKho.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnXoaKho.FlatAppearance.BorderSize = 1;
-            this.btnXoaKho.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(44, 88, 65);
-            this.tabKho.Controls.Add(this.dgvKho);
-            this.tabKho.Controls.Add(this.pnlTrangKho);
-            this.tabKho.Controls.Add(this.lblMaKho);
-            this.tabKho.Controls.Add(this.txtMaKho);
-            this.tabKho.Controls.Add(this.lblTenKho);
-            this.tabKho.Controls.Add(this.txtTenKho);
-            this.tabKho.Controls.Add(this.btnMoiKho);
-            this.tabKho.Controls.Add(this.btnLuuKho);
-            this.tabKho.Controls.Add(this.btnXoaKho);
-            // tabNcc
-            this.tabNcc.Name = "tabNcc";
-            this.tabNcc.TabIndex = 2;
-            this.tabNcc.Text = "Nhà cung cấp";
-            this.tabNcc.BackColor = System.Drawing.Color.White;
-            this.tabNcc.Padding = new System.Windows.Forms.Padding(3);
-            // dgvNcc
-            this.dgvNcc.Location = new System.Drawing.Point(10, 10);
-            this.dgvNcc.Size = new System.Drawing.Size(560, 450);
-            this.dgvNcc.Name = "dgvNcc";
-            this.dgvNcc.TabIndex = 0;
-            this.dgvNcc.ReadOnly = true;
+            this.txtTenKho.Size = new Size(354, 25);
+            this.txtTenKho.TabIndex = 1;
+
+            this.lblViTriKho.AutoSize = true;
+            this.lblViTriKho.Location = new Point(16, 182);
+            this.lblViTriKho.Name = "lblViTriKho";
+            this.lblViTriKho.Size = new Size(70, 19);
+            this.lblViTriKho.Text = "Vị trí kho:";
+
+            this.txtViTriKho.Location = new Point(16, 206);
+            this.txtViTriKho.MaxLength = 150;
+            this.txtViTriKho.Name = "txtViTriKho";
+            this.txtViTriKho.Size = new Size(354, 25);
+            this.txtViTriKho.TabIndex = 2;
+
+            // =====================================================================
+            // TAB 3: NHA CUNG CAP
+            // =====================================================================
+            this.tpNcc.BackColor = Color.FromArgb(240, 241, 235);
+            this.tpNcc.Controls.Add(this.pnlDsNcc);
+            this.tpNcc.Controls.Add(this.pnlThongTinNcc);
+            this.tpNcc.Name = "tpNcc";
+            this.tpNcc.Padding = new Padding(8);
+            this.tpNcc.Size = new Size(1072, 578);
+            this.tpNcc.Text = "Nhà cung cấp";
+
+            this.pnlDsNcc.BackColor = Color.White;
+            this.pnlDsNcc.BorderStyle = BorderStyle.FixedSingle;
+            this.pnlDsNcc.Controls.Add(this.lblTimNcc);
+            this.pnlDsNcc.Controls.Add(this.txtTimNcc);
+            this.pnlDsNcc.Controls.Add(this.btnTaiLaiNcc);
+            this.pnlDsNcc.Controls.Add(this.dgvNcc);
+            this.pnlDsNcc.Controls.Add(this.pnlTrangNcc);
+            this.pnlDsNcc.Location = new Point(8, 8);
+            this.pnlDsNcc.Name = "pnlDsNcc";
+            this.pnlDsNcc.Size = new Size(654, 560);
+            this.pnlDsNcc.TabIndex = 0;
+
+            this.lblTimNcc.AutoSize = true;
+            this.lblTimNcc.Location = new Point(12, 15);
+            this.lblTimNcc.Name = "lblTimNcc";
+            this.lblTimNcc.Size = new Size(70, 19);
+            this.lblTimNcc.Text = "Tìm kiếm:";
+
+            this.txtTimNcc.Location = new Point(90, 11);
+            this.txtTimNcc.Name = "txtTimNcc";
+            this.txtTimNcc.Size = new Size(310, 25);
+            this.txtTimNcc.TabIndex = 0;
+            this.txtTimNcc.TextChanged += new System.EventHandler(this.TimKiem_TextChanged);
+
+            this.btnTaiLaiNcc.BackColor = Color.White;
+            this.btnTaiLaiNcc.FlatAppearance.BorderColor = Color.FromArgb(196, 204, 196);
+            this.btnTaiLaiNcc.FlatStyle = FlatStyle.Flat;
+            this.btnTaiLaiNcc.ForeColor = Color.FromArgb(35, 45, 38);
+            this.btnTaiLaiNcc.Location = new Point(412, 10);
+            this.btnTaiLaiNcc.Name = "btnTaiLaiNcc";
+            this.btnTaiLaiNcc.Size = new Size(96, 28);
+            this.btnTaiLaiNcc.TabIndex = 1;
+            this.btnTaiLaiNcc.Text = "Tải lại";
+            this.btnTaiLaiNcc.UseVisualStyleBackColor = false;
+            this.btnTaiLaiNcc.Click += new System.EventHandler(this.btnTaiLai_Click);
+
             this.dgvNcc.AllowUserToAddRows = false;
             this.dgvNcc.AllowUserToDeleteRows = false;
             this.dgvNcc.AllowUserToResizeRows = false;
-            this.dgvNcc.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dgvNcc.BackgroundColor = System.Drawing.Color.FromArgb(255, 255, 255);
-            this.dgvNcc.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.dgvNcc.RowHeadersVisible = false;
-            this.dgvNcc.MultiSelect = false;
-            this.dgvNcc.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvNcc.EnableHeadersVisualStyles = false;
+            this.dgvNcc.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(247, 249, 246);
+            this.dgvNcc.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvNcc.BackgroundColor = Color.White;
+            this.dgvNcc.BorderStyle = BorderStyle.None;
+            this.dgvNcc.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            this.dgvNcc.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(225, 232, 228);
+            this.dgvNcc.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            this.dgvNcc.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(35, 56, 47);
+            this.dgvNcc.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.True;
             this.dgvNcc.ColumnHeadersHeight = 36;
-            this.dgvNcc.ColumnHeadersDefaultCellStyle.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvNcc.ColumnHeadersDefaultCellStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            this.dgvNcc.Columns.AddRange(new DataGridViewColumn[] { this.colNccMa, this.colNccTen, this.colNccSdt, this.colNccDiaChi });
+            this.dgvNcc.DefaultCellStyle.SelectionBackColor = Color.FromArgb(211, 228, 216);
+            this.dgvNcc.DefaultCellStyle.SelectionForeColor = Color.FromArgb(34, 47, 40);
+            this.dgvNcc.EnableHeadersVisualStyles = false;
+            this.dgvNcc.GridColor = Color.FromArgb(229, 233, 226);
+            this.dgvNcc.Location = new Point(12, 46);
+            this.dgvNcc.MultiSelect = false;
+            this.dgvNcc.Name = "dgvNcc";
+            this.dgvNcc.ReadOnly = true;
+            this.dgvNcc.RowHeadersVisible = false;
             this.dgvNcc.RowTemplate.Height = 30;
-            this.dgvNcc.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(225, 232, 228);
-            this.dgvNcc.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(35, 56, 47);
-            this.dgvNcc.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(211, 228, 216);
-            this.dgvNcc.DefaultCellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(34, 47, 40);
-            this.dgvNcc.AlternatingRowsDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(247, 249, 246);
-            this.dgvNcc.GridColor = System.Drawing.Color.FromArgb(229, 233, 226);
-            this.colNcc1.Name = "colNcc1";
-            this.colNcc1.HeaderText = "Mã";
-            this.colNcc1.FillWeight = 80F;
-            this.colNcc1.MinimumWidth = 44;
-            this.colNcc1.ReadOnly = true;
-            this.colNcc2.Name = "colNcc2";
-            this.colNcc2.HeaderText = "Tên nhà cung cấp";
-            this.colNcc2.FillWeight = 300F;
-            this.colNcc2.MinimumWidth = 44;
-            this.colNcc2.ReadOnly = true;
-            this.dgvNcc.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] { this.colNcc1, this.colNcc2 });
-            // pnlTrangNcc
-            this.pnlTrangNcc.Location = new System.Drawing.Point(10, 464);
-            this.pnlTrangNcc.Size = new System.Drawing.Size(560, 26);
+            this.dgvNcc.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            this.dgvNcc.Size = new Size(628, 464);
+            this.dgvNcc.TabIndex = 2;
+            this.dgvNcc.SelectionChanged += new System.EventHandler(this.dgvNcc_SelectionChanged);
+            this.dgvNcc.CurrentCellChanged += new System.EventHandler(this.dgvNcc_SelectionChanged);
+
+            this.colNccMa.FillWeight = 16F;
+            this.colNccMa.HeaderText = "Mã NCC";
+            this.colNccMa.Name = "colNccMa";
+            this.colNccMa.ReadOnly = true;
+            this.colNccTen.FillWeight = 34F;
+            this.colNccTen.HeaderText = "Tên nhà cung cấp";
+            this.colNccTen.Name = "colNccTen";
+            this.colNccTen.ReadOnly = true;
+            this.colNccSdt.FillWeight = 20F;
+            this.colNccSdt.HeaderText = "SĐT";
+            this.colNccSdt.Name = "colNccSdt";
+            this.colNccSdt.ReadOnly = true;
+            this.colNccDiaChi.FillWeight = 30F;
+            this.colNccDiaChi.HeaderText = "Địa chỉ";
+            this.colNccDiaChi.Name = "colNccDiaChi";
+            this.colNccDiaChi.ReadOnly = true;
+
+            this.pnlTrangNcc.Controls.Add(this.btnNccDau);
+            this.pnlTrangNcc.Controls.Add(this.btnNccTruoc);
+            this.pnlTrangNcc.Controls.Add(this.btnNccSau);
+            this.pnlTrangNcc.Controls.Add(this.btnNccCuoi);
+            this.pnlTrangNcc.Controls.Add(this.cboNccTrang);
+            this.pnlTrangNcc.Controls.Add(this.lblNccTrang);
+            this.pnlTrangNcc.Font = new Font("Segoe UI", 9F);
+            this.pnlTrangNcc.Location = new Point(12, 520);
             this.pnlTrangNcc.Name = "pnlTrangNcc";
-            this.pnlTrangNcc.TabIndex = 1;
-            this.pnlTrangNcc.BackColor = System.Drawing.Color.FromArgb(240, 241, 235);
-            this.pnlTrangNcc.Font = new System.Drawing.Font("Segoe UI", 9F);
-            // btnDauNcc
-            this.btnDauNcc.Location = new System.Drawing.Point(0, 1);
-            this.btnDauNcc.Size = new System.Drawing.Size(30, 24);
-            this.btnDauNcc.Name = "btnDauNcc";
-            this.btnDauNcc.TabIndex = 0;
-            this.btnDauNcc.Text = "|<";
-            this.btnDauNcc.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnDauNcc.ForeColor = System.Drawing.Color.FromArgb(44, 88, 65);
-            this.btnDauNcc.BackColor = System.Drawing.Color.White;
-            this.btnDauNcc.UseVisualStyleBackColor = false;
-            this.btnDauNcc.Enabled = false;
-            this.btnDauNcc.AccessibleName = "Trang đầu";
-            // btnTruocNcc
-            this.btnTruocNcc.Location = new System.Drawing.Point(33, 1);
-            this.btnTruocNcc.Size = new System.Drawing.Size(30, 24);
-            this.btnTruocNcc.Name = "btnTruocNcc";
-            this.btnTruocNcc.TabIndex = 1;
-            this.btnTruocNcc.Text = "<";
-            this.btnTruocNcc.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnTruocNcc.ForeColor = System.Drawing.Color.FromArgb(44, 88, 65);
-            this.btnTruocNcc.BackColor = System.Drawing.Color.White;
-            this.btnTruocNcc.UseVisualStyleBackColor = false;
-            this.btnTruocNcc.Enabled = false;
-            this.btnTruocNcc.AccessibleName = "Trang trước";
-            // btnSauNcc
-            this.btnSauNcc.Location = new System.Drawing.Point(66, 1);
-            this.btnSauNcc.Size = new System.Drawing.Size(30, 24);
-            this.btnSauNcc.Name = "btnSauNcc";
-            this.btnSauNcc.TabIndex = 2;
-            this.btnSauNcc.Text = ">";
-            this.btnSauNcc.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSauNcc.ForeColor = System.Drawing.Color.FromArgb(44, 88, 65);
-            this.btnSauNcc.BackColor = System.Drawing.Color.White;
-            this.btnSauNcc.UseVisualStyleBackColor = false;
-            this.btnSauNcc.Enabled = false;
-            this.btnSauNcc.AccessibleName = "Trang sau";
-            // btnCuoiNcc
-            this.btnCuoiNcc.Location = new System.Drawing.Point(99, 1);
-            this.btnCuoiNcc.Size = new System.Drawing.Size(30, 24);
-            this.btnCuoiNcc.Name = "btnCuoiNcc";
-            this.btnCuoiNcc.TabIndex = 3;
-            this.btnCuoiNcc.Text = ">|";
-            this.btnCuoiNcc.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnCuoiNcc.ForeColor = System.Drawing.Color.FromArgb(44, 88, 65);
-            this.btnCuoiNcc.BackColor = System.Drawing.Color.White;
-            this.btnCuoiNcc.UseVisualStyleBackColor = false;
-            this.btnCuoiNcc.Enabled = false;
-            this.btnCuoiNcc.AccessibleName = "Trang cuối";
-            // lblDongNcc
-            this.lblDongNcc.Location = new System.Drawing.Point(137, 3);
-            this.lblDongNcc.Size = new System.Drawing.Size(35, 22);
-            this.lblDongNcc.Name = "lblDongNcc";
-            this.lblDongNcc.TabIndex = 4;
-            this.lblDongNcc.Text = "Dòng";
-            // cboSoDongNcc
-            this.cboSoDongNcc.Location = new System.Drawing.Point(174, 1);
-            this.cboSoDongNcc.Size = new System.Drawing.Size(57, 24);
-            this.cboSoDongNcc.Name = "cboSoDongNcc";
-            this.cboSoDongNcc.TabIndex = 5;
-            this.cboSoDongNcc.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboSoDongNcc.Items.AddRange(new object[] { "5", "10", "20", "50", "100" });
-            this.cboSoDongNcc.AccessibleName = "Số dòng mỗi trang";
-            // lblTrangNcc
-            this.lblTrangNcc.Location = new System.Drawing.Point(237, 3);
-            this.lblTrangNcc.Size = new System.Drawing.Size(323, 22);
-            this.lblTrangNcc.Name = "lblTrangNcc";
-            this.lblTrangNcc.TabIndex = 6;
-            this.lblTrangNcc.Text = "0/0 | 0 dòng";
-            this.lblTrangNcc.ForeColor = System.Drawing.Color.FromArgb(35, 56, 47);
-            this.pnlTrangNcc.Controls.Add(this.btnDauNcc);
-            this.pnlTrangNcc.Controls.Add(this.btnTruocNcc);
-            this.pnlTrangNcc.Controls.Add(this.btnSauNcc);
-            this.pnlTrangNcc.Controls.Add(this.btnCuoiNcc);
-            this.pnlTrangNcc.Controls.Add(this.lblDongNcc);
-            this.pnlTrangNcc.Controls.Add(this.cboSoDongNcc);
-            this.pnlTrangNcc.Controls.Add(this.lblTrangNcc);
-            // lblMaNcc
-            this.lblMaNcc.Location = new System.Drawing.Point(600, 14);
-            this.lblMaNcc.Size = new System.Drawing.Size(200, 22);
+            this.pnlTrangNcc.Size = new Size(628, 26);
+            this.pnlTrangNcc.TabIndex = 3;
+
+            this.btnNccDau.BackColor = Color.White;
+            this.btnNccDau.FlatAppearance.BorderColor = Color.FromArgb(229, 233, 226);
+            this.btnNccDau.FlatStyle = FlatStyle.Flat;
+            this.btnNccDau.Location = new Point(0, 1);
+            this.btnNccDau.Name = "btnNccDau";
+            this.btnNccDau.Size = new Size(30, 24);
+            this.btnNccDau.Text = "«";
+            this.btnNccDau.UseVisualStyleBackColor = false;
+
+            this.btnNccTruoc.BackColor = Color.White;
+            this.btnNccTruoc.FlatAppearance.BorderColor = Color.FromArgb(229, 233, 226);
+            this.btnNccTruoc.FlatStyle = FlatStyle.Flat;
+            this.btnNccTruoc.Location = new Point(34, 1);
+            this.btnNccTruoc.Name = "btnNccTruoc";
+            this.btnNccTruoc.Size = new Size(30, 24);
+            this.btnNccTruoc.Text = "‹";
+            this.btnNccTruoc.UseVisualStyleBackColor = false;
+
+            this.btnNccSau.BackColor = Color.White;
+            this.btnNccSau.FlatAppearance.BorderColor = Color.FromArgb(229, 233, 226);
+            this.btnNccSau.FlatStyle = FlatStyle.Flat;
+            this.btnNccSau.Location = new Point(68, 1);
+            this.btnNccSau.Name = "btnNccSau";
+            this.btnNccSau.Size = new Size(30, 24);
+            this.btnNccSau.Text = "›";
+            this.btnNccSau.UseVisualStyleBackColor = false;
+
+            this.btnNccCuoi.BackColor = Color.White;
+            this.btnNccCuoi.FlatAppearance.BorderColor = Color.FromArgb(229, 233, 226);
+            this.btnNccCuoi.FlatStyle = FlatStyle.Flat;
+            this.btnNccCuoi.Location = new Point(102, 1);
+            this.btnNccCuoi.Name = "btnNccCuoi";
+            this.btnNccCuoi.Size = new Size(30, 24);
+            this.btnNccCuoi.Text = "»";
+            this.btnNccCuoi.UseVisualStyleBackColor = false;
+
+            this.cboNccTrang.DropDownStyle = ComboBoxStyle.DropDownList;
+            this.cboNccTrang.Location = new Point(174, 1);
+            this.cboNccTrang.Name = "cboNccTrang";
+            this.cboNccTrang.Size = new Size(57, 24);
+            this.cboNccTrang.Visible = false;
+
+            this.lblNccTrang.AutoSize = false;
+            this.lblNccTrang.ForeColor = Color.FromArgb(103, 115, 104);
+            this.lblNccTrang.Location = new Point(140, 0);
+            this.lblNccTrang.Name = "lblNccTrang";
+            this.lblNccTrang.Size = new Size(480, 26);
+            this.lblNccTrang.Text = "0/0 | 0 dòng";
+            this.lblNccTrang.TextAlign = ContentAlignment.MiddleLeft;
+
+            this.pnlThongTinNcc.BackColor = Color.White;
+            this.pnlThongTinNcc.BorderStyle = BorderStyle.FixedSingle;
+            this.pnlThongTinNcc.Controls.Add(this.lblTtNcc);
+            this.pnlThongTinNcc.Controls.Add(this.lblMaNcc);
+            this.pnlThongTinNcc.Controls.Add(this.txtMaNcc);
+            this.pnlThongTinNcc.Controls.Add(this.lblTenNcc);
+            this.pnlThongTinNcc.Controls.Add(this.txtTenNcc);
+            this.pnlThongTinNcc.Controls.Add(this.lblSdtNcc);
+            this.pnlThongTinNcc.Controls.Add(this.txtSdtNcc);
+            this.pnlThongTinNcc.Controls.Add(this.lblDiaChiNcc);
+            this.pnlThongTinNcc.Controls.Add(this.txtDiaChiNcc);
+            this.pnlThongTinNcc.Location = new Point(674, 8);
+            this.pnlThongTinNcc.Name = "pnlThongTinNcc";
+            this.pnlThongTinNcc.Size = new Size(390, 560);
+            this.pnlThongTinNcc.TabIndex = 1;
+
+            this.lblTtNcc.AutoSize = true;
+            this.lblTtNcc.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            this.lblTtNcc.ForeColor = Color.FromArgb(44, 88, 65);
+            this.lblTtNcc.Location = new Point(16, 14);
+            this.lblTtNcc.Name = "lblTtNcc";
+            this.lblTtNcc.Size = new Size(180, 20);
+            this.lblTtNcc.Text = "Thông tin nhà cung cấp";
+
+            this.lblMaNcc.AutoSize = true;
+            this.lblMaNcc.Location = new Point(16, 54);
             this.lblMaNcc.Name = "lblMaNcc";
-            this.lblMaNcc.TabIndex = 2;
-            this.lblMaNcc.Text = "&Mã (*)";
-            this.lblMaNcc.AutoSize = false;
-            this.lblMaNcc.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.lblMaNcc.ForeColor = System.Drawing.Color.FromArgb(103, 115, 104);
-            this.lblMaNcc.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
-            // txtMaNcc
-            this.txtMaNcc.Location = new System.Drawing.Point(600, 38);
-            this.txtMaNcc.Size = new System.Drawing.Size(200, 27);
-            this.txtMaNcc.Name = "txtMaNcc";
-            this.txtMaNcc.TabIndex = 3;
+            this.lblMaNcc.Size = new Size(80, 19);
+            this.lblMaNcc.Text = "Mã NCC (*):";
+
+            this.txtMaNcc.Location = new Point(16, 78);
             this.txtMaNcc.MaxLength = 10;
-            // lblTenNcc
-            this.lblTenNcc.Location = new System.Drawing.Point(600, 80);
-            this.lblTenNcc.Size = new System.Drawing.Size(400, 22);
+            this.txtMaNcc.Name = "txtMaNcc";
+            this.txtMaNcc.Size = new Size(354, 25);
+            this.txtMaNcc.TabIndex = 0;
+
+            this.lblTenNcc.AutoSize = true;
+            this.lblTenNcc.Location = new Point(16, 118);
             this.lblTenNcc.Name = "lblTenNcc";
-            this.lblTenNcc.TabIndex = 4;
-            this.lblTenNcc.Text = "&Tên (*)";
-            this.lblTenNcc.AutoSize = false;
-            this.lblTenNcc.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.lblTenNcc.ForeColor = System.Drawing.Color.FromArgb(103, 115, 104);
-            this.lblTenNcc.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
-            // txtTenNcc
-            this.txtTenNcc.Location = new System.Drawing.Point(600, 104);
-            this.txtTenNcc.Size = new System.Drawing.Size(420, 27);
-            this.txtTenNcc.Name = "txtTenNcc";
-            this.txtTenNcc.TabIndex = 5;
+            this.lblTenNcc.Size = new Size(146, 19);
+            this.lblTenNcc.Text = "Tên nhà cung cấp (*):";
+
+            this.txtTenNcc.Location = new Point(16, 142);
             this.txtTenNcc.MaxLength = 150;
-            // btnMoiNcc
-            this.btnMoiNcc.Location = new System.Drawing.Point(600, 156);
-            this.btnMoiNcc.Size = new System.Drawing.Size(120, 34);
-            this.btnMoiNcc.Name = "btnMoiNcc";
-            this.btnMoiNcc.TabIndex = 6;
-            this.btnMoiNcc.Text = "Thêm mới";
-            this.btnMoiNcc.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnMoiNcc.BackColor = System.Drawing.Color.White;
-            this.btnMoiNcc.ForeColor = System.Drawing.Color.FromArgb(44, 88, 65);
-            this.btnMoiNcc.UseVisualStyleBackColor = false;
-            this.btnMoiNcc.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnMoiNcc.FlatAppearance.BorderSize = 1;
-            this.btnMoiNcc.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(44, 88, 65);
-            // btnLuuNcc
-            this.btnLuuNcc.Location = new System.Drawing.Point(732, 156);
-            this.btnLuuNcc.Size = new System.Drawing.Size(120, 34);
-            this.btnLuuNcc.Name = "btnLuuNcc";
-            this.btnLuuNcc.TabIndex = 7;
-            this.btnLuuNcc.Text = "Lưu";
-            this.btnLuuNcc.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnLuuNcc.BackColor = System.Drawing.Color.FromArgb(44, 88, 65);
-            this.btnLuuNcc.ForeColor = System.Drawing.Color.White;
-            this.btnLuuNcc.UseVisualStyleBackColor = false;
-            this.btnLuuNcc.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnLuuNcc.FlatAppearance.BorderSize = 0;
-            // btnXoaNcc
-            this.btnXoaNcc.Location = new System.Drawing.Point(864, 156);
-            this.btnXoaNcc.Size = new System.Drawing.Size(120, 34);
-            this.btnXoaNcc.Name = "btnXoaNcc";
-            this.btnXoaNcc.TabIndex = 8;
-            this.btnXoaNcc.Text = "Xóa";
-            this.btnXoaNcc.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnXoaNcc.BackColor = System.Drawing.Color.White;
-            this.btnXoaNcc.ForeColor = System.Drawing.Color.FromArgb(44, 88, 65);
-            this.btnXoaNcc.UseVisualStyleBackColor = false;
-            this.btnXoaNcc.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnXoaNcc.FlatAppearance.BorderSize = 1;
-            this.btnXoaNcc.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(44, 88, 65);
-            this.tabNcc.Controls.Add(this.dgvNcc);
-            this.tabNcc.Controls.Add(this.pnlTrangNcc);
-            this.tabNcc.Controls.Add(this.lblMaNcc);
-            this.tabNcc.Controls.Add(this.txtMaNcc);
-            this.tabNcc.Controls.Add(this.lblTenNcc);
-            this.tabNcc.Controls.Add(this.txtTenNcc);
-            this.tabNcc.Controls.Add(this.btnMoiNcc);
-            this.tabNcc.Controls.Add(this.btnLuuNcc);
-            this.tabNcc.Controls.Add(this.btnXoaNcc);
-            // tabDoiTuong
-            this.tabDoiTuong.Name = "tabDoiTuong";
-            this.tabDoiTuong.TabIndex = 3;
-            this.tabDoiTuong.Text = "Đối tượng";
-            this.tabDoiTuong.BackColor = System.Drawing.Color.White;
-            this.tabDoiTuong.Padding = new System.Windows.Forms.Padding(3);
-            // dgvDoiTuong
-            this.dgvDoiTuong.Location = new System.Drawing.Point(10, 10);
-            this.dgvDoiTuong.Size = new System.Drawing.Size(560, 450);
-            this.dgvDoiTuong.Name = "dgvDoiTuong";
-            this.dgvDoiTuong.TabIndex = 0;
-            this.dgvDoiTuong.ReadOnly = true;
+            this.txtTenNcc.Name = "txtTenNcc";
+            this.txtTenNcc.Size = new Size(354, 25);
+            this.txtTenNcc.TabIndex = 1;
+
+            this.lblSdtNcc.AutoSize = true;
+            this.lblSdtNcc.Location = new Point(16, 182);
+            this.lblSdtNcc.Name = "lblSdtNcc";
+            this.lblSdtNcc.Size = new Size(94, 19);
+            this.lblSdtNcc.Text = "Số điện thoại:";
+
+            this.txtSdtNcc.Location = new Point(16, 206);
+            this.txtSdtNcc.MaxLength = 20;
+            this.txtSdtNcc.Name = "txtSdtNcc";
+            this.txtSdtNcc.Size = new Size(354, 25);
+            this.txtSdtNcc.TabIndex = 2;
+
+            this.lblDiaChiNcc.AutoSize = true;
+            this.lblDiaChiNcc.Location = new Point(16, 246);
+            this.lblDiaChiNcc.Name = "lblDiaChiNcc";
+            this.lblDiaChiNcc.Size = new Size(56, 19);
+            this.lblDiaChiNcc.Text = "Địa chỉ:";
+
+            this.txtDiaChiNcc.Location = new Point(16, 270);
+            this.txtDiaChiNcc.MaxLength = 255;
+            this.txtDiaChiNcc.Multiline = true;
+            this.txtDiaChiNcc.Name = "txtDiaChiNcc";
+            this.txtDiaChiNcc.ScrollBars = ScrollBars.Vertical;
+            this.txtDiaChiNcc.Size = new Size(354, 84);
+            this.txtDiaChiNcc.TabIndex = 3;
+
+            // =====================================================================
+            // TAB 4: DOI TUONG
+            // =====================================================================
+            this.tpDoiTuong.BackColor = Color.FromArgb(240, 241, 235);
+            this.tpDoiTuong.Controls.Add(this.pnlDsDoiTuong);
+            this.tpDoiTuong.Controls.Add(this.pnlThongTinDoiTuong);
+            this.tpDoiTuong.Name = "tpDoiTuong";
+            this.tpDoiTuong.Padding = new Padding(8);
+            this.tpDoiTuong.Size = new Size(1072, 578);
+            this.tpDoiTuong.Text = "Đối tượng";
+
+            this.pnlDsDoiTuong.BackColor = Color.White;
+            this.pnlDsDoiTuong.BorderStyle = BorderStyle.FixedSingle;
+            this.pnlDsDoiTuong.Controls.Add(this.lblTimDoiTuong);
+            this.pnlDsDoiTuong.Controls.Add(this.txtTimDoiTuong);
+            this.pnlDsDoiTuong.Controls.Add(this.btnTaiLaiDoiTuong);
+            this.pnlDsDoiTuong.Controls.Add(this.dgvDoiTuong);
+            this.pnlDsDoiTuong.Controls.Add(this.pnlTrangDoiTuong);
+            this.pnlDsDoiTuong.Location = new Point(8, 8);
+            this.pnlDsDoiTuong.Name = "pnlDsDoiTuong";
+            this.pnlDsDoiTuong.Size = new Size(654, 560);
+            this.pnlDsDoiTuong.TabIndex = 0;
+
+            this.lblTimDoiTuong.AutoSize = true;
+            this.lblTimDoiTuong.Location = new Point(12, 15);
+            this.lblTimDoiTuong.Name = "lblTimDoiTuong";
+            this.lblTimDoiTuong.Size = new Size(70, 19);
+            this.lblTimDoiTuong.Text = "Tìm kiếm:";
+
+            this.txtTimDoiTuong.Location = new Point(90, 11);
+            this.txtTimDoiTuong.Name = "txtTimDoiTuong";
+            this.txtTimDoiTuong.Size = new Size(310, 25);
+            this.txtTimDoiTuong.TabIndex = 0;
+            this.txtTimDoiTuong.TextChanged += new System.EventHandler(this.TimKiem_TextChanged);
+
+            this.btnTaiLaiDoiTuong.BackColor = Color.White;
+            this.btnTaiLaiDoiTuong.FlatAppearance.BorderColor = Color.FromArgb(196, 204, 196);
+            this.btnTaiLaiDoiTuong.FlatStyle = FlatStyle.Flat;
+            this.btnTaiLaiDoiTuong.ForeColor = Color.FromArgb(35, 45, 38);
+            this.btnTaiLaiDoiTuong.Location = new Point(412, 10);
+            this.btnTaiLaiDoiTuong.Name = "btnTaiLaiDoiTuong";
+            this.btnTaiLaiDoiTuong.Size = new Size(96, 28);
+            this.btnTaiLaiDoiTuong.TabIndex = 1;
+            this.btnTaiLaiDoiTuong.Text = "Tải lại";
+            this.btnTaiLaiDoiTuong.UseVisualStyleBackColor = false;
+            this.btnTaiLaiDoiTuong.Click += new System.EventHandler(this.btnTaiLai_Click);
+
             this.dgvDoiTuong.AllowUserToAddRows = false;
             this.dgvDoiTuong.AllowUserToDeleteRows = false;
             this.dgvDoiTuong.AllowUserToResizeRows = false;
-            this.dgvDoiTuong.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dgvDoiTuong.BackgroundColor = System.Drawing.Color.FromArgb(255, 255, 255);
-            this.dgvDoiTuong.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.dgvDoiTuong.RowHeadersVisible = false;
-            this.dgvDoiTuong.MultiSelect = false;
-            this.dgvDoiTuong.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvDoiTuong.EnableHeadersVisualStyles = false;
+            this.dgvDoiTuong.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(247, 249, 246);
+            this.dgvDoiTuong.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvDoiTuong.BackgroundColor = Color.White;
+            this.dgvDoiTuong.BorderStyle = BorderStyle.None;
+            this.dgvDoiTuong.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            this.dgvDoiTuong.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(225, 232, 228);
+            this.dgvDoiTuong.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            this.dgvDoiTuong.ColumnHeadersDefaultCellStyle.ForeColor = Color.FromArgb(35, 56, 47);
+            this.dgvDoiTuong.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.True;
             this.dgvDoiTuong.ColumnHeadersHeight = 36;
-            this.dgvDoiTuong.ColumnHeadersDefaultCellStyle.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvDoiTuong.ColumnHeadersDefaultCellStyle.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            this.dgvDoiTuong.Columns.AddRange(new DataGridViewColumn[] { this.colDtMa, this.colDtTen });
+            this.dgvDoiTuong.DefaultCellStyle.SelectionBackColor = Color.FromArgb(211, 228, 216);
+            this.dgvDoiTuong.DefaultCellStyle.SelectionForeColor = Color.FromArgb(34, 47, 40);
+            this.dgvDoiTuong.EnableHeadersVisualStyles = false;
+            this.dgvDoiTuong.GridColor = Color.FromArgb(229, 233, 226);
+            this.dgvDoiTuong.Location = new Point(12, 46);
+            this.dgvDoiTuong.MultiSelect = false;
+            this.dgvDoiTuong.Name = "dgvDoiTuong";
+            this.dgvDoiTuong.ReadOnly = true;
+            this.dgvDoiTuong.RowHeadersVisible = false;
             this.dgvDoiTuong.RowTemplate.Height = 30;
-            this.dgvDoiTuong.ColumnHeadersDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(225, 232, 228);
-            this.dgvDoiTuong.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(35, 56, 47);
-            this.dgvDoiTuong.DefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(211, 228, 216);
-            this.dgvDoiTuong.DefaultCellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(34, 47, 40);
-            this.dgvDoiTuong.AlternatingRowsDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(247, 249, 246);
-            this.dgvDoiTuong.GridColor = System.Drawing.Color.FromArgb(229, 233, 226);
-            this.colDoiTuong1.Name = "colDoiTuong1";
-            this.colDoiTuong1.HeaderText = "Mã";
-            this.colDoiTuong1.FillWeight = 80F;
-            this.colDoiTuong1.MinimumWidth = 44;
-            this.colDoiTuong1.ReadOnly = true;
-            this.colDoiTuong2.Name = "colDoiTuong2";
-            this.colDoiTuong2.HeaderText = "Tên đối tượng";
-            this.colDoiTuong2.FillWeight = 300F;
-            this.colDoiTuong2.MinimumWidth = 44;
-            this.colDoiTuong2.ReadOnly = true;
-            this.dgvDoiTuong.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] { this.colDoiTuong1, this.colDoiTuong2 });
-            // pnlTrangDoiTuong
-            this.pnlTrangDoiTuong.Location = new System.Drawing.Point(10, 464);
-            this.pnlTrangDoiTuong.Size = new System.Drawing.Size(560, 26);
+            this.dgvDoiTuong.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            this.dgvDoiTuong.Size = new Size(628, 464);
+            this.dgvDoiTuong.TabIndex = 2;
+            this.dgvDoiTuong.SelectionChanged += new System.EventHandler(this.dgvDoiTuong_SelectionChanged);
+            this.dgvDoiTuong.CurrentCellChanged += new System.EventHandler(this.dgvDoiTuong_SelectionChanged);
+
+            this.colDtMa.FillWeight = 28F;
+            this.colDtMa.HeaderText = "Mã ĐT";
+            this.colDtMa.Name = "colDtMa";
+            this.colDtMa.ReadOnly = true;
+            this.colDtTen.FillWeight = 72F;
+            this.colDtTen.HeaderText = "Tên đối tượng";
+            this.colDtTen.Name = "colDtTen";
+            this.colDtTen.ReadOnly = true;
+
+            this.pnlTrangDoiTuong.Controls.Add(this.btnDtDau);
+            this.pnlTrangDoiTuong.Controls.Add(this.btnDtTruoc);
+            this.pnlTrangDoiTuong.Controls.Add(this.btnDtSau);
+            this.pnlTrangDoiTuong.Controls.Add(this.btnDtCuoi);
+            this.pnlTrangDoiTuong.Controls.Add(this.cboDtTrang);
+            this.pnlTrangDoiTuong.Controls.Add(this.lblDtTrang);
+            this.pnlTrangDoiTuong.Font = new Font("Segoe UI", 9F);
+            this.pnlTrangDoiTuong.Location = new Point(12, 520);
             this.pnlTrangDoiTuong.Name = "pnlTrangDoiTuong";
-            this.pnlTrangDoiTuong.TabIndex = 1;
-            this.pnlTrangDoiTuong.BackColor = System.Drawing.Color.FromArgb(240, 241, 235);
-            this.pnlTrangDoiTuong.Font = new System.Drawing.Font("Segoe UI", 9F);
-            // btnDauDoiTuong
-            this.btnDauDoiTuong.Location = new System.Drawing.Point(0, 1);
-            this.btnDauDoiTuong.Size = new System.Drawing.Size(30, 24);
-            this.btnDauDoiTuong.Name = "btnDauDoiTuong";
-            this.btnDauDoiTuong.TabIndex = 0;
-            this.btnDauDoiTuong.Text = "|<";
-            this.btnDauDoiTuong.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnDauDoiTuong.ForeColor = System.Drawing.Color.FromArgb(44, 88, 65);
-            this.btnDauDoiTuong.BackColor = System.Drawing.Color.White;
-            this.btnDauDoiTuong.UseVisualStyleBackColor = false;
-            this.btnDauDoiTuong.Enabled = false;
-            this.btnDauDoiTuong.AccessibleName = "Trang đầu";
-            // btnTruocDoiTuong
-            this.btnTruocDoiTuong.Location = new System.Drawing.Point(33, 1);
-            this.btnTruocDoiTuong.Size = new System.Drawing.Size(30, 24);
-            this.btnTruocDoiTuong.Name = "btnTruocDoiTuong";
-            this.btnTruocDoiTuong.TabIndex = 1;
-            this.btnTruocDoiTuong.Text = "<";
-            this.btnTruocDoiTuong.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnTruocDoiTuong.ForeColor = System.Drawing.Color.FromArgb(44, 88, 65);
-            this.btnTruocDoiTuong.BackColor = System.Drawing.Color.White;
-            this.btnTruocDoiTuong.UseVisualStyleBackColor = false;
-            this.btnTruocDoiTuong.Enabled = false;
-            this.btnTruocDoiTuong.AccessibleName = "Trang trước";
-            // btnSauDoiTuong
-            this.btnSauDoiTuong.Location = new System.Drawing.Point(66, 1);
-            this.btnSauDoiTuong.Size = new System.Drawing.Size(30, 24);
-            this.btnSauDoiTuong.Name = "btnSauDoiTuong";
-            this.btnSauDoiTuong.TabIndex = 2;
-            this.btnSauDoiTuong.Text = ">";
-            this.btnSauDoiTuong.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSauDoiTuong.ForeColor = System.Drawing.Color.FromArgb(44, 88, 65);
-            this.btnSauDoiTuong.BackColor = System.Drawing.Color.White;
-            this.btnSauDoiTuong.UseVisualStyleBackColor = false;
-            this.btnSauDoiTuong.Enabled = false;
-            this.btnSauDoiTuong.AccessibleName = "Trang sau";
-            // btnCuoiDoiTuong
-            this.btnCuoiDoiTuong.Location = new System.Drawing.Point(99, 1);
-            this.btnCuoiDoiTuong.Size = new System.Drawing.Size(30, 24);
-            this.btnCuoiDoiTuong.Name = "btnCuoiDoiTuong";
-            this.btnCuoiDoiTuong.TabIndex = 3;
-            this.btnCuoiDoiTuong.Text = ">|";
-            this.btnCuoiDoiTuong.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnCuoiDoiTuong.ForeColor = System.Drawing.Color.FromArgb(44, 88, 65);
-            this.btnCuoiDoiTuong.BackColor = System.Drawing.Color.White;
-            this.btnCuoiDoiTuong.UseVisualStyleBackColor = false;
-            this.btnCuoiDoiTuong.Enabled = false;
-            this.btnCuoiDoiTuong.AccessibleName = "Trang cuối";
-            // lblDongDoiTuong
-            this.lblDongDoiTuong.Location = new System.Drawing.Point(137, 3);
-            this.lblDongDoiTuong.Size = new System.Drawing.Size(35, 22);
-            this.lblDongDoiTuong.Name = "lblDongDoiTuong";
-            this.lblDongDoiTuong.TabIndex = 4;
-            this.lblDongDoiTuong.Text = "Dòng";
-            // cboSoDongDoiTuong
-            this.cboSoDongDoiTuong.Location = new System.Drawing.Point(174, 1);
-            this.cboSoDongDoiTuong.Size = new System.Drawing.Size(57, 24);
-            this.cboSoDongDoiTuong.Name = "cboSoDongDoiTuong";
-            this.cboSoDongDoiTuong.TabIndex = 5;
-            this.cboSoDongDoiTuong.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboSoDongDoiTuong.Items.AddRange(new object[] { "5", "10", "20", "50", "100" });
-            this.cboSoDongDoiTuong.AccessibleName = "Số dòng mỗi trang";
-            // lblTrangDoiTuong
-            this.lblTrangDoiTuong.Location = new System.Drawing.Point(237, 3);
-            this.lblTrangDoiTuong.Size = new System.Drawing.Size(323, 22);
-            this.lblTrangDoiTuong.Name = "lblTrangDoiTuong";
-            this.lblTrangDoiTuong.TabIndex = 6;
-            this.lblTrangDoiTuong.Text = "0/0 | 0 dòng";
-            this.lblTrangDoiTuong.ForeColor = System.Drawing.Color.FromArgb(35, 56, 47);
-            this.pnlTrangDoiTuong.Controls.Add(this.btnDauDoiTuong);
-            this.pnlTrangDoiTuong.Controls.Add(this.btnTruocDoiTuong);
-            this.pnlTrangDoiTuong.Controls.Add(this.btnSauDoiTuong);
-            this.pnlTrangDoiTuong.Controls.Add(this.btnCuoiDoiTuong);
-            this.pnlTrangDoiTuong.Controls.Add(this.lblDongDoiTuong);
-            this.pnlTrangDoiTuong.Controls.Add(this.cboSoDongDoiTuong);
-            this.pnlTrangDoiTuong.Controls.Add(this.lblTrangDoiTuong);
-            // lblMaDoiTuong
-            this.lblMaDoiTuong.Location = new System.Drawing.Point(600, 14);
-            this.lblMaDoiTuong.Size = new System.Drawing.Size(200, 22);
+            this.pnlTrangDoiTuong.Size = new Size(628, 26);
+            this.pnlTrangDoiTuong.TabIndex = 3;
+
+            this.btnDtDau.BackColor = Color.White;
+            this.btnDtDau.FlatAppearance.BorderColor = Color.FromArgb(229, 233, 226);
+            this.btnDtDau.FlatStyle = FlatStyle.Flat;
+            this.btnDtDau.Location = new Point(0, 1);
+            this.btnDtDau.Name = "btnDtDau";
+            this.btnDtDau.Size = new Size(30, 24);
+            this.btnDtDau.Text = "«";
+            this.btnDtDau.UseVisualStyleBackColor = false;
+
+            this.btnDtTruoc.BackColor = Color.White;
+            this.btnDtTruoc.FlatAppearance.BorderColor = Color.FromArgb(229, 233, 226);
+            this.btnDtTruoc.FlatStyle = FlatStyle.Flat;
+            this.btnDtTruoc.Location = new Point(34, 1);
+            this.btnDtTruoc.Name = "btnDtTruoc";
+            this.btnDtTruoc.Size = new Size(30, 24);
+            this.btnDtTruoc.Text = "‹";
+            this.btnDtTruoc.UseVisualStyleBackColor = false;
+
+            this.btnDtSau.BackColor = Color.White;
+            this.btnDtSau.FlatAppearance.BorderColor = Color.FromArgb(229, 233, 226);
+            this.btnDtSau.FlatStyle = FlatStyle.Flat;
+            this.btnDtSau.Location = new Point(68, 1);
+            this.btnDtSau.Name = "btnDtSau";
+            this.btnDtSau.Size = new Size(30, 24);
+            this.btnDtSau.Text = "›";
+            this.btnDtSau.UseVisualStyleBackColor = false;
+
+            this.btnDtCuoi.BackColor = Color.White;
+            this.btnDtCuoi.FlatAppearance.BorderColor = Color.FromArgb(229, 233, 226);
+            this.btnDtCuoi.FlatStyle = FlatStyle.Flat;
+            this.btnDtCuoi.Location = new Point(102, 1);
+            this.btnDtCuoi.Name = "btnDtCuoi";
+            this.btnDtCuoi.Size = new Size(30, 24);
+            this.btnDtCuoi.Text = "»";
+            this.btnDtCuoi.UseVisualStyleBackColor = false;
+
+            this.cboDtTrang.DropDownStyle = ComboBoxStyle.DropDownList;
+            this.cboDtTrang.Location = new Point(174, 1);
+            this.cboDtTrang.Name = "cboDtTrang";
+            this.cboDtTrang.Size = new Size(57, 24);
+            this.cboDtTrang.Visible = false;
+
+            this.lblDtTrang.AutoSize = false;
+            this.lblDtTrang.ForeColor = Color.FromArgb(103, 115, 104);
+            this.lblDtTrang.Location = new Point(140, 0);
+            this.lblDtTrang.Name = "lblDtTrang";
+            this.lblDtTrang.Size = new Size(480, 26);
+            this.lblDtTrang.Text = "0/0 | 0 dòng";
+            this.lblDtTrang.TextAlign = ContentAlignment.MiddleLeft;
+
+            this.pnlThongTinDoiTuong.BackColor = Color.White;
+            this.pnlThongTinDoiTuong.BorderStyle = BorderStyle.FixedSingle;
+            this.pnlThongTinDoiTuong.Controls.Add(this.lblTtDoiTuong);
+            this.pnlThongTinDoiTuong.Controls.Add(this.lblMaDoiTuong);
+            this.pnlThongTinDoiTuong.Controls.Add(this.txtMaDoiTuong);
+            this.pnlThongTinDoiTuong.Controls.Add(this.lblTenDoiTuong);
+            this.pnlThongTinDoiTuong.Controls.Add(this.txtTenDoiTuong);
+            this.pnlThongTinDoiTuong.Location = new Point(674, 8);
+            this.pnlThongTinDoiTuong.Name = "pnlThongTinDoiTuong";
+            this.pnlThongTinDoiTuong.Size = new Size(390, 560);
+            this.pnlThongTinDoiTuong.TabIndex = 1;
+
+            this.lblTtDoiTuong.AutoSize = true;
+            this.lblTtDoiTuong.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            this.lblTtDoiTuong.ForeColor = Color.FromArgb(44, 88, 65);
+            this.lblTtDoiTuong.Location = new Point(16, 14);
+            this.lblTtDoiTuong.Name = "lblTtDoiTuong";
+            this.lblTtDoiTuong.Size = new Size(156, 20);
+            this.lblTtDoiTuong.Text = "Thông tin đối tượng";
+
+            this.lblMaDoiTuong.AutoSize = true;
+            this.lblMaDoiTuong.Location = new Point(16, 54);
             this.lblMaDoiTuong.Name = "lblMaDoiTuong";
-            this.lblMaDoiTuong.TabIndex = 2;
-            this.lblMaDoiTuong.Text = "&Mã (*)";
-            this.lblMaDoiTuong.AutoSize = false;
-            this.lblMaDoiTuong.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.lblMaDoiTuong.ForeColor = System.Drawing.Color.FromArgb(103, 115, 104);
-            this.lblMaDoiTuong.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
-            // txtMaDoiTuong
-            this.txtMaDoiTuong.Location = new System.Drawing.Point(600, 38);
-            this.txtMaDoiTuong.Size = new System.Drawing.Size(200, 27);
-            this.txtMaDoiTuong.Name = "txtMaDoiTuong";
-            this.txtMaDoiTuong.TabIndex = 3;
+            this.lblMaDoiTuong.Size = new Size(108, 19);
+            this.lblMaDoiTuong.Text = "Mã đối tượng (*):";
+
+            this.txtMaDoiTuong.Location = new Point(16, 78);
             this.txtMaDoiTuong.MaxLength = 10;
-            // lblTenDoiTuong
-            this.lblTenDoiTuong.Location = new System.Drawing.Point(600, 80);
-            this.lblTenDoiTuong.Size = new System.Drawing.Size(400, 22);
+            this.txtMaDoiTuong.Name = "txtMaDoiTuong";
+            this.txtMaDoiTuong.Size = new Size(354, 25);
+            this.txtMaDoiTuong.TabIndex = 0;
+
+            this.lblTenDoiTuong.AutoSize = true;
+            this.lblTenDoiTuong.Location = new Point(16, 118);
             this.lblTenDoiTuong.Name = "lblTenDoiTuong";
-            this.lblTenDoiTuong.TabIndex = 4;
-            this.lblTenDoiTuong.Text = "&Tên (*)";
-            this.lblTenDoiTuong.AutoSize = false;
-            this.lblTenDoiTuong.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.lblTenDoiTuong.ForeColor = System.Drawing.Color.FromArgb(103, 115, 104);
-            this.lblTenDoiTuong.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
-            // txtTenDoiTuong
-            this.txtTenDoiTuong.Location = new System.Drawing.Point(600, 104);
-            this.txtTenDoiTuong.Size = new System.Drawing.Size(420, 27);
+            this.lblTenDoiTuong.Size = new Size(112, 19);
+            this.lblTenDoiTuong.Text = "Tên đối tượng (*):";
+
+            this.txtTenDoiTuong.Location = new Point(16, 142);
+            this.txtTenDoiTuong.MaxLength = 100;
             this.txtTenDoiTuong.Name = "txtTenDoiTuong";
-            this.txtTenDoiTuong.TabIndex = 5;
-            this.txtTenDoiTuong.MaxLength = 150;
-            // btnMoiDoiTuong
-            this.btnMoiDoiTuong.Location = new System.Drawing.Point(600, 156);
-            this.btnMoiDoiTuong.Size = new System.Drawing.Size(120, 34);
-            this.btnMoiDoiTuong.Name = "btnMoiDoiTuong";
-            this.btnMoiDoiTuong.TabIndex = 6;
-            this.btnMoiDoiTuong.Text = "Thêm mới";
-            this.btnMoiDoiTuong.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnMoiDoiTuong.BackColor = System.Drawing.Color.White;
-            this.btnMoiDoiTuong.ForeColor = System.Drawing.Color.FromArgb(44, 88, 65);
-            this.btnMoiDoiTuong.UseVisualStyleBackColor = false;
-            this.btnMoiDoiTuong.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnMoiDoiTuong.FlatAppearance.BorderSize = 1;
-            this.btnMoiDoiTuong.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(44, 88, 65);
-            // btnLuuDoiTuong
-            this.btnLuuDoiTuong.Location = new System.Drawing.Point(732, 156);
-            this.btnLuuDoiTuong.Size = new System.Drawing.Size(120, 34);
-            this.btnLuuDoiTuong.Name = "btnLuuDoiTuong";
-            this.btnLuuDoiTuong.TabIndex = 7;
-            this.btnLuuDoiTuong.Text = "Lưu";
-            this.btnLuuDoiTuong.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnLuuDoiTuong.BackColor = System.Drawing.Color.FromArgb(44, 88, 65);
-            this.btnLuuDoiTuong.ForeColor = System.Drawing.Color.White;
-            this.btnLuuDoiTuong.UseVisualStyleBackColor = false;
-            this.btnLuuDoiTuong.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnLuuDoiTuong.FlatAppearance.BorderSize = 0;
-            // btnXoaDoiTuong
-            this.btnXoaDoiTuong.Location = new System.Drawing.Point(864, 156);
-            this.btnXoaDoiTuong.Size = new System.Drawing.Size(120, 34);
-            this.btnXoaDoiTuong.Name = "btnXoaDoiTuong";
-            this.btnXoaDoiTuong.TabIndex = 8;
-            this.btnXoaDoiTuong.Text = "Xóa";
-            this.btnXoaDoiTuong.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnXoaDoiTuong.BackColor = System.Drawing.Color.White;
-            this.btnXoaDoiTuong.ForeColor = System.Drawing.Color.FromArgb(44, 88, 65);
-            this.btnXoaDoiTuong.UseVisualStyleBackColor = false;
-            this.btnXoaDoiTuong.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnXoaDoiTuong.FlatAppearance.BorderSize = 1;
-            this.btnXoaDoiTuong.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(44, 88, 65);
-            this.tabDoiTuong.Controls.Add(this.dgvDoiTuong);
-            this.tabDoiTuong.Controls.Add(this.pnlTrangDoiTuong);
-            this.tabDoiTuong.Controls.Add(this.lblMaDoiTuong);
-            this.tabDoiTuong.Controls.Add(this.txtMaDoiTuong);
-            this.tabDoiTuong.Controls.Add(this.lblTenDoiTuong);
-            this.tabDoiTuong.Controls.Add(this.txtTenDoiTuong);
-            this.tabDoiTuong.Controls.Add(this.btnMoiDoiTuong);
-            this.tabDoiTuong.Controls.Add(this.btnLuuDoiTuong);
-            this.tabDoiTuong.Controls.Add(this.btnXoaDoiTuong);
-            this.tabDanhMuc.Controls.Add(this.tabDonVi);
-            this.tabDanhMuc.Controls.Add(this.tabKho);
-            this.tabDanhMuc.Controls.Add(this.tabNcc);
-            this.tabDanhMuc.Controls.Add(this.tabDoiTuong);
-            // lblTrangThai
-            this.lblTrangThai.Location = new System.Drawing.Point(20, 630);
-            this.lblTrangThai.Size = new System.Drawing.Size(1080, 24);
+            this.txtTenDoiTuong.Size = new Size(354, 25);
+            this.txtTenDoiTuong.TabIndex = 1;
+
+            // =====================================================================
+            // SHARED BOTTOM ACTION BUTTONS & STATUS
+            // =====================================================================
+            this.btnThem.BackColor = Color.FromArgb(44, 88, 65);
+            this.btnThem.FlatAppearance.BorderSize = 0;
+            this.btnThem.FlatStyle = FlatStyle.Flat;
+            this.btnThem.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            this.btnThem.ForeColor = Color.White;
+            this.btnThem.Location = new Point(20, 697);
+            this.btnThem.Name = "btnThem";
+            this.btnThem.Size = new Size(106, 34);
+            this.btnThem.TabIndex = 1;
+            this.btnThem.Text = "Thêm mới";
+            this.btnThem.UseVisualStyleBackColor = false;
+            this.btnThem.Click += new System.EventHandler(this.btnThem_Click);
+
+            this.btnSua.BackColor = Color.White;
+            this.btnSua.FlatAppearance.BorderColor = Color.FromArgb(196, 204, 196);
+            this.btnSua.FlatStyle = FlatStyle.Flat;
+            this.btnSua.ForeColor = Color.FromArgb(35, 45, 38);
+            this.btnSua.Location = new Point(138, 697);
+            this.btnSua.Name = "btnSua";
+            this.btnSua.Size = new Size(92, 34);
+            this.btnSua.TabIndex = 2;
+            this.btnSua.Text = "Sửa";
+            this.btnSua.UseVisualStyleBackColor = false;
+            this.btnSua.Click += new System.EventHandler(this.btnSua_Click);
+
+            this.btnLuu.BackColor = Color.FromArgb(44, 88, 65);
+            this.btnLuu.FlatAppearance.BorderSize = 0;
+            this.btnLuu.FlatStyle = FlatStyle.Flat;
+            this.btnLuu.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            this.btnLuu.ForeColor = Color.White;
+            this.btnLuu.Location = new Point(242, 697);
+            this.btnLuu.Name = "btnLuu";
+            this.btnLuu.Size = new Size(92, 34);
+            this.btnLuu.TabIndex = 3;
+            this.btnLuu.Text = "Lưu";
+            this.btnLuu.UseVisualStyleBackColor = false;
+            this.btnLuu.Click += new System.EventHandler(this.btnLuu_Click);
+
+            this.btnHuy.BackColor = Color.White;
+            this.btnHuy.FlatAppearance.BorderColor = Color.FromArgb(196, 204, 196);
+            this.btnHuy.FlatStyle = FlatStyle.Flat;
+            this.btnHuy.ForeColor = Color.FromArgb(35, 45, 38);
+            this.btnHuy.Location = new Point(346, 697);
+            this.btnHuy.Name = "btnHuy";
+            this.btnHuy.Size = new Size(92, 34);
+            this.btnHuy.TabIndex = 4;
+            this.btnHuy.Text = "Hủy";
+            this.btnHuy.UseVisualStyleBackColor = false;
+            this.btnHuy.Click += new System.EventHandler(this.btnHuy_Click);
+
+            this.btnXoa.BackColor = Color.White;
+            this.btnXoa.FlatAppearance.BorderColor = Color.FromArgb(196, 204, 196);
+            this.btnXoa.FlatStyle = FlatStyle.Flat;
+            this.btnXoa.ForeColor = Color.FromArgb(165, 42, 42);
+            this.btnXoa.Location = new Point(450, 697);
+            this.btnXoa.Name = "btnXoa";
+            this.btnXoa.Size = new Size(92, 34);
+            this.btnXoa.TabIndex = 5;
+            this.btnXoa.Text = "Xóa";
+            this.btnXoa.UseVisualStyleBackColor = false;
+            this.btnXoa.Click += new System.EventHandler(this.btnXoa_Click);
+
+            this.lblTrangThai.AutoSize = true;
+            this.lblTrangThai.Font = new Font("Segoe UI", 9.5F);
+            this.lblTrangThai.ForeColor = Color.FromArgb(95, 108, 99);
+            this.lblTrangThai.Location = new Point(20, 738);
             this.lblTrangThai.Name = "lblTrangThai";
-            this.lblTrangThai.TabIndex = 3;
-            this.lblTrangThai.Text = "";
-            this.lblTrangThai.AutoSize = false;
-            this.lblTrangThai.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.lblTrangThai.ForeColor = System.Drawing.Color.FromArgb(103, 115, 104);
-            this.lblTrangThai.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
+            this.lblTrangThai.Size = new Size(0, 17);
+
+            // frmDanhMuc
+            this.AutoScaleMode = AutoScaleMode.None;
+            this.BackColor = Color.FromArgb(240, 241, 235);
+            this.ClientSize = new Size(1120, 760);
             this.Controls.Add(this.lblTieuDe);
-            this.Controls.Add(this.lblMoTa);
+            this.Controls.Add(this.lblDuongDan);
             this.Controls.Add(this.tabDanhMuc);
+            this.Controls.Add(this.btnThem);
+            this.Controls.Add(this.btnSua);
+            this.Controls.Add(this.btnLuu);
+            this.Controls.Add(this.btnHuy);
+            this.Controls.Add(this.btnXoa);
             this.Controls.Add(this.lblTrangThai);
-            this.dgvDonVi.SelectionChanged += new System.EventHandler(this.DgvDonViSelectionChangedEventHandler);
-            this.btnMoiDonVi.Click += new System.EventHandler(this.BtnMoiDonViClickEventHandler);
-            this.btnLuuDonVi.Click += new System.EventHandler(this.BtnLuuDonViClickEventHandler);
-            this.btnXoaDonVi.Click += new System.EventHandler(this.BtnXoaDonViClickEventHandler);
-            this.dgvKho.SelectionChanged += new System.EventHandler(this.DgvKhoSelectionChangedEventHandler);
-            this.btnMoiKho.Click += new System.EventHandler(this.BtnMoiKhoClickEventHandler);
-            this.btnLuuKho.Click += new System.EventHandler(this.BtnLuuKhoClickEventHandler);
-            this.btnXoaKho.Click += new System.EventHandler(this.BtnXoaKhoClickEventHandler);
-            this.dgvNcc.SelectionChanged += new System.EventHandler(this.DgvNccSelectionChangedEventHandler);
-            this.btnMoiNcc.Click += new System.EventHandler(this.BtnMoiNccClickEventHandler);
-            this.btnLuuNcc.Click += new System.EventHandler(this.BtnLuuNccClickEventHandler);
-            this.btnXoaNcc.Click += new System.EventHandler(this.BtnXoaNccClickEventHandler);
-            this.dgvDoiTuong.SelectionChanged += new System.EventHandler(this.DgvDoiTuongSelectionChangedEventHandler);
-            this.btnMoiDoiTuong.Click += new System.EventHandler(this.BtnMoiDoiTuongClickEventHandler);
-            this.btnLuuDoiTuong.Click += new System.EventHandler(this.BtnLuuDoiTuongClickEventHandler);
-            this.btnXoaDoiTuong.Click += new System.EventHandler(this.BtnXoaDoiTuongClickEventHandler);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-            this.BackColor = System.Drawing.Color.FromArgb(240, 241, 235);
-            this.ClientSize = new System.Drawing.Size(1120, 760);
-            this.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.Font = new Font("Segoe UI", 10F);
             this.Name = "frmDanhMuc";
-            this.Text = "Danh mục";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "Danh mục hệ thống";
+
             this.tabDanhMuc.ResumeLayout(false);
-            this.tabDonVi.ResumeLayout(false);
+            this.tpDonVi.ResumeLayout(false);
+            this.pnlDsDonVi.ResumeLayout(false);
+            this.pnlDsDonVi.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDonVi)).EndInit();
             this.pnlTrangDonVi.ResumeLayout(false);
-            this.tabKho.ResumeLayout(false);
+            this.pnlThongTinDonVi.ResumeLayout(false);
+            this.pnlThongTinDonVi.PerformLayout();
+            this.tpKho.ResumeLayout(false);
+            this.pnlDsKho.ResumeLayout(false);
+            this.pnlDsKho.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvKho)).EndInit();
             this.pnlTrangKho.ResumeLayout(false);
-            this.tabNcc.ResumeLayout(false);
+            this.pnlThongTinKho.ResumeLayout(false);
+            this.pnlThongTinKho.PerformLayout();
+            this.tpNcc.ResumeLayout(false);
+            this.pnlDsNcc.ResumeLayout(false);
+            this.pnlDsNcc.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvNcc)).EndInit();
             this.pnlTrangNcc.ResumeLayout(false);
-            this.tabDoiTuong.ResumeLayout(false);
+            this.pnlThongTinNcc.ResumeLayout(false);
+            this.pnlThongTinNcc.PerformLayout();
+            this.tpDoiTuong.ResumeLayout(false);
+            this.pnlDsDoiTuong.ResumeLayout(false);
+            this.pnlDsDoiTuong.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDoiTuong)).EndInit();
             this.pnlTrangDoiTuong.ResumeLayout(false);
+            this.pnlThongTinDoiTuong.ResumeLayout(false);
+            this.pnlThongTinDoiTuong.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
         }
-        #endregion
     }
 }

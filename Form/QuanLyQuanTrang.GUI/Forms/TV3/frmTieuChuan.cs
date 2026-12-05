@@ -1,100 +1,304 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
-using QuanLyQuanTrang.DTO;
 using QuanLyQuanTrang.BLL;
-using static QuanLyQuanTrang.DTO.Hang;
 using static QuanLyQuanTrang.GUI.TienIch;
 
 namespace QuanLyQuanTrang.GUI
 {
-    // Mục đích: Xem và thêm phiên bản tiêu chuẩn, tra tiêu chuẩn hiệu lực theo ngày. Người lập: TV3.
     public partial class frmTieuChuan : Form
     {
-        #region Declaration
         private readonly TV3BLL Db = new TV3BLL();
-        private bool busy;
-        #endregion
-        #region Constructor
-        // Created by TV3 - 05/12/2026: Khởi tạo Form.
+        private int mode; // 0 = xem, 1 = them phien ban, 2 = ket thuc phien ban
+        private bool dangNapBoLoc;
+
         public frmTieuChuan()
         {
             InitializeComponent();
-            if (LicenseManager.UsageMode != LicenseUsageMode.Designtime)
+            if (LicenseManager.UsageMode == LicenseUsageMode.Designtime)
+                return;
+
+            try
             {
-                try {
-                    GanPhanTrang(dgvTieuChuan, pnlTrangTieuChuan, btnDauTieuChuan, btnTruocTieuChuan, btnSauTieuChuan, btnCuoiTieuChuan, cboSoDongTieuChuan, lblTrangTieuChuan);
-                    busy = true; Nap(cboLocQuanTrang, Db.QuanTrang.Select(q => new KeyValuePair<string, string>(q.Ma, q.Ten)), true); Nap(cboLocDoiTuong, Db.DsDoiTuong, true);
-                    Nap(cboQuanTrang, Db.QuanTrang.Select(q => new KeyValuePair<string, string>(q.Ma, q.Ten))); Nap(cboDoiTuong, Db.DsDoiTuong); busy = false;
-                    dtpTuNgay.Value = dtpDenNgay.Value = dtpNgayXem.Value = Db.Ngay; dtpDenNgay.Enabled = false; btnKetThuc.Enabled = false;
-                    TaiBang(null);
-                } catch (Exception ex) { Loi(ex); }
+                GanPhanTrang(dgvTieuChuan, pnlTrangTieuChuan, btnDau, btnTruoc, btnSau, btnCuoi, cboTrang, lblTrang, HienChiTiet);
+                GanPhanTrang(dgvHieuLuc, pnlTrangHieuLuc, btnHlDau, btnHlTruoc, btnHlSau, btnHlCuoi, cboHlTrang, lblHlTrang);
+
+                dtpNgayXem.Value = Db.Ngay.Date;
+                NapDanhMucCombo();
+                Nap();
+                NapHieuLuc();
+                CheDo(0);
+            }
+            catch (Exception ex)
+            {
+                Loi(ex);
             }
         }
-        #endregion
-        #region Method/Function
-        // Created by TV3 - 05/12/2026: Nạp lưới phiên bản tiêu chuẩn theo bộ lọc.
-        private void TaiBang(string ma)
+
+        private void NapDanhMucCombo()
         {
-            DateTime hom = Db.Ngay.Date;
-            busy = true;
-            Bang(dgvTieuChuan, Db.DsTieuChuan.Where(t => (Ma(cboLocQuanTrang) == "" || t.Qt == Ma(cboLocQuanTrang)) && (Ma(cboLocDoiTuong) == "" || t.DoiTuong == Ma(cboLocDoiTuong)))
-                .OrderBy(t => t.Qt).ThenBy(t => t.DoiTuong).ThenBy(t => t.Tu)
-                .Select(t => new object[] { t.Ma, Db.TimQt(t.Qt).Ten, Db.DsDoiTuong[t.DoiTuong], t.SoLuong, t.NienHan, Ngay(t.Tu), t.Den.HasValue ? Ngay(t.Den) : "—",
-                    t.Tu.Date <= hom && (!t.Den.HasValue || t.Den.Value.Date >= hom) ? "Hiệu lực" : "Không" }), ma);
-            busy = false;
+            dangNapBoLoc = true;
+            try
+            {
+                var dsQt = Db.QuanTrang.ToDictionary(x => x.Ma, x => x.Ma + " — " + x.Ten);
+                TienIch.Nap(cboLocQuanTrang, dsQt, true);
+                TienIch.Nap(cboLocDoiTuong, Db.DsDoiTuong, true);
+                TienIch.Nap(cboQuanTrang, dsQt, false);
+                TienIch.Nap(cboDoiTuong, Db.DsDoiTuong, false);
+            }
+            finally
+            {
+                dangNapBoLoc = false;
+            }
         }
-        #endregion
-        #region Event
-        // Created by TV3 - 05/12/2026: Xử lý sự kiện LocEventHandler.
-        private void LocEventHandler(object sender, EventArgs e)
+
+        private void Nap(string chon = null)
         {
-            try { if (busy) return; TaiBang(null); }
-            catch (Exception ex) { Loi(ex); }
-        }
-        // Created by TV3 - 05/12/2026: Xử lý sự kiện DgvTieuChuanSelectionChangedEventHandler.
-        private void DgvTieuChuanSelectionChangedEventHandler(object sender, EventArgs e)
-        {
-            try { if (busy || DangVeTrang(dgvTieuChuan)) return; btnKetThuc.Enabled = Db.DsTieuChuan.Any(t => t.Ma == O(dgvTieuChuan) && !t.Den.HasValue); }
-            catch (Exception ex) { Loi(ex); }
-        }
-        // Created by TV3 - 05/12/2026: Xử lý sự kiện ChkCoDenCheckedChangedEventHandler.
-        private void ChkCoDenCheckedChangedEventHandler(object sender, EventArgs e)
-        {
-            try { dtpDenNgay.Enabled = chkCoDen.Checked; }
-            catch (Exception ex) { Loi(ex); }
-        }
-        // Created by TV3 - 05/12/2026: Xử lý sự kiện BtnThemClickEventHandler.
-        private void BtnThemClickEventHandler(object sender, EventArgs e)
-        {
-            try { Db.ThemTieuChuan(Ma(cboQuanTrang), Ma(cboDoiTuong), (int)nudSoLuong.Value, (int)nudNienHan.Value, dtpTuNgay.Value.Date, chkCoDen.Checked ? (DateTime?)dtpDenNgay.Value.Date : null);
-            TaiBang(null); lblTrangThai.Text = "Đã thêm phiên bản tiêu chuẩn."; }
-            catch (Exception ex) { Loi(ex); }
-        }
-        // Created by TV3 - 05/12/2026: Xử lý sự kiện BtnKetThucClickEventHandler.
-        private void BtnKetThucClickEventHandler(object sender, EventArgs e)
-        {
-            try { string ma = O(dgvTieuChuan); if (ma == "") throw new InvalidOperationException("Chưa chọn phiên bản.");
-            if (!XacNhan("Kết thúc phiên bản " + ma + " vào ngày " + Ngay(dtpDenNgay.Value.Date) + " (lấy theo ô Đến ngày).")) return;
-            Db.KetThucTieuChuan(ma, dtpDenNgay.Value.Date); TaiBang(ma); }
-            catch (Exception ex) { Loi(ex); }
-        }
-        // Created by TV3 - 05/12/2026: Xử lý sự kiện BtnXemClickEventHandler.
-        private void BtnXemClickEventHandler(object sender, EventArgs e)
-        {
-            try { var sb = new System.Text.StringBuilder(); DateTime ngay = dtpNgayXem.Value.Date;
-            foreach (var q in Db.QuanTrang.OrderBy(x => x.Ma))
-                foreach (var d in Db.DsDoiTuong.OrderBy(x => x.Key))
+            var locQt = Ma(cboLocQuanTrang);
+            var locDt = Ma(cboLocDoiTuong);
+
+            var rows = Db.DsTieuChuan
+                .Where(x => (string.IsNullOrEmpty(locQt) || x.Qt == locQt)
+                    && (string.IsNullOrEmpty(locDt) || x.DoiTuong == locDt))
+                .Select(x =>
                 {
-                    var t = Db.HieuLuc(q.Ma, d.Key, ngay);
-                    sb.AppendLine(q.Ten + " – " + d.Value + ": " + (t == null ? "không có tiêu chuẩn hiệu lực" : t.SoLuong + " " + q.Dvt + ", niên hạn " + t.NienHan + " tháng (" + t.Ma + ")"));
-                }
-            txtKetQua.Text = sb.ToString(); }
-            catch (Exception ex) { Loi(ex); }
+                    var qt = Db.QuanTrang.FirstOrDefault(q => q.Ma == x.Qt);
+                    var tenQt = qt != null ? qt.Ten : x.Qt;
+                    var tenDt = Db.DsDoiTuong.ContainsKey(x.DoiTuong) ? Db.DsDoiTuong[x.DoiTuong] : x.DoiTuong;
+                    return new object[]
+                    {
+                        x.Ma,
+                        x.Qt,
+                        tenQt,
+                        tenDt,
+                        x.SoLuong,
+                        x.NienHan,
+                        Ngay(x.Tu),
+                        Ngay(x.Den)
+                    };
+                })
+                .ToList();
+
+            Bang(dgvTieuChuan, rows, chon);
+            HienChiTiet();
+            lblTrangThai.Text = string.Format("Tổng: {0} phiên bản tiêu chuẩn", rows.Count);
         }
-        #endregion
+
+        private void NapHieuLuc()
+        {
+            var ds = Db.XemTieuChuanHieuLuc(dtpNgayXem.Value.Date, null, null);
+            var rows = ds.Select(r =>
+            {
+                var maTc = Convert.ToString(r[5]);
+                var coTc = !string.IsNullOrEmpty(maTc);
+                return new object[]
+                {
+                    r[0] + " - " + r[1],
+                    r[4],
+                    coTc ? maTc : "—",
+                    coTc ? (r[6] + " " + r[2]) : "Chưa có",
+                    coTc ? (r[7] + " tháng") : "—"
+                };
+            }).ToList();
+
+            Bang(dgvHieuLuc, rows);
+        }
+
+        private void HienChiTiet()
+        {
+            if (mode == 1)
+                return;
+
+            var ma = O(dgvTieuChuan, 0);
+            var tc = Db.DsTieuChuan.FirstOrDefault(x => x.Ma == ma);
+            if (tc == null)
+            {
+                txtMaPhienBan.Clear();
+                if (cboQuanTrang.Items.Count > 0) cboQuanTrang.SelectedIndex = 0;
+                if (cboDoiTuong.Items.Count > 0) cboDoiTuong.SelectedIndex = 0;
+                nudSoLuong.Value = 1;
+                nudNienHan.Value = 12;
+                dtpTuNgay.Value = Db.Ngay.Date;
+                chkCoDen.Checked = false;
+                dtpDenNgay.Value = Db.Ngay.Date;
+                return;
+            }
+
+            txtMaPhienBan.Text = tc.Ma;
+            Chon(cboQuanTrang, tc.Qt);
+            Chon(cboDoiTuong, tc.DoiTuong);
+            nudSoLuong.Value = Math.Max(nudSoLuong.Minimum, Math.Min(nudSoLuong.Maximum, tc.SoLuong));
+            nudNienHan.Value = Math.Max(nudNienHan.Minimum, Math.Min(nudNienHan.Maximum, tc.NienHan));
+            dtpTuNgay.Value = tc.Tu.Date;
+            chkCoDen.Checked = tc.Den.HasValue;
+            dtpDenNgay.Value = (tc.Den ?? Db.Ngay).Date;
+        }
+
+        private void CheDo(int m)
+        {
+            mode = m;
+            var them = mode == 1;
+            var ketThuc = mode == 2;
+            var nhapLieu = mode != 0;
+
+            cboQuanTrang.Enabled = them;
+            cboDoiTuong.Enabled = them;
+            nudSoLuong.Enabled = them;
+            nudNienHan.Enabled = them;
+            dtpTuNgay.Enabled = them;
+            chkCoDen.Enabled = them;
+            dtpDenNgay.Enabled = (them && chkCoDen.Checked) || ketThuc;
+
+            pnlDanhSach.Enabled = !nhapLieu;
+            pnlPhu.Enabled = !nhapLieu;
+
+            var tcHienTai = Db.DsTieuChuan.FirstOrDefault(x => x.Ma == O(dgvTieuChuan, 0));
+            btnThem.Enabled = !nhapLieu;
+            btnKetThuc.Enabled = !nhapLieu && tcHienTai != null && !tcHienTai.Den.HasValue;
+            btnLuu.Enabled = nhapLieu;
+            btnHuy.Enabled = nhapLieu;
+        }
+
+        private void BoLoc_Changed(object sender, EventArgs e)
+        {
+            if (dangNapBoLoc || mode != 0)
+                return;
+
+            Nap();
+            CheDo(0);
+        }
+
+        private void btnTaiLai_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                var chon = O(dgvTieuChuan, 0);
+                var locQt = Ma(cboLocQuanTrang);
+                var locDt = Ma(cboLocDoiTuong);
+                if (Db.DungSql) Db.LamMoi();
+                NapDanhMucCombo();
+                dangNapBoLoc = true;
+                try
+                {
+                    Chon(cboLocQuanTrang, locQt);
+                    Chon(cboLocDoiTuong, locDt);
+                }
+                finally
+                {
+                    dangNapBoLoc = false;
+                }
+                Nap(chon);
+                NapHieuLuc();
+                CheDo(0);
+            }
+            catch (Exception ex)
+            {
+                Loi(ex);
+            }
+        }
+
+        private void dgvTieuChuan_SelectionChanged(object sender, EventArgs e)
+        {
+            if (DangVeTrang(dgvTieuChuan) || mode != 0)
+                return;
+
+            HienChiTiet();
+            CheDo(0);
+        }
+
+        private void chkCoDen_CheckedChanged(object sender, EventArgs e)
+        {
+            if (mode == 1)
+                dtpDenNgay.Enabled = chkCoDen.Checked;
+        }
+
+        private void btnXem_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                NapHieuLuc();
+            }
+            catch (Exception ex)
+            {
+                Loi(ex);
+            }
+        }
+
+        private void btnThem_Click(object sender, EventArgs e)
+        {
+            txtMaPhienBan.Text = "(Tự động tạo)";
+            if (cboQuanTrang.Items.Count > 0) cboQuanTrang.SelectedIndex = 0;
+            if (cboDoiTuong.Items.Count > 0) cboDoiTuong.SelectedIndex = 0;
+            nudSoLuong.Value = 1;
+            nudNienHan.Value = 12;
+            dtpTuNgay.Value = Db.Ngay.Date;
+            chkCoDen.Checked = false;
+            dtpDenNgay.Value = Db.Ngay.Date.AddYears(1);
+            CheDo(1);
+            cboQuanTrang.Focus();
+        }
+
+        private void btnKetThuc_Click(object sender, EventArgs e)
+        {
+            var ma = O(dgvTieuChuan, 0);
+            var tc = Db.DsTieuChuan.FirstOrDefault(x => x.Ma == ma);
+            if (tc == null)
+                return;
+
+            HienChiTiet();
+            chkCoDen.Checked = true;
+            var macDinh = Db.Ngay.Date >= tc.Tu.Date ? Db.Ngay.Date : tc.Tu.Date;
+            dtpDenNgay.Value = (tc.Den ?? macDinh).Date;
+            CheDo(2);
+            dtpDenNgay.Focus();
+        }
+
+        private void btnLuu_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (mode == 1)
+                {
+                    var qt = Ma(cboQuanTrang);
+                    var dt = Ma(cboDoiTuong);
+                    var tu = dtpTuNgay.Value.Date;
+                    DateTime? den = chkCoDen.Checked ? dtpDenNgay.Value.Date : (DateTime?)null;
+                    Db.ThemTieuChuan(qt, dt, (int)nudSoLuong.Value, (int)nudNienHan.Value, tu, den);
+
+                    var moi = Db.DsTieuChuan.FirstOrDefault(x => x.Qt == qt && x.DoiTuong == dt && x.Tu.Date == tu);
+                    CheDo(0);
+                    Nap(moi != null ? moi.Ma : null);
+                    NapHieuLuc();
+                    CheDo(0);
+                    Bao("Đã thêm phiên bản tiêu chuẩn mới.");
+                }
+                else if (mode == 2)
+                {
+                    var ma = O(dgvTieuChuan, 0);
+                    if (string.IsNullOrEmpty(ma))
+                        return;
+
+                    Db.KetThucTieuChuan(ma, dtpDenNgay.Value.Date);
+                    CheDo(0);
+                    Nap(ma);
+                    NapHieuLuc();
+                    CheDo(0);
+                    Bao("Đã cập nhật ngày kết thúc tiêu chuẩn [" + ma + "].");
+                }
+            }
+            catch (Exception ex)
+            {
+                Loi(ex);
+            }
+        }
+
+        private void btnHuy_Click(object sender, EventArgs e)
+        {
+            CheDo(0);
+            HienChiTiet();
+            CheDo(0);
+        }
     }
 }

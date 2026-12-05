@@ -1,181 +1,507 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
-using QuanLyQuanTrang.DTO;
 using QuanLyQuanTrang.BLL;
-using static QuanLyQuanTrang.DTO.Hang;
 using static QuanLyQuanTrang.GUI.TienIch;
 
 namespace QuanLyQuanTrang.GUI
 {
-    // Mục đích: Quản trị đơn vị, kho, nhà cung cấp, đối tượng. Người lập: TV3.
     public partial class frmDanhMuc : Form
     {
-        #region Declaration
         private readonly TV3BLL Db = new TV3BLL();
-        private bool busy;
-        private readonly Dictionary<string, bool> them = new Dictionary<string, bool>();
-        #endregion
-        #region Constructor
-        // Created by TV3 - 05/12/2026: Khởi tạo Form.
+        private int mode; // 0 = xem, 1 = them, 2 = sua
+
         public frmDanhMuc()
         {
             InitializeComponent();
-            if (LicenseManager.UsageMode != LicenseUsageMode.Designtime)
+            if (LicenseManager.UsageMode == LicenseUsageMode.Designtime)
+                return;
+
+            try
             {
-                try {
-                    GanPhanTrang(dgvDonVi, pnlTrangDonVi, btnDauDonVi, btnTruocDonVi, btnSauDonVi, btnCuoiDonVi, cboSoDongDonVi, lblTrangDonVi);
-                    GanPhanTrang(dgvKho, pnlTrangKho, btnDauKho, btnTruocKho, btnSauKho, btnCuoiKho, cboSoDongKho, lblTrangKho);
-                    GanPhanTrang(dgvNcc, pnlTrangNcc, btnDauNcc, btnTruocNcc, btnSauNcc, btnCuoiNcc, cboSoDongNcc, lblTrangNcc);
-                    GanPhanTrang(dgvDoiTuong, pnlTrangDoiTuong, btnDauDoiTuong, btnTruocDoiTuong, btnSauDoiTuong, btnCuoiDoiTuong, cboSoDongDoiTuong, lblTrangDoiTuong);
-                    foreach (var l in new[] { "DonVi", "Kho", "Ncc", "DoiTuong" }) { them[l] = true; TaiBang(l, null); }
-                } catch (Exception ex) { Loi(ex); }
+                GanPhanTrang(dgvDonVi, pnlTrangDonVi, btnDvDau, btnDvTruoc, btnDvSau, btnDvCuoi, cboDvTrang, lblDvTrang, () => HienChiTiet("DonVi"));
+                GanPhanTrang(dgvKho, pnlTrangKho, btnKhoDau, btnKhoTruoc, btnKhoSau, btnKhoCuoi, cboKhoTrang, lblKhoTrang, () => HienChiTiet("Kho"));
+                GanPhanTrang(dgvNcc, pnlTrangNcc, btnNccDau, btnNccTruoc, btnNccSau, btnNccCuoi, cboNccTrang, lblNccTrang, () => HienChiTiet("Ncc"));
+                GanPhanTrang(dgvDoiTuong, pnlTrangDoiTuong, btnDtDau, btnDtTruoc, btnDtSau, btnDtCuoi, cboDtTrang, lblDtTrang, () => HienChiTiet("DoiTuong"));
+
+                NapTatCa();
+                CheDo(0);
+            }
+            catch (Exception ex)
+            {
+                Loi(ex);
             }
         }
-        #endregion
-        #region Method/Function
-        // Created by TV3 - 05/12/2026: Từ điển của loại danh mục.
-        private Dictionary<string, string> TuDien(string loai)
+
+        private string LoaiHienTai()
         {
-            switch (loai) { case "DonVi": return Db.DonVi; case "Kho": return Db.Kho; case "Ncc": return Db.Ncc; default: return Db.DsDoiTuong; }
+            switch (tabDanhMuc.SelectedIndex)
+            {
+                case 0: return "DonVi";
+                case 1: return "Kho";
+                case 2: return "Ncc";
+                default: return "DoiTuong";
+            }
         }
-        // Created by TV3 - 05/12/2026: Tìm control theo tên và loại danh mục.
-        private T Tim<T>(string tien, string loai) where T : Control { return (T)Controls.Find(tien + loai, true)[0]; }
-        // Created by TV3 - 05/12/2026: Nạp lưới của loại danh mục.
-        private void TaiBang(string loai, string ma)
+
+        private DataGridView GridHienTai()
         {
-            busy = true;
-            Bang(Tim<DataGridView>("dgv", loai), TuDien(loai).OrderBy(x => x.Key).Select(x => new object[] { x.Key, x.Value }), ma);
-            busy = false; HienThi(loai);
+            switch (tabDanhMuc.SelectedIndex)
+            {
+                case 0: return dgvDonVi;
+                case 1: return dgvKho;
+                case 2: return dgvNcc;
+                default: return dgvDoiTuong;
+            }
         }
-        // Created by TV3 - 05/12/2026: Đưa dòng đang chọn lên vùng nhập.
-        private void HienThi(string loai)
+
+        private void NapTatCa(string chonDonVi = null, string chonKho = null, string chonNcc = null, string chonDt = null)
         {
-            var g = Tim<DataGridView>("dgv", loai); var m = Tim<TextBox>("txtMa", loai); var t = Tim<TextBox>("txtTen", loai);
-            string ma = O(g, 0);
-            if (ma == "") { Moi(loai); return; }
-            m.ReadOnly = true; m.Text = ma; t.Text = O(g, 1); them[loai] = false;
+            NapDonVi(chonDonVi);
+            NapKho(chonKho);
+            NapNcc(chonNcc);
+            NapDoiTuong(chonDt);
+            CapNhatTrangThai();
         }
-        // Created by TV3 - 05/12/2026: Xóa trắng vùng nhập.
-        private void Moi(string loai)
+
+        private void NapDonViChaCombo(string loaiTruMa)
         {
-            var m = Tim<TextBox>("txtMa", loai); m.ReadOnly = false; m.Clear(); Tim<TextBox>("txtTen", loai).Clear(); them[loai] = true; m.Focus();
+            var dict = new Dictionary<string, string> { { "", "(Không có)" } };
+            foreach (var dv in Db.DsDonViChiTiet)
+            {
+                if (!string.IsNullOrEmpty(loaiTruMa) && string.Equals(dv.Ma, loaiTruMa, StringComparison.OrdinalIgnoreCase))
+                    continue;
+                dict[dv.Ma] = string.IsNullOrEmpty(dv.CapDonVi)
+                    ? dv.Ma + " — " + dv.Ten
+                    : dv.Ma + " — " + dv.Ten + " (" + dv.CapDonVi + ")";
+            }
+            Nap(cboDonViCha, dict, false);
         }
-        // Created by TV3 - 05/12/2026: Lưu (thêm hoặc sửa) một mục.
-        private void Luu(string loai)
+
+        private void NapDonVi(string chon = null)
         {
-            string ma = Tim<TextBox>("txtMa", loai).Text.Trim().ToUpperInvariant();
-            Db.LuuDanhMuc(loai, ma, Tim<TextBox>("txtTen", loai).Text, them[loai]);
-            TaiBang(loai, ma); lblTrangThai.Text = "Đã lưu " + ma + ".";
+            var q = txtTimDonVi.Text.Trim();
+            var tenTheoMa = Db.DsDonViChiTiet.ToDictionary(x => x.Ma, x => x.Ten);
+            var rows = Db.DsDonViChiTiet
+                .Where(x => string.IsNullOrEmpty(q)
+                    || Tim(x.Ma, q)
+                    || Tim(x.Ten, q)
+                    || Tim(x.CapDonVi, q)
+                    || Tim(x.MaDonViCha, q))
+                .Select(x => new object[]
+                {
+                    x.Ma,
+                    x.Ten,
+                    x.CapDonVi ?? "",
+                    !string.IsNullOrEmpty(x.MaDonViCha)
+                        ? (tenTheoMa.ContainsKey(x.MaDonViCha) ? x.MaDonViCha + " - " + tenTheoMa[x.MaDonViCha] : x.MaDonViCha)
+                        : "—"
+                })
+                .ToList();
+
+            Bang(dgvDonVi, rows, chon);
+            HienChiTiet("DonVi");
         }
-        // Created by TV3 - 05/12/2026: Xóa một mục; đang được dùng thì bị chặn.
-        private void Xoa(string loai)
+
+        private void NapKho(string chon = null)
         {
-            string ma = Tim<TextBox>("txtMa", loai).Text.Trim(); if (ma == "") throw new InvalidOperationException("Chưa chọn mục cần xóa.");
-            if (!XacNhan("Xóa " + ma + ".")) return;
-            Db.XoaDanhMuc(loai, ma); TaiBang(loai, null); lblTrangThai.Text = "Đã xóa " + ma + ".";
+            var q = txtTimKho.Text.Trim();
+            var rows = Db.DsKhoChiTiet
+                .Where(x => string.IsNullOrEmpty(q)
+                    || Tim(x.Ma, q)
+                    || Tim(x.Ten, q)
+                    || Tim(x.ViTri, q))
+                .Select(x => new object[] { x.Ma, x.Ten, x.ViTri ?? "" })
+                .ToList();
+
+            Bang(dgvKho, rows, chon);
+            HienChiTiet("Kho");
         }
-        #endregion
-        #region Event
-        // Created by TV3 - 05/12/2026: Xử lý sự kiện DgvDonViSelectionChangedEventHandler.
-        private void DgvDonViSelectionChangedEventHandler(object sender, EventArgs e)
+
+        private void NapNcc(string chon = null)
         {
-            try { if (busy || DangVeTrang(dgvDonVi)) return; HienThi("DonVi"); }
-            catch (Exception ex) { Loi(ex); }
+            var q = txtTimNcc.Text.Trim();
+            var rows = Db.DsNccChiTiet
+                .Where(x => string.IsNullOrEmpty(q)
+                    || Tim(x.Ma, q)
+                    || Tim(x.Ten, q)
+                    || Tim(x.SoDienThoai, q)
+                    || Tim(x.DiaChi, q))
+                .Select(x => new object[] { x.Ma, x.Ten, x.SoDienThoai ?? "", x.DiaChi ?? "" })
+                .ToList();
+
+            Bang(dgvNcc, rows, chon);
+            HienChiTiet("Ncc");
         }
-        // Created by TV3 - 05/12/2026: Xử lý sự kiện BtnMoiDonViClickEventHandler.
-        private void BtnMoiDonViClickEventHandler(object sender, EventArgs e)
+
+        private void NapDoiTuong(string chon = null)
         {
-            try { Moi("DonVi"); }
-            catch (Exception ex) { Loi(ex); }
+            var q = txtTimDoiTuong.Text.Trim();
+            var rows = Db.DsDoiTuong
+                .Where(kv => string.IsNullOrEmpty(q) || Tim(kv.Key, q) || Tim(kv.Value, q))
+                .Select(kv => new object[] { kv.Key, kv.Value })
+                .ToList();
+
+            Bang(dgvDoiTuong, rows, chon);
+            HienChiTiet("DoiTuong");
         }
-        // Created by TV3 - 05/12/2026: Xử lý sự kiện BtnLuuDonViClickEventHandler.
-        private void BtnLuuDonViClickEventHandler(object sender, EventArgs e)
+
+        private void HienChiTiet(string loai)
         {
-            try { Luu("DonVi"); }
-            catch (Exception ex) { Loi(ex); }
+            if (mode == 1 && loai == LoaiHienTai())
+                return;
+
+            switch (loai)
+            {
+                case "DonVi":
+                    {
+                        var ma = O(dgvDonVi, 0);
+                        var dv = Db.DsDonViChiTiet.FirstOrDefault(x => x.Ma == ma);
+                        if (dv == null)
+                        {
+                            txtMaDonVi.Clear();
+                            txtTenDonVi.Clear();
+                            cboCapDonVi.SelectedIndex = -1;
+                            cboCapDonVi.Text = "";
+                            NapDonViChaCombo(null);
+                            Chon(cboDonViCha, "");
+                            return;
+                        }
+                        txtMaDonVi.Text = dv.Ma;
+                        txtTenDonVi.Text = dv.Ten;
+                        cboCapDonVi.Text = dv.CapDonVi ?? "";
+                        NapDonViChaCombo(dv.Ma);
+                        Chon(cboDonViCha, dv.MaDonViCha ?? "");
+                        break;
+                    }
+                case "Kho":
+                    {
+                        var ma = O(dgvKho, 0);
+                        var k = Db.DsKhoChiTiet.FirstOrDefault(x => x.Ma == ma);
+                        if (k == null)
+                        {
+                            txtMaKho.Clear();
+                            txtTenKho.Clear();
+                            txtViTriKho.Clear();
+                            return;
+                        }
+                        txtMaKho.Text = k.Ma;
+                        txtTenKho.Text = k.Ten;
+                        txtViTriKho.Text = k.ViTri ?? "";
+                        break;
+                    }
+                case "Ncc":
+                    {
+                        var ma = O(dgvNcc, 0);
+                        var n = Db.DsNccChiTiet.FirstOrDefault(x => x.Ma == ma);
+                        if (n == null)
+                        {
+                            txtMaNcc.Clear();
+                            txtTenNcc.Clear();
+                            txtSdtNcc.Clear();
+                            txtDiaChiNcc.Clear();
+                            return;
+                        }
+                        txtMaNcc.Text = n.Ma;
+                        txtTenNcc.Text = n.Ten;
+                        txtSdtNcc.Text = n.SoDienThoai ?? "";
+                        txtDiaChiNcc.Text = n.DiaChi ?? "";
+                        break;
+                    }
+                default:
+                    {
+                        var ma = O(dgvDoiTuong, 0);
+                        if (string.IsNullOrEmpty(ma) || !Db.DsDoiTuong.ContainsKey(ma))
+                        {
+                            txtMaDoiTuong.Clear();
+                            txtTenDoiTuong.Clear();
+                            return;
+                        }
+                        txtMaDoiTuong.Text = ma;
+                        txtTenDoiTuong.Text = Db.DsDoiTuong[ma];
+                        break;
+                    }
+            }
         }
-        // Created by TV3 - 05/12/2026: Xử lý sự kiện BtnXoaDonViClickEventHandler.
-        private void BtnXoaDonViClickEventHandler(object sender, EventArgs e)
+
+        private void CapNhatTrangThai()
         {
-            try { Xoa("DonVi"); }
-            catch (Exception ex) { Loi(ex); }
+            var loai = LoaiHienTai();
+            switch (loai)
+            {
+                case "DonVi":
+                    lblTrangThai.Text = string.Format("Đơn vị: {0} bản ghi", Db.DsDonViChiTiet.Count);
+                    break;
+                case "Kho":
+                    lblTrangThai.Text = string.Format("Kho hàng: {0} bản ghi", Db.DsKhoChiTiet.Count);
+                    break;
+                case "Ncc":
+                    lblTrangThai.Text = string.Format("Nhà cung cấp: {0} bản ghi", Db.DsNccChiTiet.Count);
+                    break;
+                default:
+                    lblTrangThai.Text = string.Format("Đối tượng: {0} bản ghi", Db.DsDoiTuong.Count);
+                    break;
+            }
         }
-        // Created by TV3 - 05/12/2026: Xử lý sự kiện DgvKhoSelectionChangedEventHandler.
-        private void DgvKhoSelectionChangedEventHandler(object sender, EventArgs e)
+
+        private void CheDo(int m)
         {
-            try { if (busy || DangVeTrang(dgvKho)) return; HienThi("Kho"); }
-            catch (Exception ex) { Loi(ex); }
+            mode = m;
+            var them = mode == 1;
+            var nhapLieu = mode != 0;
+
+            pnlDsDonVi.Enabled = !nhapLieu;
+            pnlDsKho.Enabled = !nhapLieu;
+            pnlDsNcc.Enabled = !nhapLieu;
+            pnlDsDoiTuong.Enabled = !nhapLieu;
+
+            txtMaDonVi.ReadOnly = !them;
+            txtTenDonVi.ReadOnly = !nhapLieu;
+            cboCapDonVi.Enabled = nhapLieu;
+            cboDonViCha.Enabled = nhapLieu;
+
+            txtMaKho.ReadOnly = !them;
+            txtTenKho.ReadOnly = !nhapLieu;
+            txtViTriKho.ReadOnly = !nhapLieu;
+
+            txtMaNcc.ReadOnly = !them;
+            txtTenNcc.ReadOnly = !nhapLieu;
+            txtSdtNcc.ReadOnly = !nhapLieu;
+            txtDiaChiNcc.ReadOnly = !nhapLieu;
+
+            txtMaDoiTuong.ReadOnly = !them;
+            txtTenDoiTuong.ReadOnly = !nhapLieu;
+
+            var coDong = GridHienTai().CurrentRow != null;
+            btnThem.Enabled = !nhapLieu;
+            btnSua.Enabled = !nhapLieu && coDong;
+            btnXoa.Enabled = !nhapLieu && coDong;
+            btnLuu.Enabled = nhapLieu;
+            btnHuy.Enabled = nhapLieu;
         }
-        // Created by TV3 - 05/12/2026: Xử lý sự kiện BtnMoiKhoClickEventHandler.
-        private void BtnMoiKhoClickEventHandler(object sender, EventArgs e)
+
+        private void tabDanhMuc_Selecting(object sender, TabControlCancelEventArgs e)
         {
-            try { Moi("Kho"); }
-            catch (Exception ex) { Loi(ex); }
+            if (mode != 0)
+            {
+                e.Cancel = true;
+                Bao("Vui lòng Lưu hoặc Hủy thao tác đang nhập trước khi chuyển tab.");
+            }
         }
-        // Created by TV3 - 05/12/2026: Xử lý sự kiện BtnLuuKhoClickEventHandler.
-        private void BtnLuuKhoClickEventHandler(object sender, EventArgs e)
+
+        private void tabDanhMuc_SelectedIndexChanged(object sender, EventArgs e)
         {
-            try { Luu("Kho"); }
-            catch (Exception ex) { Loi(ex); }
+            if (mode != 0)
+                return;
+
+            HienChiTiet(LoaiHienTai());
+            CapNhatTrangThai();
+            CheDo(0);
         }
-        // Created by TV3 - 05/12/2026: Xử lý sự kiện BtnXoaKhoClickEventHandler.
-        private void BtnXoaKhoClickEventHandler(object sender, EventArgs e)
+
+        private void TimKiem_TextChanged(object sender, EventArgs e)
         {
-            try { Xoa("Kho"); }
-            catch (Exception ex) { Loi(ex); }
+            if (mode != 0)
+                return;
+
+            switch (LoaiHienTai())
+            {
+                case "DonVi": NapDonVi(); break;
+                case "Kho": NapKho(); break;
+                case "Ncc": NapNcc(); break;
+                default: NapDoiTuong(); break;
+            }
+            CheDo(0);
         }
-        // Created by TV3 - 05/12/2026: Xử lý sự kiện DgvNccSelectionChangedEventHandler.
-        private void DgvNccSelectionChangedEventHandler(object sender, EventArgs e)
+
+        private void btnTaiLai_Click(object sender, EventArgs e)
         {
-            try { if (busy || DangVeTrang(dgvNcc)) return; HienThi("Ncc"); }
-            catch (Exception ex) { Loi(ex); }
+            try
+            {
+                var dv = O(dgvDonVi, 0);
+                var kho = O(dgvKho, 0);
+                var ncc = O(dgvNcc, 0);
+                var dt = O(dgvDoiTuong, 0);
+                if (Db.DungSql) Db.LamMoi();
+                NapTatCa(dv, kho, ncc, dt);
+                CheDo(0);
+            }
+            catch (Exception ex)
+            {
+                Loi(ex);
+            }
         }
-        // Created by TV3 - 05/12/2026: Xử lý sự kiện BtnMoiNccClickEventHandler.
-        private void BtnMoiNccClickEventHandler(object sender, EventArgs e)
+
+        private void dgvDonVi_SelectionChanged(object sender, EventArgs e)
         {
-            try { Moi("Ncc"); }
-            catch (Exception ex) { Loi(ex); }
+            if (DangVeTrang(dgvDonVi) || mode != 0) return;
+            HienChiTiet("DonVi");
+            if (tabDanhMuc.SelectedIndex == 0) CheDo(0);
         }
-        // Created by TV3 - 05/12/2026: Xử lý sự kiện BtnLuuNccClickEventHandler.
-        private void BtnLuuNccClickEventHandler(object sender, EventArgs e)
+
+        private void dgvKho_SelectionChanged(object sender, EventArgs e)
         {
-            try { Luu("Ncc"); }
-            catch (Exception ex) { Loi(ex); }
+            if (DangVeTrang(dgvKho) || mode != 0) return;
+            HienChiTiet("Kho");
+            if (tabDanhMuc.SelectedIndex == 1) CheDo(0);
         }
-        // Created by TV3 - 05/12/2026: Xử lý sự kiện BtnXoaNccClickEventHandler.
-        private void BtnXoaNccClickEventHandler(object sender, EventArgs e)
+
+        private void dgvNcc_SelectionChanged(object sender, EventArgs e)
         {
-            try { Xoa("Ncc"); }
-            catch (Exception ex) { Loi(ex); }
+            if (DangVeTrang(dgvNcc) || mode != 0) return;
+            HienChiTiet("Ncc");
+            if (tabDanhMuc.SelectedIndex == 2) CheDo(0);
         }
-        // Created by TV3 - 05/12/2026: Xử lý sự kiện DgvDoiTuongSelectionChangedEventHandler.
-        private void DgvDoiTuongSelectionChangedEventHandler(object sender, EventArgs e)
+
+        private void dgvDoiTuong_SelectionChanged(object sender, EventArgs e)
         {
-            try { if (busy || DangVeTrang(dgvDoiTuong)) return; HienThi("DoiTuong"); }
-            catch (Exception ex) { Loi(ex); }
+            if (DangVeTrang(dgvDoiTuong) || mode != 0) return;
+            HienChiTiet("DoiTuong");
+            if (tabDanhMuc.SelectedIndex == 3) CheDo(0);
         }
-        // Created by TV3 - 05/12/2026: Xử lý sự kiện BtnMoiDoiTuongClickEventHandler.
-        private void BtnMoiDoiTuongClickEventHandler(object sender, EventArgs e)
+
+        private void btnThem_Click(object sender, EventArgs e)
         {
-            try { Moi("DoiTuong"); }
-            catch (Exception ex) { Loi(ex); }
+            switch (LoaiHienTai())
+            {
+                case "DonVi":
+                    txtMaDonVi.Clear();
+                    txtTenDonVi.Clear();
+                    cboCapDonVi.SelectedIndex = -1;
+                    cboCapDonVi.Text = "";
+                    NapDonViChaCombo(null);
+                    Chon(cboDonViCha, "");
+                    CheDo(1);
+                    txtMaDonVi.Focus();
+                    break;
+                case "Kho":
+                    txtMaKho.Clear();
+                    txtTenKho.Clear();
+                    txtViTriKho.Clear();
+                    CheDo(1);
+                    txtMaKho.Focus();
+                    break;
+                case "Ncc":
+                    txtMaNcc.Clear();
+                    txtTenNcc.Clear();
+                    txtSdtNcc.Clear();
+                    txtDiaChiNcc.Clear();
+                    CheDo(1);
+                    txtMaNcc.Focus();
+                    break;
+                default:
+                    txtMaDoiTuong.Clear();
+                    txtTenDoiTuong.Clear();
+                    CheDo(1);
+                    txtMaDoiTuong.Focus();
+                    break;
+            }
         }
-        // Created by TV3 - 05/12/2026: Xử lý sự kiện BtnLuuDoiTuongClickEventHandler.
-        private void BtnLuuDoiTuongClickEventHandler(object sender, EventArgs e)
+
+        private void btnSua_Click(object sender, EventArgs e)
         {
-            try { Luu("DoiTuong"); }
-            catch (Exception ex) { Loi(ex); }
+            if (string.IsNullOrEmpty(O(GridHienTai(), 0)))
+                return;
+
+            CheDo(2);
+            switch (LoaiHienTai())
+            {
+                case "DonVi": txtTenDonVi.Focus(); break;
+                case "Kho": txtTenKho.Focus(); break;
+                case "Ncc": txtTenNcc.Focus(); break;
+                default: txtTenDoiTuong.Focus(); break;
+            }
         }
-        // Created by TV3 - 05/12/2026: Xử lý sự kiện BtnXoaDoiTuongClickEventHandler.
-        private void BtnXoaDoiTuongClickEventHandler(object sender, EventArgs e)
+
+        private void btnLuu_Click(object sender, EventArgs e)
         {
-            try { Xoa("DoiTuong"); }
-            catch (Exception ex) { Loi(ex); }
+            try
+            {
+                var them = mode == 1;
+                var loai = LoaiHienTai();
+                string ma;
+
+                switch (loai)
+                {
+                    case "DonVi":
+                        ma = txtMaDonVi.Text.Trim().ToUpperInvariant();
+                        var cha = Ma(cboDonViCha);
+                        Db.LuuDonVi(
+                            ma,
+                            txtTenDonVi.Text.Trim(),
+                            cboCapDonVi.Text.Trim(),
+                            string.IsNullOrEmpty(cha) ? null : cha,
+                            them);
+                        CheDo(0);
+                        NapDonVi(ma);
+                        break;
+                    case "Kho":
+                        ma = txtMaKho.Text.Trim().ToUpperInvariant();
+                        Db.LuuKho(ma, txtTenKho.Text.Trim(), txtViTriKho.Text.Trim(), them);
+                        CheDo(0);
+                        NapKho(ma);
+                        break;
+                    case "Ncc":
+                        ma = txtMaNcc.Text.Trim().ToUpperInvariant();
+                        Db.LuuNcc(ma, txtTenNcc.Text.Trim(), txtSdtNcc.Text.Trim(), txtDiaChiNcc.Text.Trim(), them);
+                        CheDo(0);
+                        NapNcc(ma);
+                        break;
+                    default:
+                        ma = txtMaDoiTuong.Text.Trim().ToUpperInvariant();
+                        Db.LuuDoiTuong(ma, txtTenDoiTuong.Text.Trim(), them);
+                        CheDo(0);
+                        NapDoiTuong(ma);
+                        break;
+                }
+
+                CapNhatTrangThai();
+                CheDo(0);
+                Bao("Đã lưu thông tin danh mục.");
+            }
+            catch (Exception ex)
+            {
+                Loi(ex);
+            }
         }
-        #endregion
+
+        private void btnHuy_Click(object sender, EventArgs e)
+        {
+            CheDo(0);
+            HienChiTiet(LoaiHienTai());
+            CheDo(0);
+        }
+
+        private void btnXoa_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                var loai = LoaiHienTai();
+                var ma = O(GridHienTai(), 0);
+                if (string.IsNullOrEmpty(ma))
+                    return;
+
+                if (!XacNhan("Bạn có chắc muốn xóa mục [" + ma + "]?"))
+                    return;
+
+                Db.XoaDanhMuc(loai, ma);
+                switch (loai)
+                {
+                    case "DonVi": NapDonVi(); break;
+                    case "Kho": NapKho(); break;
+                    case "Ncc": NapNcc(); break;
+                    default: NapDoiTuong(); break;
+                }
+                CapNhatTrangThai();
+                CheDo(0);
+                Bao("Đã xóa [" + ma + "].");
+            }
+            catch (Exception ex)
+            {
+                Loi(ex);
+            }
+        }
     }
 }

@@ -10,9 +10,6 @@ namespace QuanLyQuanTrang.GUI
         private Panel pnlDau;
         private Label lblHeThong;
         private Label lblNguoiDung;
-        private Label lblNgayDemo;
-        private DateTimePicker dtpNgayDemo;
-        private Button btnDatLai;
         private Button btnDangXuat;
         private Panel pnlMenu;
         private Button btnDanhMuc;
@@ -50,9 +47,6 @@ namespace QuanLyQuanTrang.GUI
             this.pnlDau = new System.Windows.Forms.Panel();
             this.lblHeThong = new System.Windows.Forms.Label();
             this.lblNguoiDung = new System.Windows.Forms.Label();
-            this.lblNgayDemo = new System.Windows.Forms.Label();
-            this.dtpNgayDemo = new System.Windows.Forms.DateTimePicker();
-            this.btnDatLai = new System.Windows.Forms.Button();
             this.btnDangXuat = new System.Windows.Forms.Button();
             this.pnlMenu = new System.Windows.Forms.Panel();
             this.btnDanhMuc = new System.Windows.Forms.Button();
@@ -95,57 +89,25 @@ namespace QuanLyQuanTrang.GUI
             this.lblHeThong.Text = "Quản lý quân trang";
             this.lblHeThong.AutoSize = false;
             this.lblHeThong.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.lblHeThong.ForeColor = System.Drawing.Color.FromArgb(34, 47, 40);
-            this.lblHeThong.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
             this.lblHeThong.ForeColor = System.Drawing.Color.White;
             this.lblHeThong.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
             // lblNguoiDung
             this.lblNguoiDung.Location = new System.Drawing.Point(330, 10);
-            this.lblNguoiDung.Size = new System.Drawing.Size(440, 36);
+            this.lblNguoiDung.Size = new System.Drawing.Size(870, 36);
+            this.lblNguoiDung.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
             this.lblNguoiDung.Name = "lblNguoiDung";
             this.lblNguoiDung.TabIndex = 1;
             this.lblNguoiDung.Text = "";
             this.lblNguoiDung.AutoSize = false;
             this.lblNguoiDung.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.lblNguoiDung.ForeColor = System.Drawing.Color.FromArgb(34, 47, 40);
-            this.lblNguoiDung.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
             this.lblNguoiDung.ForeColor = System.Drawing.Color.White;
-            // lblNgayDemo
-            this.lblNgayDemo.Location = new System.Drawing.Point(790, 15);
-            this.lblNgayDemo.Size = new System.Drawing.Size(82, 22);
-            this.lblNgayDemo.Name = "lblNgayDemo";
-            this.lblNgayDemo.TabIndex = 2;
-            this.lblNgayDemo.Text = "Ngày demo";
-            this.lblNgayDemo.AutoSize = false;
-            this.lblNgayDemo.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.lblNgayDemo.ForeColor = System.Drawing.Color.FromArgb(34, 47, 40);
-            this.lblNgayDemo.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
-            this.lblNgayDemo.ForeColor = System.Drawing.Color.White;
-            // dtpNgayDemo
-            this.dtpNgayDemo.Location = new System.Drawing.Point(876, 14);
-            this.dtpNgayDemo.Size = new System.Drawing.Size(120, 27);
-            this.dtpNgayDemo.Name = "dtpNgayDemo";
-            this.dtpNgayDemo.TabIndex = 3;
-            this.dtpNgayDemo.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpNgayDemo.CustomFormat = "dd/MM/yyyy";
-            // btnDatLai
-            this.btnDatLai.Location = new System.Drawing.Point(1006, 10);
-            this.btnDatLai.Size = new System.Drawing.Size(200, 36);
-            this.btnDatLai.Name = "btnDatLai";
-            this.btnDatLai.TabIndex = 4;
-            this.btnDatLai.Text = "Đặt lại dữ liệu";
-            this.btnDatLai.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnDatLai.BackColor = System.Drawing.Color.White;
-            this.btnDatLai.ForeColor = System.Drawing.Color.FromArgb(44, 88, 65);
-            this.btnDatLai.UseVisualStyleBackColor = false;
-            this.btnDatLai.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnDatLai.FlatAppearance.BorderSize = 1;
-            this.btnDatLai.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(44, 88, 65);
+            this.lblNguoiDung.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
             // btnDangXuat
             this.btnDangXuat.Location = new System.Drawing.Point(1216, 10);
             this.btnDangXuat.Size = new System.Drawing.Size(144, 36);
+            this.btnDangXuat.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             this.btnDangXuat.Name = "btnDangXuat";
-            this.btnDangXuat.TabIndex = 5;
+            this.btnDangXuat.TabIndex = 2;
             this.btnDangXuat.Text = "Đăng xuất";
             this.btnDangXuat.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnDangXuat.BackColor = System.Drawing.Color.White;
@@ -156,9 +118,6 @@ namespace QuanLyQuanTrang.GUI
             this.btnDangXuat.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(44, 88, 65);
             this.pnlDau.Controls.Add(this.lblHeThong);
             this.pnlDau.Controls.Add(this.lblNguoiDung);
-            this.pnlDau.Controls.Add(this.lblNgayDemo);
-            this.pnlDau.Controls.Add(this.dtpNgayDemo);
-            this.pnlDau.Controls.Add(this.btnDatLai);
             this.pnlDau.Controls.Add(this.btnDangXuat);
             // pnlMenu
             this.pnlMenu.Location = new System.Drawing.Point(0, 56);
@@ -519,8 +478,6 @@ namespace QuanLyQuanTrang.GUI
             this.Controls.Add(this.pnlDau);
             this.Controls.Add(this.pnlMenu);
             this.Controls.Add(this.pnlNoiDung);
-            this.dtpNgayDemo.ValueChanged += new System.EventHandler(this.DtpNgayDemoValueChangedEventHandler);
-            this.btnDatLai.Click += new System.EventHandler(this.BtnDatLaiClickEventHandler);
             this.btnDangXuat.Click += new System.EventHandler(this.BtnDangXuatClickEventHandler);
             this.btnDanhMuc.Click += new System.EventHandler(this.BtnMenuClickEventHandler);
             this.btnTieuChuan.Click += new System.EventHandler(this.BtnMenuClickEventHandler);

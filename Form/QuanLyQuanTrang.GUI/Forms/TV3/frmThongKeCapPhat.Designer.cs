@@ -597,7 +597,7 @@ namespace QuanLyQuanTrang.GUI
             this.lblSoLichSu.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
             // tabBaoCaoCapPhat
             this.tabBaoCaoCapPhat.Location = new System.Drawing.Point(20, 305);
-            this.tabBaoCaoCapPhat.Size = new System.Drawing.Size(1080, 356);
+            this.tabBaoCaoCapPhat.Size = new System.Drawing.Size(1080, 379);
             this.tabBaoCaoCapPhat.Name = "tabBaoCaoCapPhat";
             this.tabBaoCaoCapPhat.TabIndex = 6;
             // tabDot
@@ -650,7 +650,7 @@ namespace QuanLyQuanTrang.GUI
             this.tabTienDo.UseVisualStyleBackColor = false;
             // dgvTheoDot
             this.dgvTheoDot.Location = new System.Drawing.Point(8, 8);
-            this.dgvTheoDot.Size = new System.Drawing.Size(700, 281);
+            this.dgvTheoDot.Size = new System.Drawing.Size(700, 304);
             this.dgvTheoDot.Name = "dgvTheoDot";
             this.dgvTheoDot.TabIndex = 0;
             this.dgvTheoDot.ReadOnly = true;
@@ -676,7 +676,7 @@ namespace QuanLyQuanTrang.GUI
             this.dgvTheoDot.GridColor = System.Drawing.Color.FromArgb(229, 233, 226);
             // dgvTheoDonVi
             this.dgvTheoDonVi.Location = new System.Drawing.Point(8, 8);
-            this.dgvTheoDonVi.Size = new System.Drawing.Size(1052, 281);
+            this.dgvTheoDonVi.Size = new System.Drawing.Size(1052, 304);
             this.dgvTheoDonVi.Name = "dgvTheoDonVi";
             this.dgvTheoDonVi.TabIndex = 0;
             this.dgvTheoDonVi.ReadOnly = true;
@@ -702,7 +702,7 @@ namespace QuanLyQuanTrang.GUI
             this.dgvTheoDonVi.GridColor = System.Drawing.Color.FromArgb(229, 233, 226);
             // dgvTheoQuanTrang
             this.dgvTheoQuanTrang.Location = new System.Drawing.Point(8, 8);
-            this.dgvTheoQuanTrang.Size = new System.Drawing.Size(1052, 281);
+            this.dgvTheoQuanTrang.Size = new System.Drawing.Size(1052, 304);
             this.dgvTheoQuanTrang.Name = "dgvTheoQuanTrang";
             this.dgvTheoQuanTrang.TabIndex = 0;
             this.dgvTheoQuanTrang.ReadOnly = true;
@@ -728,7 +728,7 @@ namespace QuanLyQuanTrang.GUI
             this.dgvTheoQuanTrang.GridColor = System.Drawing.Color.FromArgb(229, 233, 226);
             // dgvNienHan
             this.dgvNienHan.Location = new System.Drawing.Point(8, 8);
-            this.dgvNienHan.Size = new System.Drawing.Size(1052, 281);
+            this.dgvNienHan.Size = new System.Drawing.Size(1052, 304);
             this.dgvNienHan.Name = "dgvNienHan";
             this.dgvNienHan.TabIndex = 0;
             this.dgvNienHan.ReadOnly = true;
@@ -754,7 +754,7 @@ namespace QuanLyQuanTrang.GUI
             this.dgvNienHan.GridColor = System.Drawing.Color.FromArgb(229, 233, 226);
             // dgvMayDo
             this.dgvMayDo.Location = new System.Drawing.Point(8, 8);
-            this.dgvMayDo.Size = new System.Drawing.Size(1052, 281);
+            this.dgvMayDo.Size = new System.Drawing.Size(1052, 304);
             this.dgvMayDo.Name = "dgvMayDo";
             this.dgvMayDo.TabIndex = 0;
             this.dgvMayDo.ReadOnly = true;
@@ -780,7 +780,7 @@ namespace QuanLyQuanTrang.GUI
             this.dgvMayDo.GridColor = System.Drawing.Color.FromArgb(229, 233, 226);
             // dgvTienDo
             this.dgvTienDo.Location = new System.Drawing.Point(8, 8);
-            this.dgvTienDo.Size = new System.Drawing.Size(1052, 281);
+            this.dgvTienDo.Size = new System.Drawing.Size(1052, 304);
             this.dgvTienDo.Name = "dgvTienDo";
             this.dgvTienDo.TabIndex = 0;
             this.dgvTienDo.ReadOnly = true;
@@ -805,7 +805,7 @@ namespace QuanLyQuanTrang.GUI
             this.dgvTienDo.AlternatingRowsDefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(247, 249, 246);
             this.dgvTienDo.GridColor = System.Drawing.Color.FromArgb(229, 233, 226);
             // btnXemChiTiet
-            this.btnXemChiTiet.Location = new System.Drawing.Point(20, 674);
+            this.btnXemChiTiet.Location = new System.Drawing.Point(20, 697);
             this.btnXemChiTiet.Size = new System.Drawing.Size(145, 34);
             this.btnXemChiTiet.Name = "btnXemChiTiet";
             this.btnXemChiTiet.TabIndex = 7;
@@ -818,7 +818,7 @@ namespace QuanLyQuanTrang.GUI
             this.btnXemChiTiet.FlatAppearance.BorderSize = 1;
             this.btnXemChiTiet.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(44, 88, 65);
             // btnXuatExcel
-            this.btnXuatExcel.Location = new System.Drawing.Point(175, 674);
+            this.btnXuatExcel.Location = new System.Drawing.Point(177, 697);
             this.btnXuatExcel.Size = new System.Drawing.Size(145, 34);
             this.btnXuatExcel.Name = "btnXuatExcel";
             this.btnXuatExcel.TabIndex = 8;
@@ -830,8 +830,8 @@ namespace QuanLyQuanTrang.GUI
             this.btnXuatExcel.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnXuatExcel.FlatAppearance.BorderSize = 0;
             // lblThongBao
-            this.lblThongBao.Location = new System.Drawing.Point(334, 674);
-            this.lblThongBao.Size = new System.Drawing.Size(766, 35);
+            this.lblThongBao.Location = new System.Drawing.Point(334, 697);
+            this.lblThongBao.Size = new System.Drawing.Size(766, 34);
             this.lblThongBao.Name = "lblThongBao";
             this.lblThongBao.TabIndex = 9;
             this.lblThongBao.Text = "";
@@ -840,8 +840,8 @@ namespace QuanLyQuanTrang.GUI
             this.lblThongBao.ForeColor = System.Drawing.Color.FromArgb(103, 115, 104);
             this.lblThongBao.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
             // lblGhiChu
-            this.lblGhiChu.Location = new System.Drawing.Point(20, 724);
-            this.lblGhiChu.Size = new System.Drawing.Size(1080, 25);
+            this.lblGhiChu.Location = new System.Drawing.Point(20, 738);
+            this.lblGhiChu.Size = new System.Drawing.Size(1080, 20);
             this.lblGhiChu.Name = "lblGhiChu";
             this.lblGhiChu.TabIndex = 10;
             this.lblGhiChu.Text = "Số liệu niên hạn tính tại ngày tra cứu; may đo và tiến độ là trạng thái hiện tại.";
@@ -1158,7 +1158,7 @@ namespace QuanLyQuanTrang.GUI
             this.btnXemChiTiet.Click += new System.EventHandler(this.ChiTietEventHandler);
             this.btnXuatExcel.Click += new System.EventHandler(this.XuatEventHandler);
             // pnlTrangTheoDot – phân trang độc lập cho dgvTheoDot
-            this.pnlTrangTheoDot.Location = new System.Drawing.Point(8, 292);
+            this.pnlTrangTheoDot.Location = new System.Drawing.Point(8, 315);
             this.pnlTrangTheoDot.Size = new System.Drawing.Size(700, 26);
             this.pnlTrangTheoDot.Name = "pnlTrangTheoDot";
             this.pnlTrangTheoDot.BackColor = System.Drawing.Color.FromArgb(240, 241, 235);
@@ -1226,7 +1226,7 @@ namespace QuanLyQuanTrang.GUI
             this.pnlTrangTheoDot.Controls.Add(this.cboSoDongTheoDot);
             this.pnlTrangTheoDot.Controls.Add(this.lblTrangTheoDot);
             // pnlTrangTheoDonVi – phân trang độc lập cho dgvTheoDonVi
-            this.pnlTrangTheoDonVi.Location = new System.Drawing.Point(8, 292);
+            this.pnlTrangTheoDonVi.Location = new System.Drawing.Point(8, 315);
             this.pnlTrangTheoDonVi.Size = new System.Drawing.Size(1052, 26);
             this.pnlTrangTheoDonVi.Name = "pnlTrangTheoDonVi";
             this.pnlTrangTheoDonVi.BackColor = System.Drawing.Color.FromArgb(240, 241, 235);
@@ -1294,7 +1294,7 @@ namespace QuanLyQuanTrang.GUI
             this.pnlTrangTheoDonVi.Controls.Add(this.cboSoDongTheoDonVi);
             this.pnlTrangTheoDonVi.Controls.Add(this.lblTrangTheoDonVi);
             // pnlTrangTheoQuanTrang – phân trang độc lập cho dgvTheoQuanTrang
-            this.pnlTrangTheoQuanTrang.Location = new System.Drawing.Point(8, 292);
+            this.pnlTrangTheoQuanTrang.Location = new System.Drawing.Point(8, 315);
             this.pnlTrangTheoQuanTrang.Size = new System.Drawing.Size(1052, 26);
             this.pnlTrangTheoQuanTrang.Name = "pnlTrangTheoQuanTrang";
             this.pnlTrangTheoQuanTrang.BackColor = System.Drawing.Color.FromArgb(240, 241, 235);
@@ -1362,7 +1362,7 @@ namespace QuanLyQuanTrang.GUI
             this.pnlTrangTheoQuanTrang.Controls.Add(this.cboSoDongTheoQuanTrang);
             this.pnlTrangTheoQuanTrang.Controls.Add(this.lblTrangTheoQuanTrang);
             // pnlTrangNienHan – phân trang độc lập cho dgvNienHan
-            this.pnlTrangNienHan.Location = new System.Drawing.Point(8, 292);
+            this.pnlTrangNienHan.Location = new System.Drawing.Point(8, 315);
             this.pnlTrangNienHan.Size = new System.Drawing.Size(1052, 26);
             this.pnlTrangNienHan.Name = "pnlTrangNienHan";
             this.pnlTrangNienHan.BackColor = System.Drawing.Color.FromArgb(240, 241, 235);
@@ -1430,7 +1430,7 @@ namespace QuanLyQuanTrang.GUI
             this.pnlTrangNienHan.Controls.Add(this.cboSoDongNienHan);
             this.pnlTrangNienHan.Controls.Add(this.lblTrangNienHan);
             // pnlTrangMayDo – phân trang độc lập cho dgvMayDo
-            this.pnlTrangMayDo.Location = new System.Drawing.Point(8, 292);
+            this.pnlTrangMayDo.Location = new System.Drawing.Point(8, 315);
             this.pnlTrangMayDo.Size = new System.Drawing.Size(1052, 26);
             this.pnlTrangMayDo.Name = "pnlTrangMayDo";
             this.pnlTrangMayDo.BackColor = System.Drawing.Color.FromArgb(240, 241, 235);
@@ -1498,7 +1498,7 @@ namespace QuanLyQuanTrang.GUI
             this.pnlTrangMayDo.Controls.Add(this.cboSoDongMayDo);
             this.pnlTrangMayDo.Controls.Add(this.lblTrangMayDo);
             // pnlTrangTienDo – phân trang độc lập cho dgvTienDo
-            this.pnlTrangTienDo.Location = new System.Drawing.Point(8, 292);
+            this.pnlTrangTienDo.Location = new System.Drawing.Point(8, 315);
             this.pnlTrangTienDo.Size = new System.Drawing.Size(1052, 26);
             this.pnlTrangTienDo.Name = "pnlTrangTienDo";
             this.pnlTrangTienDo.BackColor = System.Drawing.Color.FromArgb(240, 241, 235);
