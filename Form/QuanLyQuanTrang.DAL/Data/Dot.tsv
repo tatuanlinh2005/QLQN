@@ -1,0 +1,15 @@
+DCP001	Cấp phát lịch sử đợt cũ	KH01		-450	-454	-453		Đã đóng	Đã xuất kho	
+DCP002	Cấp phát lịch sử gần đây	KH01		-100	-104	-103		Đã đóng	Đã xuất kho	
+DCP003	Cấp phát hè đang tổng hợp	KH01		7	4			Đang mở		
+DCP004	Cấp quần áo đông chờ duyệt	KH01		5	1	-4		Đã lập phiếu	Chờ duyệt	
+DCP005	Cấp mũ đã duyệt chờ xuất	KH02		3	0	-3		Đã lập phiếu	Đã duyệt	
+DCP006	Kế hoạch cấp dép chờ duyệt	KH02		15	10			Chờ duyệt		
+DCP007	May đo đang thực hiện	KH01	NCC01	18	1	-6	-5	Đang may		
+DCP008	May đo đã cấp phát	KH01	NCC02	-50	-64	-63	-62	Đã đóng	Đã xuất kho	-57
+DCP009	May đo đã duyệt, chờ nhập	KH01	NCC01	6	-9	-8	-7	Đã lập phiếu	Đã duyệt	-5
+DCP010	Phiếu xuất dép bị từ chối	KH02		8	2	-5		Đã lập phiếu	Từ chối	
+DCP011	Kế hoạch bị từ chối	KH01		16	11			Từ chối		
+DCP012	Đợt không phát sinh nhu cầu	KH01		-3	-5	-4		Đã đóng		
+DCP013	May đo đã nhập, chờ xuất	KH01	NCC02	4	-13	-12	-11	Đã lập phiếu	Đã duyệt	-7
+DCP014	Đợt hết hạn, còn đơn vị chưa gửi	KH01		4	-3	-2		Đã lập phiếu	Chờ duyệt	
+DCP015	Đợt có báo cáo trả lại	KH01		10	7			Đang mở		

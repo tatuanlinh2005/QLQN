@@ -1,0 +1,9 @@
+PN001		KH01	NCC01	Đã nhập kho	-501	-500	-499	
+PN002		KH02	NCC02	Đã nhập kho	-501	-500	-499	
+PN003		KH01	NCC02	Chờ duyệt	-2			
+PN004		KH02	NCC01	Đã duyệt	-3	-2		
+PN005	DCP008	KH01	NCC02	Đã nhập kho	-54	-53	-52	
+PN006	DCP009	KH01	NCC01	Đã duyệt	-3	-2		
+PN007	DCP013	KH01	NCC02	Đã nhập kho	-5	-4	-3	
+PN008		KH01	NCC02	Từ chối	-4	-3		Cần đối chiếu lại số lượng trên kế hoạch tiếp nhận.
+PN009		KH02	NCC01	Chờ duyệt	-1			
