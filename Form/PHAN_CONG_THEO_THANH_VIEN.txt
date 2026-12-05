@@ -1,0 +1,44 @@
+PHÂN CÔNG THEO THÀNH VIÊN — MỖI NGƯỜI MỘT LÁT CẮT 3 LỚP
+=========================================================
+Mỗi người có: thư mục Form (GUI), lớp BLL, lớp DAL, và các thủ tục SQL phải hoàn thiện.
+Cột "SP" ghi tình trạng trong file SQL: XONG = đã viết đầy đủ (chưa chạy thử); KHUNG = THROW 60999 chờ viết; TRỰC TIẾP = DAL ghi bảng bằng câu lệnh có tham số.
+
+TV1 — CÁN BỘ ĐƠN VỊ (vai trò HV)
+  GUI : Forms/TV1  frmQuanNhan, frmThongSoKichCo, frmSoDoMayDo, frmLapBaoCao, frmBaoCaoCuaDonVi
+  BLL : BLL/TV1/TV1BLL.cs (phần sinh) + TV1BLL.Kiem.cs (kiểm tra mã/họ tên/số đo/số lượng)
+  DAL : DAL/TV1/TV1DAL.cs
+  SP  : sp_ThongSo_Luu KHUNG | sp_QuanNhan_CapNhatSoDo KHUNG | sp_BaoCao_Mo KHUNG (OUTPUT @MaBaoCao) | sp_BaoCao_LuuDong KHUNG | sp_BaoCao_Gui KHUNG
+        sp_BaoCao_XoaDong KHUNG (file 11) | thêm/sửa quân nhân TRỰC TIẾP (nên làm sp_QuanNhan_Them/Sua)
+  Bảng: QuanNhan, ThongSoQuanNhan, BaoCaoCapPhatDonVi, ChiTietBaoCaoCapPhat
+
+TV2 — TRỢ LÝ QUÂN NHU (vai trò TLQN)
+  GUI : Forms/TV2  frmDotCapPhat (gồm theo dõi đợt), frmTongHopNhuCau (gồm gửi danh sách may, báo xong), frmLapPhieuNhap, frmLapPhieuXuat, frmQuyenHuong, frmLichSuCapPhat
+  BLL : BLL/TV2/TV2BLL.cs + TV2BLL.Kiem.cs
+  DAL : DAL/TV2/TV2DAL.cs
+  SP  : sp_Dot_Tao KHUNG | sp_Dot_Sua KHUNG (file 11) | sp_PhieuNhap_Lap KHUNG (bảng tham số dbo.tt_ChiTietNhap) | sp_PhieuNhap_Sua KHUNG (file 11)
+        sp_BaoCao_TraLai KHUNG | sp_Dot_ChotNhuCau KHUNG (file 11) | sp_Dot_GuiDanhSachMay KHUNG | sp_Dot_GhiBaoMayXong XONG | sp_PhieuXuat_Lap KHUNG (nặng nhất) | sp_Dot_Dong XONG (file 09)
+        Chưa nối vào form: sp_Dot_GiaHanTongHop, sp_Dot_TongHopNhuCau (còn khung).
+  Lưu ý: nút "V01 gửi" của frmTongHopNhuCau chỉ có ở Demo.
+  Bảng: DotCapPhat, DotCapPhat_QuanTrang, DotCapPhat_DonVi, PhieuNhapKho, ChiTietPhieuNhap, PhieuXuatKho, ChiTietPhieuXuat(_QuanNhan)
+
+TV3 — TRƯỞNG BAN VÀ QUẢN TRỊ (vai trò TBQN, QTV)
+  GUI : Forms/TV3  frmMain (khung chính, menu theo vai trò), frmDuyet, frmTonKho, frmThongKeCapPhat, frmQuanTrang, frmTieuChuan, frmDanhMuc
+  BLL : BLL/TV3/TV3BLL.cs + TV3BLL.Kiem.cs (lý do từ chối, mã/tên danh mục, chồng ngày tiêu chuẩn)
+  DAL : DAL/TV3/TV3DAL.cs
+  SP  : sp_Dot_Duyet KHUNG | sp_PhieuNhap_Duyet KHUNG | sp_PhieuXuat_Duyet KHUNG | sp_ThongKeCapPhat KHUNG (form chưa gọi)
+        Danh mục (DonVi sửa, KhoHang, NhaCungCap, DM_DoiTuong), DM_QuanTrang + QuanTrang_KichCo, TieuChuanCapPhat: TRỰC TIẾP
+  Bảng: DonVi, KhoHang, NhaCungCap, DM_DoiTuong, DM_QuanTrang, QuanTrang_KichCo, TieuChuanCapPhat, TonKho (đọc)
+
+TV4 — THỦ KHO VÀ ĐĂNG NHẬP (vai trò TK)
+  GUI : Forms/TV4  frmDangNhap, frmXuatKho, frmNhapKho, frmDongDot
+  BLL : BLL/TV4/TV4BLL.cs + TV4BLL.Kiem.cs (đăng nhập không có phiên nên không kiểm vai trò)
+  DAL : DAL/TV4/TV4DAL.cs
+  SP  : sp_DangNhap_Lay XONG (08) | sp_PhieuNhap_NhanHang XONG | sp_PhieuXuat_XuatKho XONG | sp_Dot_Dong XONG   (file 09, kiểm thử bằng file 10)
+  Bảng: NguoiDung, PhieuNhapKho, PhieuXuatKho, TonKho, CapPhatCaNhan, DotCapPhat
+
+DÙNG CHUNG: Forms/Chung (frmLyDo, frmChiTietBaoCao), GUI/TienIch.cs, DTO, DAL/Chung, BLL/Chung (BllCoSo chỉ chuyển tiếp các phương thức đọc).
+
+CÁCH THÊM MỘT CHỨC NĂNG GHI MỚI (mẫu để cả nhóm làm giống nhau)
+  1. DAL/TVn/TVnDAL.cs: thêm phương thức, nhánh Demo gọi DuLieuMau, nhánh Sql gọi SqlHelper.GoiSp(...) rồi DuLieuMau.DatLai().
+  2. BLL/TVn/TVnBLL.cs: thêm phương thức: YeuCauVaiTro(...) → Kiem...(…) → dal.…(…); phần kiểm tra viết ở TVnBLL.Kiem.cs bằng partial void.
+  3. GUI: form gọi Db.TênPhươngThức(...) (Db là TVnBLL), có try/catch gọi Loi(ex).
