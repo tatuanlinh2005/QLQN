@@ -1,0 +1,6 @@
+C:\Users\chipc\Downloads\WinForms_QuanLyQuanTrang_3Lop_TV2_SQLOnly\QuanLyQuanTrang.DTO\bin\Debug\QuanLyQuanTrang.DTO.dll
+C:\Users\chipc\Downloads\WinForms_QuanLyQuanTrang_3Lop_TV2_SQLOnly\QuanLyQuanTrang.DTO\bin\Debug\QuanLyQuanTrang.DTO.pdb
+C:\Users\chipc\Downloads\WinForms_QuanLyQuanTrang_3Lop_TV2_SQLOnly\QuanLyQuanTrang.DTO\obj\Debug\QuanLyQuanTrang.DTO.csproj.AssemblyReference.cache
+C:\Users\chipc\Downloads\WinForms_QuanLyQuanTrang_3Lop_TV2_SQLOnly\QuanLyQuanTrang.DTO\obj\Debug\QuanLyQuanTrang.DTO.csproj.CoreCompileInputs.cache
+C:\Users\chipc\Downloads\WinForms_QuanLyQuanTrang_3Lop_TV2_SQLOnly\QuanLyQuanTrang.DTO\obj\Debug\QuanLyQuanTrang.DTO.dll
+C:\Users\chipc\Downloads\WinForms_QuanLyQuanTrang_3Lop_TV2_SQLOnly\QuanLyQuanTrang.DTO\obj\Debug\QuanLyQuanTrang.DTO.pdb

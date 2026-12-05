@@ -1,0 +1,7 @@
+CHECKLIST (chưa chạy thực tế, thực hiện trên DB riêng có script 06 nếu muốn dùng các mã dưới đây)
+1. Form 01: tạo đợt mới, thử mã trùng và phạm vi rỗng; DCP011 trình lại cùng mã, không đổi loại; kiểm tra đủ ba bảng. DCP003 chưa đủ điều kiện đóng; DCP012 đã đóng. Tạo đợt không nhu cầu, duyệt, đủ báo cáo rỗng hoặc hết hạn rồi đóng.
+2. Form 02: DCP003 4/5 báo cáo, đối chiếu chi tiết và tổng nhu cầu; trả C01, chi tiết vẫn xem được nhưng không tính vào nguồn; TV1 sửa/gửi lại trước hạn. Tạo đợt may, chốt khi đủ điều kiện, gửi danh sách, báo may xong cùng ngày. DCP007 có thể đã ghi nhận may xong tùy trạng thái mẫu. Dùng dữ liệu thật để kiểm tra, không còn nút demo.
+3. Form 03: nhập thường, kiểm tra kho/NCC/cỡ, PN008 trình lại cùng mã. Nhập may DCP007 phải khớp nguồn đã chốt, không tạo phiếu thứ hai. Sau khi lập không tăng tồn.
+4. Form 04: lập PX003 khi đủ báo cáo hoặc quá hạn và quyền hưởng hợp lệ; so sánh tổng từng mặt hàng, phân bổ, báo cáo và trạng thái đợt. PX010 trình lại, kiểm tra trạng thái trong SQL. PX009 chưa nhập đúng đợt thì không được thực xuất; PX013 kiểm tra nguồn nhập đúng đợt. Thiếu tồn không chặn lập phiếu. Không thay đổi tồn/lịch sử khi lập.
+5. Tra cứu: thử quân nhân đã cấp nhiều lần, ngày trước ngày nhận, hết hạn, tiêu chuẩn không có; so sánh CapPhatCaNhan. Lịch sử giữ đơn vị nhận và kích cỡ gốc.
+6. Hai máy cùng lập phiếu/chốt nhu cầu, kiểm tra một giao dịch thành công; thử lỗi khóa/FK và rollback. TV3 duyệt, TV4 thực nhập/xuất, TLQN tải lại rồi đóng đợt. Các SP của TV1/3/4 cần hoàn thiện để kiểm thử liên thông.

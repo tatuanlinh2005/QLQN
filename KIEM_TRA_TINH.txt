@@ -1,0 +1,9 @@
+﻿QuanLyQuanTrang.BLL.csproj: kiểm tra đường dẫn project
+QuanLyQuanTrang.GUI.csproj: kiểm tra đường dẫn project
+QuanLyQuanTrang.DAL.csproj: kiểm tra đường dẫn project
+QuanLyQuanTrang.DTO.csproj: kiểm tra đường dẫn project
+Kiểm tra handler Designer dạng += new ... (this.Handler).
+Không còn tham chiếu tên lớp Demo cũ trong C#.
+Tồn tại định nghĩa SQL cho các SP TV2DAL gọi trực tiếp.
+Không phát hiện lỗi theo các phép kiểm tra trên.
+Chưa biên dịch C# và chưa thực thi SQL Server.
