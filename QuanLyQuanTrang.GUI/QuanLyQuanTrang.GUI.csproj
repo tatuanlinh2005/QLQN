@@ -165,10 +165,10 @@
     <Compile Include="Forms\TV3\frmTieuChuan.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Forms\TV3\frmTonKho.Designer.cs">
+    <Compile Include="Forms\TV4\frmTonKho.Designer.cs">
       <DependentUpon>frmTonKho.cs</DependentUpon>
     </Compile>
-    <Compile Include="Forms\TV3\frmTonKho.cs">
+    <Compile Include="Forms\TV4\frmTonKho.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Forms\TV4\frmDangNhap.Designer.cs">
@@ -260,7 +260,7 @@
     <EmbeddedResource Include="Forms\TV3\frmTieuChuan.resx">
       <DependentUpon>frmTieuChuan.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Forms\TV3\frmTonKho.resx">
+    <EmbeddedResource Include="Forms\TV4\frmTonKho.resx">
       <DependentUpon>frmTonKho.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\TV4\frmDangNhap.resx">
